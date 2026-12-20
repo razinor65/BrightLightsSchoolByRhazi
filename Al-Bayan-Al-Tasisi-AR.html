@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البيان التأسيسي — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', Georgia, serif;
+    background-color: #f4f1ea;
+    color: #1a202c;
+    line-height: 2.05;
+    padding: 20px;
+  }
+  #book-toggle { display: none; }
+
+  /* Cover Design */
+  .cover-wrapper {
+    max-width: 480px;
+    min-height: 540px;
+    margin: 30px auto;
+    background: radial-gradient(circle at center, #0c214d 0%, #06122b 100%);
+    border: 3px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(6, 18, 43, 0.45);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+  .cover-wrapper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 60px rgba(6, 18, 43, 0.6);
+  }
+  .cover-inner {
+    border: 1.5px solid #f7dc81;
+    border-radius: 8px;
+    padding: 40px 25px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bismillah-cover {
+    color: #f7dc81;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+  }
+  .cover-title {
+    color: #f7dc81;
+    font-size: 2.4rem;
+    font-weight: normal;
+    margin: 15px 0 10px;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+  }
+  .cover-subtitle {
+    color: #d4af37;
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+  }
+  .gold-line {
+    width: 140px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #f7dc81, transparent);
+    margin: 15px auto;
+  }
+  .school-name-cover {
+    color: #f7dc81;
+    font-size: 1.3rem;
+    margin-top: 20px;
+  }
+  .open-btn {
+    margin-top: 28px;
+    display: inline-block;
+    padding: 10px 28px;
+    border: 1px solid #f7dc81;
+    border-radius: 25px;
+    color: #f7dc81;
+    font-size: 1.05rem;
+    background: rgba(212, 175, 55, 0.12);
+    transition: background 0.3s;
+  }
+  .cover-wrapper:hover .open-btn {
+    background: rgba(212, 175, 55, 0.25);
+  }
+
+  /* Book Interior */
+  .book-interior {
+    display: none;
+    max-width: 780px;
+    margin: 20px auto 50px;
+    background: #ffffff;
+    padding: 45px 50px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  #book-toggle:checked ~ .book-interior { display: block; }
+
+  .top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .ctrl-btn {
+    background: #06122b;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 7px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-family: inherit;
+    text-decoration: none;
+  }
+  .interior-header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+  .interior-bismillah {
+    color: #b78d1e;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+  .interior-school {
+    color: #06122b;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+  }
+  .interior-title {
+    color: #06122b;
+    font-size: 2.1rem;
+    font-weight: normal;
+  }
+  .interior-subtitle {
+    color: #5a6577;
+    font-size: 1.15rem;
+    margin-top: 5px;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 25px 0 35px;
+    padding: 0;
+    text-align: center;
+  }
+  .toc-list li {
+    display: inline-block;
+    margin: 5px 12px;
+  }
+  .toc-list a {
+    color: #06122b;
+    text-decoration: none;
+    border-bottom: 1px dotted #d4af37;
+    font-size: 1.05rem;
+  }
+  .toc-list a:hover { color: #b78d1e; }
+
+  .chapter-heading {
+    font-size: 1.45rem;
+    font-weight: normal;
+    color: #06122b;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #efe6c8;
+    padding-bottom: 4px;
+  }
+  p {
+    font-size: 1.22rem;
+    margin-bottom: 18px;
+    text-align: justify;
+    color: #222933;
+  }
+  .closing-sig {
+    text-align: center;
+    margin-top: 40px;
+    color: #06122b;
+    font-size: 1.2rem;
+  }
+  @media (max-width: 600px) {
+    .book-interior { padding: 25px 20px; }
+    .cover-title { font-size: 1.9rem; }
+  }
+  @media print {
+    .cover-wrapper, .top-controls { display: none !important; }
+    .book-interior { display: block !important; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<label for="book-toggle" class="cover-wrapper" title="اضغط لفتح البيان التأسيسي">
+  <div class="cover-inner">
+    <div class="bismillah-cover">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div>
+      <h1 class="cover-title">البيان التأسيسي</h1>
+      <div class="cover-subtitle">منهج حُسن قراءة المشهد الوجودي</div>
+      <div class="gold-line"></div>
+    </div>
+    <div>
+      <div class="school-name-cover">مدرسة الأنوار المشرقة غازي</div>
+      <div class="open-btn">اضغط لفتح البيان</div>
+    </div>
+  </div>
+</label>
+
+<div class="book-interior">
+  <div class="top-controls">
+    <label for="book-toggle" class="ctrl-btn">إغلاق الغلاف</label>
+    <button onclick="window.print()" class="ctrl-btn">طباعة / PDF</button>
+  </div>
+
+  <div class="interior-header">
+    <div class="interior-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="interior-school">مدرسة الأنوار المشرقة غازي</div>
+    <h1 class="interior-title">البيان التأسيسي</h1>
+    <div class="interior-subtitle">منهج حُسن قراءة المشهد الوجودي</div>
+  </div>
+
+  <ul class="toc-list">
+    <li><a href="#intro">تمهيد</a></li>
+    <li><a href="#first">أولًا: تشخيص الأزمة</a></li>
+    <li><a href="#second">ثانيًا: الركائز التأسيسية</a></li>
+    <li><a href="#third">ثالثًا: قواعد القراءة</a></li>
+    <li><a href="#conclusion">خاتمة وعهد</a></li>
+  </ul>
+
+  <h2 id="intro" class="chapter-heading">تمهيد: لماذا نؤسس هذا المنهج؟</h2>
+  <p>لقد نشأت الفلسفة في أصلها بحثاً عن حقيقة الوجود وأصل الكون، غير أن الفكر الفلسفي — ولا سيما في جذوره اليونانية — وقع في تخبطٍ طويل وتضاربٍ في النظريات، لأن العقل تعامل مع أجزاء المشهد الوجودي بمعزلٍ عن مُبدعه، وظلّ يدور في حلقةٍ من الظنون ومطاردة السراب دون بلوغ اليقين. ومن هنا تنطلق مدرسة الأنوار المشرقة غازي لتقديم منهجٍ نقدي وبنائي واضح، يُخرج العقل من الحيرة والغموض إلى الطمأنينة واليقين، ويُخاطب العامة والخاصة بلغة البصيرة والحجة الصافية.</p>
+
+  <h2 id="first" class="chapter-heading">أولًا: تشخيص أزمة الفكر الفلسفي التقليدي</h2>
+  <p>تتجلى أزمة الفكر الفلسفي التقليدي في ثلاثة اختلالات جوهرية أبعدت الإنسان عن السكينة والفهم السليم؛ أولها قصور النظرة الجزئية، حيث جرى الاكتفاء بدراسة المادة أو الصورة بمعزلٍ عن الغاية الكلية للوجود، مما أوقع الفلاسفة في التناقض وتعدد المذاهب المتصارعة. وثانيها معضلة الفصل بين الظاهر والباطن، إذ عجز الفكر البشري المنفصل عن الوحي عن إقامة جسرٍ يصل بين العالم الظاهري من مادة وحركة وبين المعنى الباطني من حكمة وتدبير، فانقسم الناس بين مادية جافة تُنكر ما وراء الطبيعة، وبين مثالية أو ذوقية معزولة عن سنن الواقع. وثالثها الخلط بين المعلومة والحكمة، بالاكتفاء بتراكم التعريفات والجدل المنطقي الجاف الذي يورث الشك والحيرة، بدلًا من إدراك الحكمة التي تُورث اليقين واستقرار النفس.</p>
+
+  <h2 id="second" class="chapter-heading">ثانيًا: الركائز التأسيسية للمدرسة</h2>
+  <p>يقوم بناء مدرسة الأنوار المشرقة غازي على خمس ركائز مترابطة تُعيد للعقل توازنه وللقلب طمأنينته. الركيزة الأولى هي إبداع الوجود والافتقار المطلق؛ إذ يقوم الوجود كله على إبداع الخالق ومشيئته وقدره، وتتجلى حقيقة العلم الأعلى في إدراك العقل للافتقار المطلق للمخلوق إلى الخالق، فلا قيام لشيءٍ بذاته، ولا فهم للكون إلا بالرد إلى مُوجده. والركيزة الثانية هي النظرة الشاملة للوجود؛ فالمخرج الحقيقي من تخبط الفلاسفة هو امتلاك الرؤية الكلية التي تربط الجزء بالكل، والصورة بالمُصوِّر، وتضع كل ظاهرةٍ في سياقها الكوني الصحيح.</p>
+  <p>أما الركيزة الثالثة فهي تكامل الظاهر والباطن؛ فالظاهر في هذا المنهج ليس حجاباً على الحقيقة، بل هو مرآةٌ ودليلٌ على الباطن، وإحسان قراءة الصورة المادية يقود حتمًا إلى إبصار الحكمة الكامنة وراءها. والركيزة الرابعة هي توازن العقل والبصيرة؛ إذ إن المعرفة الصحيحة لا تقوم على العقل المجرد وحده، ولا على الحدس المنفلت من الضوابط، بل على تضافر العقل السليم مع جوارح البصيرة واليقين الإيماني من مشرب الوحي الصافي لإدراك الحق بالحق. وتأتي الركيزة الخامسة لتُقرّر الحرية المنضبطة بالسنن؛ فالإنسان كائنٌ حرّ الاختيار، لكن حريته تتحرك بوعي ضمن منظومةٍ متكاملة من القوانين الطبيعية، والوضعية، والإلهية، وبالتزام هذا التوازن تتحقق عمارة الأرض واستقامة الحياة.</p>
+
+  <h2 id="third" class="chapter-heading">ثالثًا: قواعد حُسن قراءة المشهد الوجودي</h2>
+  <p>ولكي يمارس القارئ هذا المنهج في حياته اليومية بسلاسةٍ ووضوح، وضعنا أربع قواعد عملية لحُسن قراءة المشهد الوجودي. القاعدة الأولى هي التجرد للبحث عن الحق، وذلك بتصفية العقل من الأهواء والجدل العقيم، وطلب الحقيقة لذاتها لا للمغالبة. والقاعدة الثانية هي النظر الكلي قبل الحكم الجزئي، بعدم التسرع في تفسير أي حدث أو ظاهرة بمعزل عن سنن الكون وحكمة التدبير. والقاعدة الثالثة هي الانتقال من المعلومة إلى الحكمة، بتجاوز مجرد الرصد الظاهري للأشياء إلى استنباط الغاية والمعنى الذي تُرشد إليه. والقاعدة الرابعة هي ربط العلم بالعمل واليقين، لأن كل معرفةٍ لا تُثمر طمأنينةً في القلب واستقامةً في السلوك وعمارةً في الأرض فهي معرفةٌ ناقصة.</p>
+
+  <h2 id="conclusion" class="chapter-heading">خاتمة وعهد</h2>
+  <p>إن مدرسة الأنوار المشرقة غازي ليست مجرد إضافةٍ نظرية إلى رفوف الجدل الفلسفي، بل هي دعوةٌ عملية صادقة لإعادة بناء الوعي الإنساني، وتصحيح مسار النظر في الكون والنفس، ليكون العقل نوراً يهدي صاحبه إلى اليقين والراحة المرحومة، لا ساحةً للتيه والاضطراب. نسأل الله تعالى أن يجعل هذا المنهج وجميع إصدارات المدرسة خالصةً لوجهه الكريم، نافعةً لعباده، وصلى الله وسلم وبارك على سيدنا ونبينا محمد وعلى آله وصحبه أجمعين.</p>
+
+  <div class="closing-sig">مدرسة الأنوار المشرقة غازي</div>
+</div>
+
+</body>
+</html>

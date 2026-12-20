@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البيان التأسيسي — مدرسة الأنوار المشرقة (غازي)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap');
+
+  :root {
+    --royal-navy: #06122b;
+    --royal-navy-deep: #030a18;
+    --royal-gold: #d4af37;
+    --royal-gold-bright: #f7dc81;
+    --paper-bg: #fcf9f2;
+    --ink-dark: #141a29;
+    --ink-muted: #4a5568;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Amiri', Georgia, 'Times New Roman', serif;
+    background-color: var(--royal-navy-deep);
+    color: var(--ink-dark);
+    line-height: 2.05;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover Overlay */
+  .cover-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #0c214d 0%, var(--royal-navy) 65%, var(--royal-navy-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    cursor: pointer;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+  }
+
+  #book-toggle:checked ~ .cover-overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cover-frame {
+    width: 100%;
+    max-width: 580px;
+    min-height: 82vh;
+    border: 2px solid var(--royal-gold);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+  }
+
+  .cover-inner {
+    flex: 1;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--royal-gold-bright);
+    border-style: solid;
+  }
+  .corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  .bismillah-cover {
+    font-size: 1.55rem;
+    color: var(--royal-gold-bright);
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+  }
+
+  .cover-center {
+    margin: auto 0;
+    padding: 20px 0;
+  }
+
+  .cover-title {
+    font-size: 3.1rem;
+    font-weight: 700;
+    color: var(--royal-gold-bright);
+    line-height: 1.35;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .cover-divider {
+    width: 140px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
+    margin: 18px auto;
+  }
+
+  .cover-subtitle {
+    font-size: 1.55rem;
+    color: var(--royal-gold);
+    font-weight: 400;
+  }
+
+  .cover-footer {
+    margin-bottom: 8px;
+  }
+
+  .school-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--royal-gold-bright);
+    margin-bottom: 14px;
+  }
+
+  .open-hint {
+    font-size: 0.95rem;
+    color: rgba(247, 220, 129, 0.72);
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    padding-top: 10px;
+    display: inline-block;
+  }
+
+  /* Interior Page (Single Continuous Letter / Scroll Style - No Boxes) */
+  .interior-wrapper {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 18px 70px;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+    background: var(--royal-navy);
+    border-bottom: 2px solid var(--royal-gold);
+    border-radius: 6px;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .btn-action {
+    background: transparent;
+    color: var(--royal-gold-bright);
+    border: 1px solid var(--royal-gold);
+    padding: 6px 16px;
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-action:hover {
+    background: var(--royal-gold);
+    color: var(--royal-navy);
+    font-weight: 700;
+  }
+
+  .letter-sheet {
+    background-color: var(--paper-bg);
+    padding: 60px 58px;
+    border-top: 5px solid var(--royal-gold);
+    border-bottom: 5px solid var(--royal-gold);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .letter-bismillah {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+    margin-bottom: 28px;
+  }
+
+  .letter-header {
+    text-align: center;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.65);
+  }
+
+  .letter-header h1 {
+    font-size: 2.15rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .letter-header .subtitle {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #8a6914;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+    margin-top: 38px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+  }
+
+  p {
+    font-size: 1.32rem;
+    color: var(--ink-dark);
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+
+  .item-line {
+    font-size: 1.32rem;
+    color: var(--ink-dark);
+    margin-bottom: 16px;
+    padding-right: 14px;
+    text-align: justify;
+  }
+
+  .item-title {
+    font-weight: 700;
+    color: var(--royal-navy);
+  }
+
+  .closing-section {
+    margin-top: 42px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212, 175, 55, 0.65);
+  }
+
+  .closing-section h2 {
+    border-bottom: none;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .letter-signature {
+    margin-top: 36px;
+    text-align: left;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+  }
+
+  @media (max-width: 640px) {
+    .cover-title { font-size: 2.35rem; }
+    .cover-subtitle { font-size: 1.3rem; }
+    .letter-sheet { padding: 36px 24px; }
+    .letter-header h1 { font-size: 1.7rem; }
+    p, .item-line { font-size: 1.22rem; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .cover-overlay, .top-bar { display: none !important; }
+    .interior-wrapper { padding: 0; max-width: 100%; }
+    .letter-sheet { box-shadow: none; padding: 20px 30px; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Royal Cover -->
+<label for="book-toggle" class="cover-overlay" title="اضغط لفتح البيان التأسيسي">
+  <div class="cover-frame">
+    <div class="cover-inner">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="bismillah-cover">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <div class="cover-center">
+        <div class="cover-title">البيان التأسيسي</div>
+        <div class="cover-divider"></div>
+        <div class="cover-subtitle">منهج حُسن قراءة المشهد الوجودي</div>
+      </div>
+
+      <div class="cover-footer">
+        <div class="school-name">مدرسة «الأنوار المشرقة (غازي)»</div>
+        <div class="open-hint">اضغط في أي مكان لفتح الرسالة</div>
+      </div>
+    </div>
+  </div>
+</label>
+
+<!-- Single Continuous Letter Interior -->
+<div class="interior-wrapper">
+  <div class="top-bar">
+    <label for="book-toggle" class="btn-action">إغلاق الغلاف</label>
+    <button onclick="window.print()" class="btn-action">طباعة / PDF</button>
+  </div>
+
+  <article class="letter-sheet">
+    <div class="letter-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+    <header class="letter-header">
+      <h1>البيان التأسيسي لمدرسة «الأنوار المشرقة (غازي)»</h1>
+      <div class="subtitle">منهج حُسن قراءة المشهد الوجودي</div>
+    </header>
+
+    <h2>تمهيد: لماذا نؤسس هذا المنهج؟</h2>
+    <p>
+      لقد نشأت الفلسفة في أصلها بحثًا عن حقيقة الوجود وأصل الكون، غير أن الفكر الفلسفي —ولا سيما في جذوره اليونانية— وقع في تخبط طويل وتضارب في النظريات، لأن العقل تعامل مع أجزاء المشهد الوجودي بمعزل عن مُبدعه، وظلّ يدور في حلقة من الظنون ومطاردة السراب دون بلوغ اليقين. ومن هنا تنطلق مدرسة «الأنوار المشرقة (غازي)» لتقديم منهج نقدي وبنائي واضح، يُخرج العقل من الحيرة والغموض إلى الطمأنينة واليقين، ويخاطب العامة والخاصة بلغة البصيرة والحجة.
+    </p>
+
+    <h2>أولًا: تشخيص أزمة الفكر الفلسفي التقليدي</h2>
+    <div class="item-line">
+      <span class="item-title">1. قصور النظرة الجزئية:</span> الاكتفاء بدراسة المادة أو الصورة بمعزل عن الغاية الكلية للوجود، مما أوقع الفلاسفة في التناقض وتعدد المذاهب المتصارعة.
+    </div>
+    <div class="item-line">
+      <span class="item-title">2. معضلة الفصل بين الظاهر والباطن:</span> العجز عن إقامة جسر يصل بين العالم الظاهري (المادة والحركة) وبين المعنى الباطني (الحكمة والتدبير)، فإما مادية جافة تُنكر ما وراء الطبيعة، وإما مثالية أو ذوقية معزولة عن سنن الواقع.
+    </div>
+    <div class="item-line">
+      <span class="item-title">3. الخلط بين المعلومة والحكمة:</span> الاكتفاء بتراكم التعريفات والجدل المنطقي الجاف الذي يورث الشك، بدلًا من إدراك الحكمة التي تُورث اليقين واستقرار النفس.
+    </div>
+
+    <h2>ثانيًا: الركائز التأسيسية للمدرسة</h2>
+    <div class="item-line">
+      <span class="item-title">1. إبداع الوجود والافتقار المطلق:</span> يقوم الوجود كله على إبداع الخالق ومشيئته وقدره، وتتجلى حقيقة العلم الأعلى في إدراك العقل لـ الافتقار المطلق للمخلوق إلى الخالق، فلا قيام لشيء بذاته، ولا فهم للكون إلا بالرد إلى مُوجده.
+    </div>
+    <div class="item-line">
+      <span class="item-title">2. النظرة الشاملة للوجود:</span> المخرج الحقيقي من تخبط الفلاسفة هو امتلاك الرؤية الكلية التي تربط الجزء بالكل، والصورة بالمُصوِّر، وتضع كل ظاهرة في سياقها الكوني الصحيح.
+    </div>
+    <div class="item-line">
+      <span class="item-title">3. تكامل الظاهر والباطن:</span> الظاهر في هذا المنهج ليس حجابًا على الحقيقة، بل هو مرآة ودليل على الباطن؛ فإحسان قراءة الصورة المادية يقود حتمًا إلى إبصار الحكمة الكامنة وراءها.
+    </div>
+    <div class="item-line">
+      <span class="item-title">4. توازن العقل والبصيرة:</span> المعرفة الصحيحة لا تقوم على العقل المجرد وحده، ولا على الحدس المنفلت من الضوابط، بل على تضافر العقل السليم مع جوارح البصيرة واليقين الإيماني لإدراك الحق بالحق.
+    </div>
+    <div class="item-line">
+      <span class="item-title">5. الحرية المنضبطة بالسنن:</span> الإنسان كائن حر الاختيار، لكن حريته تتحرك بوعي ضمن منظومة متكاملة من القوانين الطبيعية، والوضعية، والإلهية؛ وبالتزام هذا التوازن تتحقق عمارة الأرض واستقامة الحياة.
+    </div>
+
+    <h2>ثالثًا: قواعد حُسن قراءة المشهد الوجودي</h2>
+    <div class="item-line">
+      <span class="item-title">• القاعدة الأولى: التجرد للبحث عن الحق:</span> تنقية العقل من الأهواء والجدل العقيم، وطلب الحقيقة لذاتها لا للمغالبة.
+    </div>
+    <div class="item-line">
+      <span class="item-title">• القاعدة الثانية: النظر الكلي قبل الحكم الجزئي:</span> عدم التسرع في تفسير أي حدث أو ظاهرة بمعزل عن سنن الكون وحكمة التدبير.
+    </div>
+    <div class="item-line">
+      <span class="item-title">• القاعدة الثالثة: الانتقال من المعلومة إلى الحكمة:</span> تجاوز مجرد الرصد الظاهري للأشياء إلى استنباط الغاية والمعنى الذي تُرشد إليه.
+    </div>
+    <div class="item-line">
+      <span class="item-title">• القاعدة الرابعة: ربط العلم بالعمل واليقين:</span> كل معرفة لا تُثمر طمأنينة في القلب واستقامة في السلوك وعمارة في الأرض فهي معرفة ناقصة.
+    </div>
+
+    <div class="closing-section">
+      <h2>خاتمة وعهد</h2>
+      <p>
+        إن مدرسة «الأنوار المشرقة (غازي)» ليست مجرد إضافة نظرية إلى رفوف الجدل الفلسفي، بل هي دعوة عملية لإعادة بناء الوعي الإنساني، وتصحيح مسار النظر في الكون والنفس، ليكون العقل نورًا يهدي صاحبه إلى اليقين، لا ساحةً للتيه والاضطراب.
+      </p>
+    </div>
+
+    <div class="letter-signature">مدرسة «الأنوار المشرقة (غازي)»</div>
+  </article>
+</div>
+
+</body>
+</html>

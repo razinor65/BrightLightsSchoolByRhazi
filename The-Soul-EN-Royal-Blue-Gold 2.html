@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Soul — Bright Lights School Rhazi</title>
+  <style>
+    :root {
+      --royal-blue-deep: #061329;
+      --royal-blue-mid: #0c234b;
+      --royal-blue-light: #153875;
+      --royal-gold: #d4af37;
+      --royal-gold-bright: #f5d76e;
+      --royal-gold-soft: #aa8822;
+      --ivory-bg: #fcfaf2;
+      --ivory-card: #fffdf7;
+      --text-ink: #162033;
+      --text-muted: #4a5568;
+      --border-gold: rgba(212, 175, 55, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      background: radial-gradient(circle at top, #0f2954 0%, #050e1f 100%);
+      color: var(--text-ink);
+      min-height: 100vh;
+      line-height: 1.85;
+      font-size: 18.5px;
+    }
+
+    /* Hidden Toggle Checkbox for 100% Reliable Open/Close */
+    #book-toggle {
+      display: none;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.45s ease;
+    }
+
+    #book-toggle:checked ~ .cover-wrapper {
+      display: none;
+    }
+
+    .book-cover {
+      width: 100%;
+      max-width: 470px;
+      background: linear-gradient(145deg, var(--royal-blue-light) 0%, var(--royal-blue-mid) 45%, var(--royal-blue-deep) 100%);
+      border: 3px solid var(--royal-gold);
+      border-radius: 6px 16px 16px 6px;
+      box-shadow:
+        12px 0 24px rgba(0, 0, 0, 0.65),
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 0 35px rgba(212, 175, 55, 0.16);
+      padding: 22px 24px;
+      text-align: center;
+      color: var(--royal-gold-bright);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    .book-cover:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow:
+        14px 4px 28px rgba(0, 0, 0, 0.7),
+        0 24px 60px rgba(212, 175, 55, 0.25),
+        inset 0 0 40px rgba(212, 175, 55, 0.24);
+    }
+
+    /* Spine Effect on Left for LTR Book */
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14px;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--royal-gold), transparent);
+      opacity: 0.7;
+    }
+
+    .inner-frame {
+      border: 1.5px solid var(--royal-gold);
+      border-radius: 10px;
+      padding: 20px 18px;
+      position: relative;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 75%);
+    }
+
+    .bismillah-cover {
+      font-size: 1.15rem;
+      color: var(--royal-gold-bright);
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .bismillah-en-cover {
+      font-size: 0.85rem;
+      color: #f3dfa2;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .pillar-badge {
+      display: inline-block;
+      border: 1px solid var(--royal-gold);
+      background: rgba(6, 19, 41, 0.75);
+      color: var(--royal-gold-bright);
+      padding: 3px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--royal-gold), transparent);
+      margin: 12px auto;
+      width: 80%;
+    }
+
+    .book-title-cover {
+      font-size: 2.35rem;
+      font-weight: bold;
+      background: linear-gradient(180deg, #fff2b2 0%, #d4af37 55%, #a67c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 6px;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .book-subtitle-cover {
+      font-size: 1.02rem;
+      color: #f3dfa2;
+      margin-bottom: 14px;
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    .school-emblem {
+      margin: 14px auto;
+      padding: 10px 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .school-name {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--royal-gold-bright);
+      letter-spacing: 0.5px;
+    }
+
+    .series-note {
+      font-size: 0.82rem;
+      color: #e2c97e;
+      margin-top: 4px;
+    }
+
+    .open-prompt {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 24px;
+      background: linear-gradient(135deg, var(--royal-gold) 0%, #b88d1e 100%);
+      color: #061329;
+      font-weight: bold;
+      font-size: 0.96rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .book-cover:hover .open-prompt {
+      transform: scale(1.05);
+    }
+
+    /* ================= INTERIOR VIEW ================= */
+    .book-interior {
+      display: none;
+      background: var(--ivory-bg);
+      min-height: 100vh;
+    }
+
+    #book-toggle:checked ~ .book-interior {
+      display: block;
+      animation: fadeInBook 0.45s ease;
+    }
+
+    @keyframes fadeInBook {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Sticky Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--royal-blue-deep) 0%, var(--royal-blue-mid) 50%, var(--royal-blue-deep) 100%);
+      border-bottom: 2px solid var(--royal-gold);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-btn, .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--royal-gold-bright);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover, .nav-link:hover {
+      background: var(--royal-gold);
+      color: var(--royal-blue-deep);
+      font-weight: bold;
+    }
+
+    .nav-btn.close-btn {
+      background: linear-gradient(135deg, var(--royal-gold) 0%, #b88d1e 100%);
+      color: var(--royal-blue-deep);
+      font-weight: bold;
+    }
+
+    /* Content Container */
+    .content-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 24px 70px;
+    }
+
+    .opening-bismillah {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--royal-blue-mid);
+      margin-bottom: 28px;
+      padding: 14px;
+      border-bottom: 2px solid var(--royal-gold);
+    }
+
+    .opening-bismillah span {
+      display: block;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--royal-gold-soft);
+      margin-top: 4px;
+    }
+
+    /* Dedication Card */
+    .dedication-box {
+      background: linear-gradient(145deg, var(--royal-blue-deep), var(--royal-blue-mid));
+      color: var(--royal-gold-bright);
+      border: 2px solid var(--royal-gold);
+      border-radius: 14px;
+      padding: 28px 26px;
+      text-align: center;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 28px rgba(6, 19, 41, 0.18);
+    }
+
+    .dedication-bismillah {
+      font-size: 1.3rem;
+      color: var(--royal-gold-bright);
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .dedication-bismillah-sub {
+      font-size: 0.92rem;
+      color: #f3dfa2;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .dedication-title {
+      font-size: 1.3rem;
+      color: var(--royal-gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .dedication-text {
+      font-size: 1.08rem;
+      color: #f9ecc4;
+      max-width: 680px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    /* Table of Contents */
+    .toc-box {
+      background: var(--ivory-card);
+      border: 1.5px solid var(--royal-gold);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 42px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .toc-title {
+      text-align: center;
+      color: var(--royal-blue-mid);
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 20px;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--royal-blue-deep);
+      font-weight: bold;
+      font-size: 0.96rem;
+      display: block;
+      padding: 8px 12px;
+      border-left: 3px solid var(--royal-gold);
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .toc-list a:hover {
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    /* Chapters */
+    .chapter-section {
+      background: var(--ivory-card);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 34px 32px;
+      margin-bottom: 38px;
+      box-shadow: 0 8px 24px rgba(12, 35, 75, 0.06);
+      scroll-margin-top: 75px;
+    }
+
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--royal-gold);
+    }
+
+    .chapter-label {
+      display: inline-block;
+      background: var(--royal-blue-mid);
+      color: var(--royal-gold-bright);
+      padding: 2px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border: 1px solid var(--royal-gold);
+    }
+
+    .chapter-header h2 {
+      color: var(--royal-blue-deep);
+      font-size: 1.65rem;
+      line-height: 1.35;
+    }
+
+    h3 {
+      color: var(--royal-blue-mid);
+      font-size: 1.25rem;
+      margin: 24px 0 10px;
+      padding-left: 12px;
+      border-left: 4px solid var(--royal-gold);
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* Quranic Verse Frame */
+    .quran-verse {
+      background: linear-gradient(to right, rgba(12, 35, 75, 0.05), rgba(212, 175, 55, 0.12));
+      border-left: 4px solid var(--royal-blue-mid);
+      border-right: 4px solid var(--royal-gold);
+      border-radius: 8px;
+      padding: 16px 22px;
+      margin: 20px 0;
+      text-align: center;
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: bold;
+      color: var(--royal-blue-deep);
+    }
+
+    .surah-ref {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--royal-gold-soft);
+      margin-top: 6px;
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* Styled Lists */
+    ul.royal-list, ol.royal-list {
+      margin: 14px 0 20px 26px;
+    }
+
+    ul.royal-list li, ol.royal-list li {
+      margin-bottom: 10px;
+      padding-left: 6px;
+    }
+
+    ul.royal-list li::marker {
+      color: var(--royal-gold-soft);
+    }
+
+    /* Wisdom Highlight */
+    .wisdom-card {
+      background: var(--royal-blue-deep);
+      color: var(--royal-gold-bright);
+      border: 1.5px solid var(--royal-gold);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 22px 0;
+      text-align: center;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .book-footer {
+      text-align: center;
+      background: linear-gradient(145deg, var(--royal-blue-deep), var(--royal-blue-mid));
+      color: var(--royal-gold-bright);
+      border: 2px solid var(--royal-gold);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-top: 40px;
+    }
+
+    .salawat {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--royal-gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .footer-school {
+      font-size: 0.95rem;
+      color: #e8d28a;
+    }
+
+    @media print {
+      .cover-wrapper, .top-nav {
+        display: none !important;
+      }
+      .book-interior {
+        display: block !important;
+        background: #ffffff;
+      }
+      .chapter-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 17px;
+      }
+      .book-title-cover {
+        font-size: 1.95rem;
+      }
+      .chapter-section {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Checkbox State Controller -->
+  <input type="checkbox" id="book-toggle" />
+
+  <!-- ================= FRONT COVER ================= -->
+  <div class="cover-wrapper">
+    <label for="book-toggle" class="book-cover" title="Click to open the book">
+      <div class="inner-frame">
+        <div class="bismillah-cover">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="bismillah-en-cover">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+        <div class="pillar-badge">Second Pillar of the Four-Part Series</div>
+        <div class="ornament-line"></div>
+        <h1 class="book-title-cover">THE SOUL</h1>
+        <p class="book-subtitle-cover">The Truth of Innate Nature, Boundaries of Capability, and the Ascent of Purification</p>
+        <div class="ornament-line"></div>
+        <div class="school-emblem">
+          <div class="school-name">Bright Lights School Rhazi</div>
+          <div class="series-note">The Blessed Reading • The Soul • The Heart • The Essence</div>
+        </div>
+        <div class="open-prompt">Click on the Book to Open</div>
+      </div>
+    </label>
+  </div>
+
+  <!-- ================= BOOK INTERIOR ================= -->
+  <div class="book-interior">
+    <nav class="top-nav">
+      <label for="book-toggle" class="nav-btn close-btn">Close Cover</label>
+      <a href="#intro" class="nav-link">Introduction</a>
+      <a href="#ch1" class="nav-link">Chapter I</a>
+      <a href="#ch2" class="nav-link">Chapter II</a>
+      <a href="#ch3" class="nav-link">Chapter III</a>
+      <a href="#ch4" class="nav-link">Chapter IV</a>
+      <a href="#ch5" class="nav-link">Chapter V</a>
+      <a href="#conclusion" class="nav-link">Conclusion</a>
+      <button type="button" class="nav-btn" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <main class="content-container">
+      <div class="opening-bismillah">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        <span>In the Name of Allah (God), the Most Gracious, the Most Merciful</span>
+      </div>
+
+      <!-- Dedication -->
+      <section class="dedication-box">
+        <div class="dedication-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="dedication-bismillah-sub">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+        <h2 class="dedication-title">Dedication</h2>
+        <p class="dedication-text">
+          With the blessing and guidance of Allah (God), we dedicate this book to Allah (God) Almighty, asking Him by His mercy and grace to make it sincerely for His Noble Countenance, beneficial to His servants, and a light by which they see the truths of their own souls and are guided unto Him.
+        </p>
+      </section>
+
+      <!-- Table of Contents -->
+      <section class="toc-box">
+        <h2 class="toc-title">Table of Contents</h2>
+        <ul class="toc-list">
+          <li><a href="#intro">Introduction: From The Blessed Reading to Knowledge of the Soul</a></li>
+          <li><a href="#ch1">Chapter I: The Reality of the Soul and Its Origin of Creation</a></li>
+          <li><a href="#ch2">Chapter II: Boundaries of Human Capability and Disciplined Freedom</a></li>
+          <li><a href="#ch3">Chapter III: Impulses of the Soul Between Upbringing and Caprice</a></li>
+          <li><a href="#ch4">Chapter IV: States of the Soul and the Ascent of Purification</a></li>
+          <li><a href="#ch5">Chapter V: Preparing the Soul for the Station of the Heart</a></li>
+          <li><a href="#conclusion">Conclusion: The Essence of Knowing the Soul</a></li>
+        </ul>
+      </section>
+
+      <!-- Introduction -->
+      <article id="intro" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Methodological Opening</span>
+          <h2>Introduction: From The Blessed Reading to Knowledge of the Soul</h2>
+        </div>
+
+        <div class="quran-verse">
+          “We will show them Our signs in the horizons and within themselves until it becomes clear to them that it is the truth.”
+          <span class="surah-ref">[Surah Fussilat: 53]</span>
+        </div>
+
+        <p>
+          All praise belongs to Allah (God), Who created and proportioned, Who measured and guided, and Who placed within the human soul a supreme sign pointing to His Oneness and Wisdom. Peace and blessings be upon His Chosen Messenger, who was sent with pure revelation to purify souls and bring them forth from the darkness of illusion into the light of certainty.
+        </p>
+        <p>
+          Having established in the first pillar — <strong><em>The Blessed Reading</em></strong> — the foundations of sound perception, and having learned how <strong>physical sight</strong> (<em>Basar</em>) and <strong>inner insight</strong> (<em>Basirah</em>) unite at the <strong>Point of Clarity</strong> to read existence without fragmentation or contradiction, we now advance to the <strong>second pillar</strong> of our comprehensive vision: <strong><em>The Soul</em></strong> (<em>Al-Nafs</em>).
+        </p>
+
+        <h3>Why Does Knowledge of the Soul Come Immediately After Reading?</h3>
+        <p>
+          Because <em>The Blessed Reading</em> is the <strong>instrument</strong>, and the very first reality toward which this instrument must be directed is the <strong>human soul</strong> that each person carries within. Many people search for truth in distant horizons and lose themselves in endless debates over the cosmos and existence, while remaining ignorant of their own souls—which are the closest realities to them. Whoever is ignorant of their own soul cannot truly understand others, stumbles upon their path, and confuses genuine innate needs with the illusions of caprice.
+        </p>
+
+        <h3>Pure Revelation as the Criterion for Knowing the Soul</h3>
+        <p>
+          Human philosophies, ancient and modern, have wandered far in attempting to explain the soul—torn between those who reduce it to a mere material body and animal instincts, and those who drown it in foreign esoteric illusions that have no root in scripture or innate nature (<em>Fitrah</em>). At <strong>Bright Lights School Rhazi</strong>, our sole fountainhead is <strong>pure revelation</strong> and sound innate nature: reading the soul exactly as its Creator described it, without artificial complexity or obscurity, so that awareness of the soul transforms into tranquility and uprightness, paving the way toward <strong><em>The Heart</em></strong> and ultimately <strong><em>The Essence</em></strong>.
+        </p>
+      </article>
+
+      <!-- Chapter 1 -->
+      <article id="ch1" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Chapter I</span>
+          <h2>The Reality of the Soul and Its Origin of Creation</h2>
+        </div>
+
+        <h3>First: Divine Composition Between Clay and the Breath of Spirit</h3>
+        <p>
+          The human soul was neither created in vain nor brought into existence by chance; rather, the hand of Divine Power fashioned it in a remarkable equilibrium uniting two realms:
+        </p>
+        <ul class="royal-list">
+          <li><strong>The Earthly Origin (Clay):</strong> Which connects the human being to the world of matter and physical causes, creating legitimate needs for nourishment, shelter, effort, and rest, subject to the laws of the body and nature.</li>
+          <li><strong>The Divine Breath (Spirit):</strong> Which bestows upon this soul life, consciousness, perception, moral discernment, and connection with its Creator, elevating it far above inert matter.</li>
+        </ul>
+
+        <div class="quran-verse">
+          “Who perfected everything which He created and began the creation of man from clay. Then He made his posterity out of the extract of a liquid disdained. Then He proportioned him and breathed into him from His spirit and made for you hearing and vision and hearts; little are you grateful.”
+          <span class="surah-ref">[Surah As-Sajdah: 7–9]</span>
+        </div>
+
+        <p>
+          This precise union of clay and spirit is the secret of human distinction. A human being is neither a pure angel devoid of material needs nor a lifeless body devoid of spirit, but an honored creation. When one grasps this balance, one grants the body its due without tyranny and grants the spirit its nourishment of faith and remembrance without neglect.
+        </p>
+
+        <h3>Second: Innate Proportioning and Discernment of Good and Evil</h3>
+        <p>
+          Allah (God) did not create the human soul as an aimless, blank slate unaware of its direction; rather, He created it with a <strong>complete innate nature</strong> (<em>Fitrah</em>), proportioned upon uprightness and inspired with the natural capacity to distinguish between what rectifies it and what corrupts it, between truth and falsehood.
+        </p>
+
+        <div class="quran-verse">
+          “And by the soul and He who proportioned it, and inspired it with discernment of its wickedness and its righteousness—he has succeeded who purifies it, and he has failed who instills it with corruption.”
+          <span class="surah-ref">[Surah Ash-Shams: 7–10]</span>
+        </div>
+
+        <p>
+          Success and failure in human life are not mysterious accidents; they are directly tied to whether a person engages in <strong>purifying the soul</strong>—cleansing and nurturing it upon its sound innate nature—or <strong>corrupting and burying it</strong> beneath ignorance, heedlessness, and deviation.
+        </p>
+
+        <h3>Third: The Trust of Moral Responsibility</h3>
+        <p>
+          Among the greatest truths of the soul affirmed by revelation is that every soul stands <strong>independently accountable</strong> in responsibility and recompense. No soul bears the burden of another, nor is anyone saved by relying passively on others or excusing themselves through external circumstances.
+        </p>
+
+        <div class="quran-verse">
+          “Every soul, for what it has earned, will be retained.”
+          <span class="surah-ref">[Surah Al-Muddaththir: 38]</span>
+        </div>
+
+        <div class="quran-verse">
+          “Allah (God) does not charge a soul except with that within its capacity. It will have the consequence of what good it has gained, and it will bear the consequence of what evil it has earned.”
+          <span class="surah-ref">[Surah Al-Baqarah: 286]</span>
+        </div>
+
+        <p>
+          When a person realizes that their soul is a sacred trust placed in their care by Allah (God), and that Allah (God) never burdens a soul beyond its capacity, both fatalistic helplessness and arrogance vanish. Conscious responsibility awakens, and one begins observing and rectifying the soul with mercy and knowledge, seeking aid from Allah (God) alone at every step.
+        </p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article id="ch2" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Chapter II</span>
+          <h2>Boundaries of Human Capability and Disciplined Freedom</h2>
+        </div>
+
+        <h3>First: Human Capability Is Inherently Limited and Governed by Laws</h3>
+        <p>
+          One of the most perilous illusions that distorts a person’s understanding of their own soul is imagining that human capability is absolute and limitless—or, conversely, believing that human beings are utterly helpless and devoid of agency. The truth established by the Holy Qur’an is that <strong>human capability is real, yet inherently limited</strong>, governed by three firm frameworks that no creature transcends:
+        </p>
+        <ul class="royal-list">
+          <li><strong>Divine Laws and Absolute Will:</strong> A human being exerts effort and chooses actions, yet outcomes and decrees rest solely in the Hand of Allah (God); none can repel His command or override His measure.</li>
+          <li><strong>Cosmic and Natural Laws:</strong> The human soul operates within the laws of biology, time, space, and energy; no person can step outside the limits of their creation or alter the universal laws of Allah (God).</li>
+          <li><strong>Moral and Revealed Boundaries:</strong> Set by Allah (God) out of mercy to protect the human soul, intellect, and time from dissipation and ruin.</li>
+        </ul>
+
+        <div class="quran-verse">
+          “And you do not will except that Allah (God) wills—Lord of the worlds.”
+          <span class="surah-ref">[Surah At-Takwir: 29]</span>
+        </div>
+
+        <div class="quran-verse">
+          “And never will you find in the way of Allah (God) any change.”
+          <span class="surah-ref">[Surah Al-Fath: 23]</span>
+        </div>
+
+        <p>
+          When a person recognizes the boundaries of their capability, <strong>arrogance</strong> disappears in moments of success because they know all grace belongs to Allah (God), and <strong>despair</strong> disappears in moments of limitation because they know Allah (God) burdens no soul beyond its capacity.
+        </p>
+
+        <h3>Second: Human Freedom Is Innate and Bounded, Not Chaotic</h3>
+        <p>
+          Allah (God) endowed the human being with <strong>freedom of choice</strong> so that the trust of moral responsibility is fulfilled and the scale of reward and accountability stands upright. A human being is free in reading, in thought, in expression, and in the orientation of the heart. Yet this freedom is <strong>inherent, innate, and bounded by truth and justice</strong>—not lawless chaos permitting self-destruction or harm to others.
+        </p>
+
+        <div class="quran-verse">
+          “And say, ‘The truth is from your Lord, so whoever wills—let him believe; and whoever wills—let him disbelieve.’”
+          <span class="surah-ref">[Surah Al-Kahf: 29]</span>
+        </div>
+
+        <ul class="royal-list">
+          <li><strong>True Freedom Is Emancipation from Servitude to Other Than Allah (God):</strong> The more a person frees themselves from the captivity of desires, illusions, and blind imitation of people, the wider their true freedom becomes and the brighter their insight shines.</li>
+          <li><strong>Disciplined Freedom Protects the Soul:</strong> Unbridled license without boundaries is not freedom; it is a fall into the slavery of caprice, and the harshest prison is the one a person builds for themselves by following unchecked desires.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article id="ch3" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Chapter III</span>
+          <h2>Impulses of the Soul Between Upbringing and Caprice</h2>
+        </div>
+
+        <h3>First: The Deep Roots of Moral Values and Inner Motives</h3>
+        <p>
+          The human soul does not move in a vacuum; it is driven by <strong>deep-seated internal motives</strong> and enduring moral values formed within its depths through upbringing, environment, and conscious awareness. Outward behavior visible to others is merely the fruit of whatever motives and principles have taken root inside the soul.
+        </p>
+
+        <div class="quran-verse">
+          “Say, ‘Each works according to his manner, but your Lord is most knowing of who is best guided in way.’”
+          <span class="surah-ref">[Surah Al-Isra: 84]</span>
+        </div>
+
+        <p>
+          Therefore, attempting to reform outward conduct without rectifying <strong>inner motives</strong> and nurturing the soul upon truthful values is like decorating the branches of a tree whose roots are parched—it swiftly withers at the very first test.
+        </p>
+
+        <h3>Second: Legitimate Needs of the Soul Versus the Tyranny of Caprice</h3>
+        <p>
+          Allah (God) placed within the soul natural inclinations and needs essential for sustaining life and cultivating the earth, such as the desire for survival, seeking provision, companionship, and rest. These needs are <strong>lawful and praiseworthy</strong> when pursued with moderation according to the scale of revelation and innate nature. <strong>Caprice (<em>Hawa</em>)</strong>, by contrast, is crossing the boundary, turning a means into an idolized end, and subjugating reason to fleeting appetite.
+        </p>
+
+        <div class="quran-verse">
+          “And do not follow desire, as it will lead you astray from the way of Allah (God).”
+          <span class="surah-ref">[Surah Sad: 26]</span>
+        </div>
+
+        <div class="quran-verse">
+          “But as for he who feared the position of his Lord and prevented the soul from unlawful inclination, then indeed, Paradise will be his refuge.”
+          <span class="surah-ref">[Surah An-Nazi‘at: 40–41]</span>
+        </div>
+
+        <h3>Third: The Criterion Distinguishing the Call of Innate Nature from Caprice</h3>
+        <p>
+          <em>The Blessed Reading</em> equips its bearer with a precise criterion to distinguish at every moment between the call of sound innate nature and the misleading pull of caprice:
+        </p>
+        <ol class="royal-list">
+          <li><strong>The Call of Innate Nature and Truth:</strong> Brings tranquility to the soul, gathers scattered thoughts, and yields light and benefit for the individual and those around them.</li>
+          <li><strong>The Call of Caprice and Heedlessness:</strong> Is accompanied by haste, inner agitation, and self-justification, ending in regret and constriction of the chest.</li>
+          <li><strong>Awareness of Matters Brings Intellectual Comfort:</strong> The more a person’s conscious knowledge of their motives and consequences grows, the more the soul settles and rests from the turmoil of hesitation, for awareness dispels the darkness of ignorance upon which caprice feeds.</li>
+        </ol>
+      </article>
+
+      <!-- Chapter 4 -->
+      <article id="ch4" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Chapter IV</span>
+          <h2>States of the Soul and the Ascent of Purification</h2>
+        </div>
+
+        <h3>First: The Fluctuation of the Soul Between Heedlessness and Awakening</h3>
+        <p>
+          The human soul is not a static, rigid entity; it is swift to respond and fluctuate between the tide of faith and awareness and the ebb of heedlessness and caprice. The Holy Qur’an unveiled these three states with remarkable clarity—not to make a person despair of their soul, but so they know where they stand at every moment and how to ascend:
+        </p>
+        <ul class="royal-list">
+          <li><strong>The Soul Commanding to Evil (<em>Al-Nafs Al-Ammarah</em>):</strong> The soul overcome by heedlessness that surrenders to earthly impulses and immediate appetites without restraint from reason or faith, urging its bearer toward harm and beautifying deviation.</li>
+          <li><strong>The Self-Reproaching Soul (<em>Al-Nafs Al-Lawwamah</em>):</strong> The dawn of awakening and life within the soul, wherein innate conscience stirs, reproaching its bearer upon shortcomings, feeling remorse for slips, and returning to the truth.</li>
+          <li><strong>The Tranquil Soul (<em>Al-Nafs Al-Mutma’innah</em>):</strong> The summit of purification and the fruit of <em>The Blessed Reading</em>, wherein the soul finds rest in the remembrance of Allah (God), and its inner motives harmonize completely with its outward conduct—free from inner conflict and anxious hesitation.</li>
+        </ul>
+
+        <div class="quran-verse">
+          “Indeed, the soul is a persistent enjoiner of evil, except those upon which my Lord has mercy.”
+          <span class="surah-ref">[Surah Yusuf: 53]</span>
+        </div>
+
+        <div class="quran-verse">
+          “And I swear by the reproaching soul.”
+          <span class="surah-ref">[Surah Al-Qiyamah: 2]</span>
+        </div>
+
+        <div class="quran-verse">
+          “O reassured soul, return to your Lord, well-pleased and pleasing to Him.”
+          <span class="surah-ref">[Surah Al-Fajr: 27–28]</span>
+        </div>
+
+        <h3>Second: The Ascent of Purification Through Pure Revelation and Action</h3>
+        <p>
+          Purification of the soul is not achieved through withdrawal from life, invented seclusions, or obscure affectations; for the religion of Allah (God) is complete and clear, accepting neither innovation nor external additions. Rather, purification is realized through <strong>direct connection with pure revelation (the Holy Qur’an)</strong> and the example of the Messenger ﷺ across four practical steps:
+        </p>
+        <ol class="royal-list">
+          <li><strong>Sincere Self-Observation and Accountability:</strong> Standing honestly with oneself to distinguish between sincere intention for truth and self-serving desire.</li>
+          <li><strong>Knowledge and Conscious Awareness:</strong> Since ignorance is the root of turmoil, true knowledge bestows intellectual comfort and emotional equilibrium upon the soul.</li>
+          <li><strong>Striving with Patience and Willpower:</strong> No obstacle on the path of self-knowledge is insurmountable when a person possesses genuine willpower and seeks help from Allah (God).</li>
+          <li><strong>Enduring Gratitude for the Blessing of Existence:</strong> Recognizing the immense gift of creation and guidance fills the soul with contentment and uproots resentment and panic.</li>
+        </ol>
+      </article>
+
+      <!-- Chapter 5 -->
+      <article id="ch5" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Chapter V</span>
+          <h2>Preparing the Soul for the Station of the Heart</h2>
+        </div>
+
+        <h3>First: The Soul Is the Vessel, and the Heart Is the Seat of Command</h3>
+        <p>
+          When a person’s awareness of their soul’s reality, the boundaries of its capability, the discipline of its freedom, and the path of its purification reaches maturity, they grasp a foundational truth: <strong>the soul is not the supreme commander within the human being</strong>; rather, it is the <strong>vessel and mount</strong> that carries the person through this earthly life. The true seat of command—and the abode of faith, certainty, and witnessing—is <strong>the Heart</strong>.
+        </p>
+
+        <div class="quran-verse">
+          “The Day when there will not benefit wealth or children, except one who comes to Allah (God) with a sound heart.”
+          <span class="surah-ref">[Surah Ash-Shu‘ara: 88–89]</span>
+        </div>
+
+        <p>
+          If the soul remains rebellious upon caprice, it clouds the heart and veils clarity of vision. When the soul is purified and settled upon innate nature, it becomes a <strong>crystalline vessel</strong> that receives the lights of the heart and carries out its command in obedience and serenity—uniting the outward and the inward in complete harmony.
+        </p>
+
+        <h3>Second: Completing the Bridge to the Third Pillar, <em>The Heart</em></h3>
+        <p>
+          Through this ordered structure, the wisdom behind the four-pillar architecture of <strong>Bright Lights School Rhazi</strong> becomes unmistakable:
+        </p>
+        <ul class="royal-list">
+          <li><strong>Through <em>The Blessed Reading</em> (First Pillar):</strong> We rectified the instrument of perception and united physical sight with inner insight at the Point of Clarity.</li>
+          <li><strong>Through <em>The Soul</em> (Second Pillar):</strong> We understood our human nature, recognized the boundaries of capability and freedom, and purified the vessel through pure revelation.</li>
+          <li><strong>Now the Path Opens Directly to <em>The Heart</em> (Third Pillar):</strong> Where the true essence of the human being resides, where certainty anchors, and where steadfastness in life is forged—preparing for the complete, holistic vision in <strong><em>The Essence</em> (Fourth Pillar)</strong>.</li>
+        </ul>
+
+        <div class="wisdom-card">
+          “The soul is a vessel and a mount, while the heart is the sovereign commander; when the vessel is purified, the sovereign shines with certainty.”
+        </div>
+      </article>
+
+      <!-- Conclusion -->
+      <article id="conclusion" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">Conclusion</span>
+          <h2>Conclusion: The Essence of Knowing the Soul</h2>
+        </div>
+
+        <div class="quran-verse">
+          “He has certainly succeeded who purifies himself, and mentions the name of his Lord and prays.”
+          <span class="surah-ref">[Surah Al-A‘la: 14–15]</span>
+        </div>
+
+        <p>
+          Knowledge of the soul is neither an intellectual luxury nor a plunge into misty illusions; it is the <strong>foundational origin of knowledge after faith in Allah (God)</strong> and the gateway to sound understanding of life. Whoever knows the boundaries of their capability humbles themselves before Allah (God) and relies upon Him; whoever disciplines their freedom by the light of revelation is emancipated from the slavery of caprice; and whoever purifies their soul through the Qur’an and righteous action tastes lasting tranquility and prepares their heart to receive the lights of certainty.
+        </p>
+        <p>
+          We ask Allah (God), the All-Knowing, the All-Wise, to make what we have written sincerely for His Noble Countenance, to benefit every reader seeking truth and peace, and to increase us in knowledge, understanding, and insight.
+        </p>
+      </article>
+
+      <!-- Footer -->
+      <footer class="book-footer">
+        <div class="salawat">May the peace, blessings, and grace of Allah (God) be upon our Master and Prophet Muhammad, his family, and all his companions; and all praise belongs to Allah (God), Lord of the worlds.</div>
+        <div class="footer-school">Bright Lights School Rhazi — The Four-Part Series (Second Pillar: The Soul)</div>
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>

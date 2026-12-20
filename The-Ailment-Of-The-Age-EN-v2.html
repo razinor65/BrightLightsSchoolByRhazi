@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ailment of the Age & Its Cure — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --navy: #06122b;
+    --navy-light: #0d2149;
+    --gold: #d4af37;
+    --gold-bright: #f7dc81;
+    --paper: #fdfbf7;
+    --ink: #1a202c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #eef1f6;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+  #book-toggle { display: none; }
+
+  /* Cover View */
+  .cover-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #132952 0%, #040b1a 100%);
+  }
+  #book-toggle:checked ~ .cover-wrapper {
+    display: none;
+  }
+  .book-cover {
+    width: 100%;
+    max-width: 470px;
+    min-height: 540px;
+    background: linear-gradient(160deg, var(--navy) 0%, #030a18 100%);
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65), 0 0 35px rgba(212, 175, 55, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    text-align: center;
+  }
+  .inner-frame {
+    border: 1.5px solid rgba(247, 220, 129, 0.65);
+    border-radius: 8px;
+    padding: 42px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .emblem {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-size: 2.05rem;
+    font-weight: bold;
+    line-height: 1.35;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+    margin: 18px 0;
+  }
+  .cover-divider {
+    width: 110px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    margin: 10px auto;
+  }
+  .open-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.5px;
+  }
+  .open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(247, 220, 129, 0.55);
+  }
+  .school-footer {
+    color: var(--gold-bright);
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-top: 24px;
+  }
+
+  /* Inside Book View */
+  .book-interior {
+    display: none;
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+  }
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+  }
+  .top-bar {
+    background: var(--navy);
+    color: var(--gold-bright);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-bar-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+  }
+  .bar-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .bar-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+  .bar-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .content-body {
+    padding: 48px 54px 64px;
+  }
+  .toc-section {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2d9c5;
+  }
+  .toc-section h2 {
+    color: var(--navy);
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+  }
+  .toc-list {
+    list-style: none;
+    padding-left: 16px;
+  }
+  .toc-list li {
+    margin-bottom: 8px;
+  }
+  .toc-list a {
+    color: var(--navy-light);
+    text-decoration: none;
+    font-size: 1.02rem;
+  }
+  .toc-list a:hover {
+    color: #9c7a1c;
+    text-decoration: underline;
+  }
+  .chapter-flow {
+    margin-bottom: 28px;
+  }
+  .chapter-flow h2 {
+    color: var(--navy);
+    font-size: 1.38rem;
+    margin-top: 26px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+  }
+  .chapter-flow p {
+    font-size: 1.12rem;
+    text-align: justify;
+    margin-bottom: 16px;
+    color: #222936;
+  }
+  .dedication-end {
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--gold);
+  }
+  .dedication-end h2 {
+    color: var(--navy);
+    font-size: 1.38rem;
+    margin-bottom: 12px;
+  }
+  .dedication-end p {
+    font-size: 1.12rem;
+    margin-bottom: 18px;
+    color: #222936;
+  }
+  .blessing-line {
+    font-weight: bold;
+    color: var(--navy);
+    font-size: 1.15rem;
+    margin-top: 14px;
+    text-align: center;
+  }
+  @media print {
+    .top-bar { display: none; }
+    .cover-wrapper { display: flex !important; page-break-after: always; min-height: 100vh; }
+    .book-interior { display: block !important; box-shadow: none; }
+  }
+  @media (max-width: 640px) {
+    .content-body { padding: 28px 22px 44px; }
+    .cover-title { font-size: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <div class="book-cover">
+    <div class="inner-frame">
+      <svg class="emblem" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="34" stroke="#f7dc81" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="40" cy="40" r="22" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="40" cy="40" r="6" fill="#f7dc81"/>
+      </svg>
+
+      <div>
+        <div class="cover-divider"></div>
+        <h1 class="cover-title">The Ailment of the Age & Its Cure</h1>
+        <div class="cover-divider"></div>
+      </div>
+
+      <div>
+        <label for="book-toggle" class="open-btn">Open Book →</label>
+        <div class="school-footer">Bright Lights School Rhazi</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="book-interior">
+  <div class="top-bar">
+    <span class="top-bar-title">The Ailment of the Age & Its Cure</span>
+    <div class="bar-actions">
+      <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+      <label for="book-toggle" class="bar-btn">Close Cover</label>
+    </div>
+  </div>
+
+  <div class="content-body">
+    <div class="toc-section">
+      <h2>Table of Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#introduction">Introduction: A Message to Every Human Being in This Age</a></li>
+<li><a href="#chapter-1">Chapter I: Diagnosing the Ailment of the Age — Abundance of Information and Dryness of the Soul</a></li>
+<li><a href="#chapter-2">Chapter II: The Tools of the Age Between Blessing and Burden</a></li>
+<li><a href="#chapter-3">Chapter III: The Healing Cure — Returning to the Point of Clarity</a></li>
+<li><a href="#chapter-4">Chapter IV: Humanity Will Never Find Anyone More Merciful or More Generous Than the One Who Created It</a></li>
+<li><a href="#chapter-5">Chapter V: The Fruits of Healing — Tranquility of the Heart and Cultivation of Life</a></li>
+<li><a href="#conclusion">Conclusion: Human Rest in Nearness to the Creator</a></li>
+<li><a href="#dedication">Dedication</a></li>
+      </ul>
+    </div>
+
+    
+    <section id="introduction" class="chapter-flow">
+      <h2>Introduction: A Message to Every Human Being in This Age</h2>
+      <p>Never in its long history has humanity witnessed such an abundance of information, speed of communication, and advancement in tools and sciences as it witnesses in our present age; and yet, never has humanity experienced such psychological confusion, existential anxiety, and feelings of loneliness and inner emptiness as it lives through today. In the heart of brightly lit cities, surrounded by screens that connect the farthest corners of the earth in a single instant, countless people walk with hearts burdened by exhaustion, minds crowded with conflicting thoughts, and thirsty souls searching for a meaning in which the heart may find rest and the mind may settle.</p>
+<p>From this reality, Bright Lights School Rhazi presents this book—The Ailment of the Age & Its Cure—to serve as an honest conversation from heart to heart, addressing every human being regardless of background, culture, or life experience, in clear, accessible language that causes the reader neither discomfort nor alienation, but rather places before them a pure mirror in which they see themselves and remember the supreme truth upon which they were created. This book neither quarrels with anyone nor condemns anyone; rather, it gently places its hand upon the source of pain in the life of the modern human being, and then opens the doors of healing and light step by step.</p>
+    </section>
+    
+    <section id="chapter-1" class="chapter-flow">
+      <h2>Chapter I: Diagnosing the Ailment of the Age — Abundance of Information and Dryness of the Soul</h2>
+      <p>If we reflect honestly and calmly upon the condition of the modern human being, we discover that the true ailment of the age does not lie in a lack of knowledge, but rather in the accumulation of material information alongside the absence of insightful awareness—the dilemma of abundant information and scarce consciousness. Today, human minds are filled with news, numbers, images, and relentless theories flowing day and night without pause; yet this information remains upon the surface of the mind like accumulated dust, never transforming into wisdom that illuminates the path, nor into tranquility that comforts the heart, but instead increasing the mind's fatigue, distraction, and bewilderment.</p>
+<p>Among the deepest manifestations of this ailment is the sharp separation that has afflicted the human being between the outward (apparent) and the inward (hidden). All attention has been poured into adorning outward appearances, developing machines, and chasing rapid material gains, while the human interior—the heart, the soul, and the innermost essence—has been left in severe neglect and dryness. Just as the physical body dries up and withers when deprived of fresh water, so too does the heart dry up and constrict when deprived of connection with its Creator and Originator; an inner void opens within the human being that wealth, status, and entertainment can never fill, because nothing in this existence finds its true rest except when connected to the Source that brought it into being.</p>
+<p>Thus, countless people today live in a state of constant intellectual turmoil—moving from headline to headline, and from desire to desire, as though chasing a mirage across a vast desert; the closer they draw to it, the more they find nothing, remaining trapped in a cycle of anxiety, fear of the future, regret over the past, and loss of peace in the present.</p>
+    </section>
+    
+    <section id="chapter-2" class="chapter-flow">
+      <h2>Chapter II: The Tools of the Age Between Blessing and Burden</h2>
+      <p>In a moment of distress or emotional reaction, some people may imagine that the problem lies within modern sciences, technology, or the tools of the age themselves. However, a balanced and fair perspective establishes a clear truth: the tools and sciences of the age are not an ailment in themselves; rather, they are blessings subjugated by the One Creator, Allah (God), for His servants. Every cosmic law discovered by humanity, and every technological instrument that facilitates communication, healing, and work, is part of what Allah (God) has placed at humanity's service upon earth so that life may be cultivated with goodness and mercy.</p>
+<p>The flaw occurs—and the blessing turns into a burden and a veil—only when these tools are used in heedlessness, and when the human being forgets the Generous Hand that subjugated them. When a person takes hold of a technological tool while possessing an inner point of light and awareness, that tool becomes a loyal servant aiding them in spreading goodness, acquiring beneficial knowledge, and serving humanity; yet when a person takes hold of it with an empty heart, heedless of wisdom, the tool becomes a master that steals their lifespan, scatters their attention, and separates them from themselves and from their Lord.</p>
+<p>The fault lies neither in the sea nor in the ship, but in the absence of the compass that guides the vessel amid the waves. The modern human being does not need to abandon life or oppose progress, but rather needs the inner compass that restores order to priorities within the soul—placing material tools in one's hand rather than in one's heart, and making instruments a means of human elevation rather than shackles that enslave the spirit.</p>
+    </section>
+    
+    <section id="chapter-3" class="chapter-flow">
+      <h2>Chapter III: The Healing Cure — Returning to the Point of Clarity</h2>
+      <p>If the ailment of the age is distraction, spiritual dryness, and the division between the outward and the inward, then the healing cure lies in reuniting the discerning mind and the living heart at a comprehensive station that Bright Lights School Rhazi calls the Point of Clarity. It is the station where a person pauses in sincerity and objectivity, far from the noise of daily life, to behold with both the eye of sight and the eye of insight the reality of their existence and the purpose for which they were created.</p>
+<p>The journey of healing begins when the human being acknowledges their absolute dependence upon the One Creator, Allah (God), who brought them forth from nothingness and endowed them with life, hearing, sight, and intellect. This honest recognition lifts from their shoulders the crushing weight of claiming independent control, freeing them from the illusion that they alone are responsible for carrying the burdens of the universe. Once the heart softens through this humility, its windows open to receive the light of guidance and wisdom, and spiritual dryness begins to vanish just as parched earth revives when blessed rain descends upon it.</p>
+<p>At the Point of Clarity, the human being learns how to purify their innermost intention and choose for their heart and mind the pure, unclouded spring of Divine Revelation sent down as mercy and guidance for all worlds—a spring that unites clarity of rational proof with the tranquility of sound innate nature, wherein the mind finds no contradiction and the heart feels no alienation, so every person discovers their true self and realizes that the Truth was always nearer to them than their own breath, waiting only for the door of the heart to be opened in sincerity and humility.</p>
+    </section>
+    
+    <section id="chapter-4" class="chapter-flow">
+      <h2>Chapter IV: Humanity Will Never Find Anyone More Merciful or More Generous Than the One Who Created It</h2>
+      <p>When a person in this fast-paced era searches for a shelter to relieve them from the harshness and fluctuations of life, they knock on many outward doors—seeking security in abundant wealth, in numerous relationships, or in constant busyness with work and entertainment—only to return at the end of the day feeling that their inner thirst remains unquenched. The reason for this is simple and clear to anyone who reflects: humanity will never find anyone more merciful or more generous than the One who created it, fashioned it in the best of forms, and subjugated for it everything on earth, so that the human being may find rest.</p>
+<p>Behold the mercy and generosity of Allah (God) toward you before your tongue ever uttered a single word: He brought you out of nothingness out of pure grace and bounty, formed you in the best of stature, granted you a mind that perceives, a heart that feels, and a soul that yearns for perfection, and then prepared this vast earth for you, subjugating everything within it—air, water, nourishment, natural laws, and human minds that innovate sciences to ease your life. Could the One who initiated you with such absolute generosity and all-encompassing mercy before you ever asked leave you lost and bewildered when you turn toward Him in sincerity and need?</p>
+<p>Realizing this truth removes all fear and illusion from the human heart. Once you know that your Lord is more merciful to you than you are to yourself and more merciful than all people combined, the barrier of estrangement between you and your Creator dissolves, and anxiety within your chest transforms into trust and serenity. Returning to Allah (God) is never a restriction that narrows human life; rather, it is the return of a child to the embrace of absolute Mercy, and the return of the soul to its first homeland where it finds its true rest and deep peace.</p>
+    </section>
+    
+    <section id="chapter-5" class="chapter-flow">
+      <h2>Chapter V: The Fruits of Healing — Tranquility of the Heart and Cultivation of Life</h2>
+      <p>When a person tastes this healing cure and settles at the Point of Clarity, connected to the mercy and generosity of their Creator, the signs of recovery begin to shine throughout their entire life like dawn breaking after a long night. The very first fruit they experience within themselves is the disappearance of intellectual distraction and turmoil; they now possess a steadfast scale by which to weigh news, ideas, and events, so daily storms no longer shake them, nor do screens or the clamor of marketplaces enslave them—instead, they live in the heart of the world with a calm, reassured heart.</p>
+<p>This inner peace then radiates outward into their relationship with people and society around them. A person who has found rest in the mercy and generosity of Allah (God) harbors no malice toward anyone and does not scramble greedily for what lies in the hands of others; rather, they become a source of mercy, justice, and benevolence for everyone around them. They see every human being as a brother or sister in humanity, treating them with kindness and honesty, aiding them in goodness, and offering gentle words and beneficial deeds without arrogance or harm.</p>
+<p>In this way, the healed human being unites inner soundness with outward cultivation—embracing the means of knowledge, work, and excellence in worldly life with energy and hope, knowing that everything upon earth has been subjugated for them by the grace of Allah (God) so they may find rest and fulfill their mission of cultivating the earth with goodness and peace. Thus, their entire life becomes a continuous blessing linked to gratitude, and steady footsteps moving toward the Light.</p>
+    </section>
+    
+    <section id="conclusion" class="chapter-flow">
+      <h2>Conclusion: Human Rest in Nearness to the Creator</h2>
+      <p>At the close of this book, a pure and unmistakable summary stands before everyone seeking healing from the ailment of the age: the crisis of modern humanity does not lie in a scarcity of tools, but in the distance of the heart from the Source of its life and rest. The moment a human being returns in sincerity and humility to the Point of Clarity, acknowledges their dependence upon their Creator, and recognizes with certainty that humanity will never find anyone more merciful or more generous than the One who created it, fashioned it in the best of forms, and subjugated for it everything on earth so that the human being may find rest, the clouds of anxiety and bewilderment disperse, giving way to a serenity beyond words.</p>
+<p>This book is an open invitation to every human being in this world—an invitation to grant your heart a moment of honesty and stillness, and to lift your gaze above the crowd of outward appearances to witness the mercy of the One who brought you into being and honored you, so your life may stand upright, your heart may find peace, and you may discover the rest you have long sought.</p>
+    </section>
+    
+
+    <section id="dedication" class="dedication-end">
+      <h2>Dedication</h2>
+      <p>We dedicate this blessed book to Allah (God), Lord of all the worlds and Creator of all humanity, asking Him by His infinite mercy and grace to make it purely for His noble sake, beneficial to His servants, and a message of light, healing, and comfort that guides every searching heart from distraction and anxiety to the shore of peace and certainty.</p>
+      <p class="blessing-line">Peace and blessing be upon the prophet</p>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

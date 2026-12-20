@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four Pillars Complete Collection — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --blue-deep: #050f24;
+    --blue-royal: #0b1f44;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Times, serif;
+    background: radial-gradient(circle at top, #102957 0%, #040b1a 100%);
+    color: var(--text-ink);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  input[name="view-state"] {
+    display: none;
+  }
+
+  .library-view {
+    display: none;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+
+  #state-home:checked ~ .library-view {
+    display: block;
+  }
+
+  .library-header {
+    text-align: center;
+    background: linear-gradient(145deg, var(--blue-royal), var(--blue-deep));
+    border: 2.5px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 26px 20px;
+    margin-bottom: 32px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.15);
+  }
+
+  .library-basmala {
+    color: var(--gold-bright);
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .library-main-title {
+    color: var(--gold-bright);
+    font-size: 2.15rem;
+    font-weight: bold;
+    margin: 4px 0;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+  }
+
+  .library-school {
+    color: var(--gold-primary);
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin-top: 6px;
+  }
+
+  .library-subtitle {
+    color: #e6d5a3;
+    font-size: 1.05rem;
+    margin-top: 8px;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .book-cover-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, var(--blue-accent) 0%, var(--blue-royal) 48%, var(--blue-deep) 100%);
+    border: 2.5px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(212, 175, 55, 0.15);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    user-select: none;
+  }
+
+  .book-cover-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), inset 0 0 32px rgba(247, 220, 129, 0.28);
+  }
+
+  .cover-frame {
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    border-radius: 10px;
+    padding: 20px 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .cover-frame::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px dashed rgba(247, 220, 129, 0.35);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+
+  .cover-basmala {
+    color: var(--gold-bright);
+    font-size: 0.92rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .cover-pillar {
+    display: inline-block;
+    color: var(--gold-primary);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: rgba(5, 15, 36, 0.65);
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    margin: 0 auto 12px;
+  }
+
+  .gold-divider {
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 10px auto;
+  }
+
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 1.85rem;
+    font-weight: bold;
+    margin: 8px 0;
+    line-height: 1.25;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+  }
+
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 10px 0 16px;
+  }
+
+  .open-btn-label {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: var(--blue-deep);
+    font-weight: bold;
+    font-size: 0.95rem;
+    padding: 7px 18px;
+    border-radius: 22px;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+  }
+
+  .book-reader {
+    display: none;
+    background-color: var(--ivory-paper);
+    min-height: 100vh;
+  }
+
+  #state-book1:checked ~ #reader-book1,
+  #state-book2:checked ~ #reader-book2,
+  #state-book3:checked ~ #reader-book3,
+  #state-book4:checked ~ #reader-book4 {
+    display: block;
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: linear-gradient(90deg, var(--blue-deep), var(--blue-royal), var(--blue-deep));
+    border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .bar-btn {
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 5px 11px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .bar-btn:hover {
+    background: var(--gold-primary);
+    color: var(--blue-deep);
+    font-weight: bold;
+  }
+
+  .bar-btn-home {
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: var(--blue-deep);
+    font-weight: bold;
+    border-color: var(--gold-bright);
+  }
+
+  .reader-content {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 32px 22px 70px;
+  }
+
+  .book-top-banner {
+    text-align: center;
+    padding: 26px 20px;
+    background: linear-gradient(145deg, var(--blue-royal), var(--blue-deep));
+    color: var(--gold-bright);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    margin-bottom: 28px;
+  }
+
+  .book-top-banner .basmala {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .book-top-banner h1 {
+    font-size: 2.25rem;
+    margin: 6px 0;
+  }
+
+  .book-top-banner .school {
+    font-size: 1.2rem;
+    color: var(--gold-primary);
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5dcc5;
+    border-left: 5px solid var(--blue-royal);
+    border-radius: 10px;
+    padding: 26px 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  }
+
+  .dedication-box {
+    background: var(--ivory-card);
+    border: 1.5px solid var(--gold-primary);
+    text-align: center;
+  }
+
+  .dedication-basmala {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--blue-royal);
+    margin-bottom: 10px;
+  }
+
+  .toc-box {
+    background: var(--ivory-card);
+    border-left: 5px solid var(--gold-primary);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin-top: 12px;
+    margin-left: 0;
+  }
+
+  .toc-list li {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #d5cab0;
+  }
+
+  .toc-list a {
+    color: var(--blue-royal);
+    text-decoration: none;
+    font-size: 1.08rem;
+    font-weight: bold;
+  }
+
+  .toc-list a:hover {
+    color: var(--gold-dark);
+  }
+
+  h2.sec-title {
+    color: var(--blue-deep);
+    font-size: 1.55rem;
+    border-bottom: 2px solid var(--gold-primary);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+
+  h3.sub-title {
+    color: var(--blue-accent);
+    font-size: 1.25rem;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 1.12rem;
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 10px 0 16px 26px;
+    font-size: 1.1rem;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  .ayah {
+    background: linear-gradient(to right, #f9f5e8, #fffdf7);
+    border-left: 4px solid var(--gold-primary);
+    border-right: 1px solid #eadfb9;
+    border-top: 1px solid #eadfb9;
+    border-bottom: 1px solid #eadfb9;
+    padding: 15px 18px;
+    margin: 18px 0;
+    border-radius: 8px;
+    font-size: 1.16rem;
+    color: var(--blue-deep);
+    font-weight: bold;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .ayah-ref {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--gold-dark);
+    margin-top: 5px;
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  .wisdom {
+    background: linear-gradient(145deg, var(--blue-deep), var(--blue-royal));
+    color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 1.18rem;
+    font-weight: bold;
+  }
+
+  .salawat-footer {
+    text-align: center;
+    padding: 22px 18px;
+    background: linear-gradient(145deg, var(--blue-deep), var(--blue-royal));
+    color: var(--gold-bright);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    margin-top: 30px;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
+  .bottom-return {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  @media print {
+    .library-view, .sticky-bar, .bottom-return {
+      display: none !important;
+    }
+    body {
+      background: #ffffff;
+    }
+    .card {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      break-inside: avoid;
+    }
+  }
+</style>
+<script>
+  function openBook(bid) {
+    document.getElementById('state-' + bid).checked = true;
+    window.scrollTo(0, 0);
+  }
+  function closeBook() {
+    document.getElementById('state-home').checked = true;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+
+<input type="radio" name="view-state" id="state-home" checked>
+<input type="radio" name="view-state" id="state-book1">
+<input type="radio" name="view-state" id="state-book2">
+<input type="radio" name="view-state" id="state-book3">
+<input type="radio" name="view-state" id="state-book4">
+
+<div class="library-view">
+  <header class="library-header">
+    <div class="library-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+    <h1 class="library-main-title">The Four Pillars Complete Collection</h1>
+    <div class="library-school">Bright Lights School Rhazi</div>
+    <div class="library-subtitle">Click on any book cover to open and read its full Table of Contents and all five chapters</div>
+  </header>
+
+  <div class="books-grid">
+    
+    <label for="state-book1" class="book-cover-card" onclick="openBook('book1')">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div class="cover-pillar">The First Pillar</div>
+          <div class="gold-divider"></div>
+          <h2 class="cover-title">The Blessed Reading</h2>
+          <div class="gold-divider"></div>
+        </div>
+        <div>
+          <div class="cover-school">Bright Lights School Rhazi</div>
+          <span class="open-btn-label">Click to Open Book</span>
+        </div>
+      </div>
+    </label>
+    
+    <label for="state-book2" class="book-cover-card" onclick="openBook('book2')">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div class="cover-pillar">The Second Pillar</div>
+          <div class="gold-divider"></div>
+          <h2 class="cover-title">The Soul</h2>
+          <div class="gold-divider"></div>
+        </div>
+        <div>
+          <div class="cover-school">Bright Lights School Rhazi</div>
+          <span class="open-btn-label">Click to Open Book</span>
+        </div>
+      </div>
+    </label>
+    
+    <label for="state-book3" class="book-cover-card" onclick="openBook('book3')">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div class="cover-pillar">The Third Pillar</div>
+          <div class="gold-divider"></div>
+          <h2 class="cover-title">The Heart</h2>
+          <div class="gold-divider"></div>
+        </div>
+        <div>
+          <div class="cover-school">Bright Lights School Rhazi</div>
+          <span class="open-btn-label">Click to Open Book</span>
+        </div>
+      </div>
+    </label>
+    
+    <label for="state-book4" class="book-cover-card" onclick="openBook('book4')">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div class="cover-pillar">The Fourth Pillar</div>
+          <div class="gold-divider"></div>
+          <h2 class="cover-title">The Essence</h2>
+          <div class="gold-divider"></div>
+        </div>
+        <div>
+          <div class="cover-school">Bright Lights School Rhazi</div>
+          <span class="open-btn-label">Click to Open Book</span>
+        </div>
+      </div>
+    </label>
+    
+  </div>
+</div>
+
+
+    <div id="reader-book1" class="book-reader">
+      <nav class="sticky-bar">
+        <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to Collection</label>
+        <a href="#toc-book1" class="bar-btn">Contents</a>
+        <a href="#b1-intro" class="bar-btn">Introduction</a>
+<a href="#b1-ch1" class="bar-btn">Chapter I</a>
+<a href="#b1-ch2" class="bar-btn">Chapter II</a>
+<a href="#b1-ch3" class="bar-btn">Chapter III</a>
+<a href="#b1-ch4" class="bar-btn">Chapter IV</a>
+<a href="#b1-ch5" class="bar-btn">Chapter V</a>
+<a href="#b1-end" class="bar-btn">Conclusion</a>
+
+        <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+      </nav>
+
+      <div class="reader-content">
+        <div class="book-top-banner">
+          <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div style="color:#d4af37; font-size:1.05rem; margin-bottom:4px;">The First Pillar</div>
+          <h1>The Blessed Reading</h1>
+          <div class="school">Bright Lights School Rhazi</div>
+        </div>
+
+        <section class="card dedication-box">
+          <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+          <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a key to inner insight and certainty.</p>
+        </section>
+
+        <section id="toc-book1" class="card toc-box">
+          <h2 class="sec-title">Table of Contents</h2>
+          <ul class="toc-list">
+            <li><a href="#b1-intro">Introduction: The Covenant of the First Reading (Purifying Intention and Purpose)</a></li>
+<li><a href="#b1-ch1">Chapter I: The Blessed Reading (Foundations of Innate Nature and Modern Awareness)</a></li>
+<li><a href="#b1-ch2">Chapter II: Where the Two Eyes Meet Together at the Point of Clarity</a></li>
+<li><a href="#b1-ch3">Chapter III: The Wisdom Behind the Scene of Existence and the Supreme Goal</a></li>
+<li><a href="#b1-ch4">Chapter IV: The Station of Witnessing and Steadfastness of Heart Amid Changing Conditions</a></li>
+<li><a href="#b1-ch5">Chapter V: Decreed Destiny and the Reality of Arrival</a></li>
+<li><a href="#b1-end">Conclusion: Summary of the Blessed Reading</a></li>
+
+          </ul>
+        </section>
+
+        
+        <section id="b1-intro" class="card">
+          <h2 class="sec-title">Introduction: The Covenant of the First Reading (Purifying Intention and Purpose)</h2>
+          
+                <div class="ayah">“Read in the name of your Lord who created.”<span class="ayah-ref">[Surah Al-‘Alaq: 1]</span></div>
+                <p>All praise is due to Allah (God), who taught by the pen and taught humanity what it knew not; and may peace and blessings be upon His Chosen Messenger ﷺ, who was sent with the pure revelation to bring people out from the darkness of illusion and blind imitation into the light of innate nature (<em>Fitrah</em>) and certainty.</p>
+                <p>The very first command revealed from heaven was not a call to casual, aimless reading; rather, it was bound to a foundational condition that determines the destiny of all knowledge: <strong>“In the name of your Lord.”</strong> The Blessed Reading begins by purifying purpose and dedicating intention solely to Allah (God), far removed from seeking status or sterile debate.</p>
+                <p>Many people fall into a grave illusion when they assume that good intention alone suffices without soundness of method; whereas true blessing is achieved only when <strong>purity of purpose</strong> unites with <strong>uprightness of method</strong> upon the light of pure revelation. Hence, <strong>“The Blessed Reading”</strong> stands as the First Pillar and firm foundation of the comprehensive series of <strong>Bright Lights School Rhazi</strong>—for whoever fails to rectify the instrument of perception and reading will find their vision of the soul, the heart, and the essence thrown into confusion.</p>
+                
+        </section>
+        
+        <section id="b1-ch1" class="card">
+          <h2 class="sec-title">Chapter I: The Blessed Reading (Foundations of Innate Nature and Modern Awareness)</h2>
+          
+                <h3 class="sub-title">First: Self-Knowledge Is the Root of Reading</h3>
+                <p>True knowledge for the human being begins with <strong>knowing oneself</strong> and the sound innate nature (<em>Fitrah</em>) upon which Allah (God) created humanity, and then turns outward to read the signs of Allah (God) across the horizons. The human being was not created as an empty, wandering blank slate, but was created complete in innate disposition, prepared to recognize truth and distinguish guidance from misguidance.</p>
+                <div class="ayah">“So direct your face toward the religion, inclining to truth—the innate nature (Fitrah) of Allah (God) upon which He has created all people. No change should there be in the creation of Allah (God).”<span class="ayah-ref">[Surah Ar-Rum: 30]</span></div>
+                <h3 class="sub-title">Second: Conscious Engagement with Modern Sciences and Technology</h3>
+                <p>In our modern era—overflowing with sciences, technologies, and artificial intelligence—The Blessed Reading grants the reader a precise balance uniting conscious openness with spiritual steadfastness:</p>
+                <ul>
+                  <li><strong>Conscious utilization of modern tools:</strong> Beneficial knowledge and contemporary instruments are blessings subjected to humanity for building the earth and serving humankind.</li>
+                  <li><strong>Preserving the reference of innate nature and revelation:</strong> Technology and information must never become a veil that dulls the heart or scatters focus, but must remain instruments governed by the light of faith and wisdom.</li>
+                </ul>
+                
+        </section>
+        
+        <section id="b1-ch2" class="card">
+          <h2 class="sec-title">Chapter II: Where the Two Eyes Meet Together at the Point of Clarity</h2>
+          
+                <div class="wisdom">“When the eye of physical sight and the eye of inner insight unite at the Point of Clarity, confusion vanishes and the face of truth is unveiled.”</div>
+                <h3 class="sub-title">First: Exposing the Roots of Philosophical Fragmentation Between the Apparent and the Hidden</h3>
+                <p>Deviant human philosophies—from ancient Greek philosophy and its offshoots onward—went astray when they tore apart the harmony of truth and severed the <strong>Apparent</strong> (<em>Zahir</em>) from the <strong>Hidden</strong> (<em>Batin</em>). One faction confined itself to the material <strong>eye of physical sight</strong>, denying the unseen until its spirit dried up; another drowned in fantasies and illusions detached from reality and divine law, leaving the intellect agitated and trapped in perpetual existential anxiety.</p>
+                <h3 class="sub-title">Second: The Point of Clarity Where Sight and Insight Converge</h3>
+                <p>In <strong>Bright Lights School Rhazi</strong>, there is no enmity between science and faith, and no split between the apparent and the hidden. Rather, the <strong>eye of physical sight</strong> (which observes causes and events in the seen world) and the <strong>eye of inner insight</strong> (which perceives wisdom, purpose, and the Causer of all causes, Allah (God)) converge at <strong>the Point of Clarity</strong>.</p>
+                <div class="ayah">“Say: This is my way; I invite to Allah (God) with clear insight—I and those who follow me.”<span class="ayah-ref">[Surah Yusuf: 108]</span></div>
+                <p>At this luminous point, the human being beholds the universe as one harmonious book whose parts never contradict one another—bringing rest to the mind and tranquility to the heart.</p>
+                
+        </section>
+        
+        <section id="b1-ch3" class="card">
+          <h2 class="sec-title">Chapter III: The Wisdom Behind the Scene of Existence and the Supreme Goal</h2>
+          
+                <div class="ayah">“Did you then think that We created you in vain, and that to Us you would not be returned?”<span class="ayah-ref">[Surah Al-Mu’minun: 115]</span></div>
+                <h3 class="sub-title">First: Existence Is a Complete Masterpiece Pointing to the Perfection of the Fashioner</h3>
+                <p>Existence is neither futility nor coincidence; it is a finely ordered, complete scene testifying to the perfection of the Creator, the Originator, the Fashioner—Allah (God) Most High. Every sign in the cosmos explains the oneness and majesty of Allah (God) to whoever reads well and frees themselves from arrogance and whim.</p>
+                <h3 class="sub-title">Second: The Supreme Goal of the Blessed Reading</h3>
+                <p>The purpose of reading is not to stockpile information in the mind for boasting or disputation. Its supreme goal is to elevate knowledge from dry intellectual awareness into the living light of certainty that rectifies the heart and bears righteous action:</p>
+                <div class="wisdom">“Faith is the spirit of knowledge, and certainty is the spirit of faith.”</div>
+                
+        </section>
+        
+        <section id="b1-ch4" class="card">
+          <h2 class="sec-title">Chapter IV: The Station of Witnessing and Steadfastness of Heart Amid Changing Conditions</h2>
+          
+                <h3 class="sub-title">First: Shifting Conditions Are a Universal Law</h3>
+                <p>The conditions of life alternate between ease and hardship, health and illness, calm and trial. Whoever stops at the outward appearance of causes alone grows anxious and dismayed; whereas one who rises through The Blessed Reading perceives the wisdom and gentleness of Allah (God) behind every event.</p>
+                <h3 class="sub-title">Second: The Station of Witnessing and Absolute Gratitude</h3>
+                <p>When the light of The Blessed Reading settles in the heart, the human being ascends to the <strong>Station of Witnessing</strong>—beholding the signs of Allah (God) in every affair, and realizing that the blessing of existence calls for <strong>absolute gratitude to Allah (God)</strong> in prosperity and adversity alike, so the heart stands firm and unshaken before life’s storms.</p>
+                <div class="ayah">“Those who believe and whose hearts find rest in the remembrance of Allah (God). Unquestionably, by the remembrance of Allah (God) hearts are assured.”<span class="ayah-ref">[Surah Ar-Ra‘d: 28]</span></div>
+                
+        </section>
+        
+        <section id="b1-ch5" class="card">
+          <h2 class="sec-title">Chapter V: Decreed Destiny and the Reality of Arrival</h2>
+          
+                <div class="ayah">“And you do not will except that Allah (God) wills—Lord of the worlds.”<span class="ayah-ref">[Surah At-Takwir: 29]</span></div>
+                <h3 class="sub-title">First: Freedom of Effort and the Absolute Will of Allah (God)</h3>
+                <p>The person of The Blessed Reading knows they possess will and choice to strive and take lawful means, yet nothing occurs in the dominion of Allah (God) except what Allah (God) wills. Thus, they unite earnest action with complete contentment in decreed destiny.</p>
+                <h3 class="sub-title">Second: The Reality of Arrival</h3>
+                <p>The reality of arrival lies neither in claiming supernatural feats nor in withdrawing from life; rather, it lies in <strong>uprightness upon the command of Allah (God), serenity of heart, and benefiting humanity</strong>. With the completion of this First Pillar, the path opens smoothly toward the Second Pillar: <strong>“The Soul.”</strong></p>
+                
+        </section>
+        
+        <section id="b1-end" class="card">
+          <h2 class="sec-title">Conclusion: Summary of the Blessed Reading</h2>
+          
+                <p>The Blessed Reading is the first key to the Four Pillars. Whoever purifies their intention for Allah (God), unites the eye of physical sight and the eye of inner insight at the Point of Clarity, and ascends from knowledge to faith and certainty has set foot upon the very first step of comprehensive existential understanding.</p>
+                <div class="salawat-footer">May Allah (God) send peace, blessings, and grace upon our Master and Prophet Muhammad, and upon his family and all his companions; and all praise is due to Allah (God), Lord of the worlds.</div>
+                
+        </section>
+        
+
+        <div class="bottom-return">
+          <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to The Four Pillars Collection</label>
+        </div>
+      </div>
+    </div>
+    
+    <div id="reader-book2" class="book-reader">
+      <nav class="sticky-bar">
+        <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to Collection</label>
+        <a href="#toc-book2" class="bar-btn">Contents</a>
+        <a href="#b2-intro" class="bar-btn">Introduction</a>
+<a href="#b2-ch1" class="bar-btn">Chapter I</a>
+<a href="#b2-ch2" class="bar-btn">Chapter II</a>
+<a href="#b2-ch3" class="bar-btn">Chapter III</a>
+<a href="#b2-ch4" class="bar-btn">Chapter IV</a>
+<a href="#b2-ch5" class="bar-btn">Chapter V</a>
+<a href="#b2-end" class="bar-btn">Conclusion</a>
+
+        <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+      </nav>
+
+      <div class="reader-content">
+        <div class="book-top-banner">
+          <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div style="color:#d4af37; font-size:1.05rem; margin-bottom:4px;">The Second Pillar</div>
+          <h1>The Soul</h1>
+          <div class="school">Bright Lights School Rhazi</div>
+        </div>
+
+        <section class="card dedication-box">
+          <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+          <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a light by which they perceive the realities of their souls and are guided unto Him.</p>
+        </section>
+
+        <section id="toc-book2" class="card toc-box">
+          <h2 class="sec-title">Table of Contents</h2>
+          <ul class="toc-list">
+            <li><a href="#b2-intro">Introduction: From the Blessed Reading to Self-Knowledge</a></li>
+<li><a href="#b2-ch1">Chapter I: The Reality of the Soul and the Origin of Its Creation</a></li>
+<li><a href="#b2-ch2">Chapter II: Boundaries of Human Capability and Disciplined Freedom</a></li>
+<li><a href="#b2-ch3">Chapter III: Motives of the Soul Between Upbringing and Whim</a></li>
+<li><a href="#b2-ch4">Chapter IV: States of the Soul and the Ascent of Purification</a></li>
+<li><a href="#b2-ch5">Chapter V: Preparing the Soul for the Station of the Heart</a></li>
+<li><a href="#b2-end">Conclusion: Summary of Knowledge of the Soul</a></li>
+
+          </ul>
+        </section>
+
+        
+        <section id="b2-intro" class="card">
+          <h2 class="sec-title">Introduction: From the Blessed Reading to Self-Knowledge</h2>
+          
+                <div class="ayah">“We will show them Our signs in the horizons and within themselves until it becomes clear to them that it is the truth.”<span class="ayah-ref">[Surah Fussilat: 53]</span></div>
+                <p>All praise is due to Allah (God), who created and proportioned, measured and guided, and placed within the human soul a supreme sign testifying to His oneness and wisdom; and may peace and blessings be upon His Chosen Messenger ﷺ, who was sent with the pure revelation to purify souls and bring them out from the darkness of illusion into the light of certainty.</p>
+                <p>Having established in the First Pillar—<strong>“The Blessed Reading”</strong>—the principles of sound perception, we now move to the <strong>Second Pillar</strong> of the comprehensive picture: <strong>“The Soul”</strong>; for the very first object toward which the instrument of sound reading must be directed is the human soul carried within oneself.</p>
+                <p>In <strong>Bright Lights School Rhazi</strong>, our sole fountainhead in understanding the soul is the <strong>pure revelation (the Noble Qur’an)</strong> and sound innate nature—far removed from materialist philosophies that reduce the human being to mere flesh, and far removed from invented illusions and alien terminologies that have no root in the Book of Allah (God) or the Sunnah of His Messenger ﷺ.</p>
+                
+        </section>
+        
+        <section id="b2-ch1" class="card">
+          <h2 class="sec-title">Chapter I: The Reality of the Soul and the Origin of Its Creation</h2>
+          
+                <h3 class="sub-title">First: Divine Formation Between Clay and the Breath of Spirit</h3>
+                <p>In creating the human being, Allah (God) united two realms in wondrous equilibrium: the <strong>earthly origin (clay)</strong>, which connects humanity to the world of matter and physical causes, and the <strong>divine breath (spirit)</strong>, which bestows life, consciousness, perception, and connection to the Creator.</p>
+                <div class="ayah">“And by the soul and He who proportioned it, and inspired it with discernment of its wickedness and its righteousness: he has succeeded who purifies it, and he has failed who instills it with corruption.”<span class="ayah-ref">[Surah Ash-Shams: 7–10]</span></div>
+                <h3 class="sub-title">Second: Innate Proportioning and the Trust of Accountability</h3>
+                <p>Allah (God) created the human soul complete in innate nature, inspired to discern between what rectifies it and what corrupts it, and entrusted it with moral responsibility in justice and mercy—for Allah (God) does not burden any soul beyond its capacity, and every soul is held in pledge for what it has earned.</p>
+                
+        </section>
+        
+        <section id="b2-ch2" class="card">
+          <h2 class="sec-title">Chapter II: Boundaries of Human Capability and Disciplined Freedom</h2>
+          
+                <h3 class="sub-title">First: Human Capability Is Real Yet Bounded by Universal Laws</h3>
+                <p>Human capability is genuine, yet it is <strong>inherently limited and governed</strong> by divine decrees and absolute will, by natural and cosmic laws, and by moral and scriptural boundaries. Recognizing these limits protects the human being from arrogance in success and from despair in trial.</p>
+                <div class="ayah">“And say: The truth is from your Lord; so whoever wills—let him believe; and whoever wills—let him disbelieve.”<span class="ayah-ref">[Surah Al-Kahf: 29]</span></div>
+                <h3 class="sub-title">Second: Human Freedom Is Innate and Bounded, Not Chaotic</h3>
+                <p>Allah (God) endowed humanity with freedom of choice, reading, thought, and expression; yet this freedom is <strong>innate and bounded</strong> by the scale of truth and justice, not lawless chaos. True freedom is liberation from servitude to anything other than Allah (God), and release from the captivity of desires and illusions.</p>
+                
+        </section>
+        
+        <section id="b2-ch3" class="card">
+          <h2 class="sec-title">Chapter III: Motives of the Soul Between Upbringing and Whim</h2>
+          
+                <h3 class="sub-title">First: Deep-Seated Roots of Moral Values and Motives</h3>
+                <p>The soul moves according to deep internal motives and values shaped through upbringing, environment, and conscious awareness. Rectifying outward conduct begins by rectifying inner motives and nurturing them upon sincere principles.</p>
+                <h3 class="sub-title">Second: Legitimate Needs of the Soul vs. the Tyranny of Whim</h3>
+                <p>The natural needs of the soul are lawful and praiseworthy when fulfilled with moderation; whereas <strong>whim (<em>Hawa</em>)</strong> is exceeding boundaries and subjugating reason to fleeting desire. Sincere awareness brings intellectual comfort to the soul and enables it to distinguish the tranquil call of innate nature from the agitated call of whim.</p>
+                <div class="ayah">“But as for he who feared the standing before his Lord and restrained the soul from vain desire, then indeed, Paradise will be his refuge.”<span class="ayah-ref">[Surah An-Nazi‘at: 40–41]</span></div>
+                
+        </section>
+        
+        <section id="b2-ch4" class="card">
+          <h2 class="sec-title">Chapter IV: States of the Soul and the Ascent of Purification</h2>
+          
+                <h3 class="sub-title">First: The Three States of the Soul in the Qur’an</h3>
+                <ul>
+                  <li><strong>The Soul Commanding to Evil (<em>Al-Nafs Al-Ammarah</em>):</strong> Overcome by heedlessness and surrendered to impulsive desires without restraint.</li>
+                  <li><strong>The Self-Reproaching Soul (<em>Al-Nafs Al-Lawwamah</em>):</strong> Where innate conscience awakens, reproaching the person upon falling short and returning them to truth.</li>
+                  <li><strong>The Tranquil Soul (<em>Al-Nafs Al-Mutma’innah</em>):</strong> Settled in the remembrance of Allah (God), where outward conduct harmonizes completely with inward faith.</li>
+                </ul>
+                <div class="ayah">“O tranquil soul, return to your Lord, well-pleased and pleasing to Him.”<span class="ayah-ref">[Surah Al-Fajr: 27–28]</span></div>
+                <h3 class="sub-title">Second: Purification Through Pure Revelation and Action</h3>
+                <p>Purification of the soul is achieved through direct attachment to the Noble Qur’an and the Sunnah of the Prophet ﷺ via sincere self-accounting, knowledge and awareness, striving with willpower, and constant gratitude for the blessing of existence—without monastic isolation or religious innovation.</p>
+                
+        </section>
+        
+        <section id="b2-ch5" class="card">
+          <h2 class="sec-title">Chapter V: Preparing the Soul for the Station of the Heart</h2>
+          
+                <p>Once awareness of the soul is complete, the human being realizes that <strong>the soul is not the supreme commander within the human being</strong>, but rather the <strong>vessel and mount</strong>; whereas the true center of command and seat of faith and certainty is <strong>the Heart</strong>.</p>
+                <p>When the soul is purified by pure revelation and settled upon innate nature, it becomes a clear vessel receptive to the lights of the heart and obedient to its guidance in complete harmony—paving the way for the Third Pillar: <strong>“The Heart.”</strong></p>
+                
+        </section>
+        
+        <section id="b2-end" class="card">
+          <h2 class="sec-title">Conclusion: Summary of Knowledge of the Soul</h2>
+          
+                <div class="ayah">“He has certainly succeeded who purifies himself, and mentions the name of his Lord and prays.”<span class="ayah-ref">[Surah Al-A‘la: 14–15]</span></div>
+                <p>Whoever recognizes the limits of their capability humbles themselves before Allah (God) and seeks His aid; whoever disciplines their freedom by the light of revelation is freed from slavery to whim; and whoever purifies their soul through the Qur’an and righteous deeds tastes serenity and prepares their heart to receive the lights of certainty.</p>
+                <div class="salawat-footer">May Allah (God) send peace, blessings, and grace upon our Master and Prophet Muhammad, and upon his family and all his companions; and all praise is due to Allah (God), Lord of the worlds.</div>
+                
+        </section>
+        
+
+        <div class="bottom-return">
+          <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to The Four Pillars Collection</label>
+        </div>
+      </div>
+    </div>
+    
+    <div id="reader-book3" class="book-reader">
+      <nav class="sticky-bar">
+        <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to Collection</label>
+        <a href="#toc-book3" class="bar-btn">Contents</a>
+        <a href="#b3-intro" class="bar-btn">Introduction</a>
+<a href="#b3-ch1" class="bar-btn">Chapter I</a>
+<a href="#b3-ch2" class="bar-btn">Chapter II</a>
+<a href="#b3-ch3" class="bar-btn">Chapter III</a>
+<a href="#b3-ch4" class="bar-btn">Chapter IV</a>
+<a href="#b3-ch5" class="bar-btn">Chapter V</a>
+<a href="#b3-end" class="bar-btn">Conclusion</a>
+
+        <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+      </nav>
+
+      <div class="reader-content">
+        <div class="book-top-banner">
+          <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div style="color:#d4af37; font-size:1.05rem; margin-bottom:4px;">The Third Pillar</div>
+          <h1>The Heart</h1>
+          <div class="school">Bright Lights School Rhazi</div>
+        </div>
+
+        <section class="card dedication-box">
+          <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+          <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a light that revives hearts and makes them steadfast upon truth and certainty.</p>
+        </section>
+
+        <section id="toc-book3" class="card toc-box">
+          <h2 class="sec-title">Table of Contents</h2>
+          <ul class="toc-list">
+            <li><a href="#b3-intro">Introduction: The Person Is His Heart — Center of Command and Seat of Faith</a></li>
+<li><a href="#b3-ch1">Chapter I: The Reality of the Heart and Its Existential Function</a></li>
+<li><a href="#b3-ch2">Chapter II: Soundness of the Heart and Its Purification from Impurities</a></li>
+<li><a href="#b3-ch3">Chapter III: Life of the Heart Through Revelation and Intimate Prayer to Its Lord</a></li>
+<li><a href="#b3-ch4">Chapter IV: Steadfastness of the Heart Before Trials and Shifting Conditions</a></li>
+<li><a href="#b3-ch5">Chapter V: The Sound Heart Is the Gateway to Perceiving “The Essence”</a></li>
+<li><a href="#b3-end">Conclusion: Summary of the Understanding of the Heart</a></li>
+
+          </ul>
+        </section>
+
+        
+        <section id="b3-intro" class="card">
+          <h2 class="sec-title">Introduction: The Person Is His Heart — Center of Command and Seat of Faith</h2>
+          
+                <div class="ayah">“The Day when neither wealth nor children will benefit anyone—except one who comes to Allah (God) with a sound heart.”<span class="ayah-ref">[Surah Ash-Shu‘ara: 88–89]</span></div>
+                <p>All praise is due to Allah (God), the Turner of hearts and sights, who made the heart the place of His gaze and the dwelling of His light; and may peace and blessings be upon His Chosen Messenger ﷺ, who was sent with the pure revelation to cleanse hearts from the stains of polytheism and illusion and fill them with certainty and tranquility.</p>
+                <p>In true reality and essence, <strong>the person is his heart</strong>; the tongue is merely the interpreter of the heart, and the limbs are merely soldiers executing its command. When the heart is sound and illuminated by the light of pure revelation, the tongue becomes upright, the limbs find balance, and the human being beholds the path of truth with unmistakable clarity.</p>
+                
+        </section>
+        
+        <section id="b3-ch1" class="card">
+          <h2 class="sec-title">Chapter I: The Reality of the Heart and Its Existential Function</h2>
+          
+                <h3 class="sub-title">First: The Perceiving, Reasoning Heart</h3>
+                <p>In the scale of revelation, the heart is not merely a physical organ pumping blood; behind that physical form lies a subtle, perceiving reality that serves as the <strong>center of consciousness, comprehension, and faith</strong>.</p>
+                <div class="ayah">“For indeed, it is not eyes that are blinded, but blinded are the hearts which are within the breasts.”<span class="ayah-ref">[Surah Al-Hajj: 46]</span></div>
+                <h3 class="sub-title">Second: The Heart Is the Meeting Point of the Apparent and the Hidden</h3>
+                <p>A <strong>sound heart</strong> resolves the philosophical split between the apparent and the hidden; it is the center of inner unity within the human being, where the heart affirms with certainty what physical sight beholds in the horizons, and inward faith shines outward through upright, just conduct.</p>
+                <h3 class="sub-title">Third: Faith Is the Spirit of Knowledge, and Certainty Is the Spirit of Faith</h3>
+                <p><strong>Knowledge without faith is dry and suffocating to the heart</strong>—it fills the head with data yet leaves the chest constricted and bewildered. Life and light enter knowledge only when faith in Allah (God) flows through it, reaching its summit in unshakable certainty.</p>
+                
+        </section>
+        
+        <section id="b3-ch2" class="card">
+          <h2 class="sec-title">Chapter II: Soundness of the Heart and Its Purification from Impurities</h2>
+          
+                <h3 class="sub-title">First: The Meaning of a Sound Heart</h3>
+                <p>A <strong>sound heart</strong> (<em>Qalb Salim</em>) in the Noble Qur’an is a heart free from associating partners with Allah (God) in worship, free from hypocrisy in intent, and cleansed from malice, envy, arrogance, and attachment to anything other than Allah (God).</p>
+                <h3 class="sub-title">Second: Purifying the Heart Through Sincere Return to Allah (God)</h3>
+                <p>Whenever the dust of worldly distraction or slips of the soul cloud the heart, it regains its clarity through sincere seeking of forgiveness, renewed repentance, and dedicating intention solely to Allah (God).</p>
+                <div class="ayah">“Indeed, Allah (God) loves those who are constantly repentant and loves those who purify themselves.”<span class="ayah-ref">[Surah Al-Baqarah: 222]</span></div>
+                
+        </section>
+        
+        <section id="b3-ch3" class="card">
+          <h2 class="sec-title">Chapter III: Life of the Heart Through Revelation and Intimate Prayer to Its Lord</h2>
+          
+                <div class="wisdom">“The intellect stands bewildered at the limits of causes, while the heart sits in the sanctuary of servitude intimately conversing with its Lord.”</div>
+                <h3 class="sub-title">First: The Sanctuary of Sincere Intimate Prayer</h3>
+                <p>When standing before the mysteries of destiny and the majesty of creation, the unaided intellect may stand bewildered at the borders of material measurement; meanwhile, the <strong>believing heart sits peacefully in the sanctuary of servitude intimately conversing with its Lord</strong> through the Noble Qur’an and humble supplication, finding the coolness of certainty and the intimacy of nearness.</p>
+                <h3 class="sub-title">Second: The Qur’an and Continuous Remembrance and Gratitude</h3>
+                <p>Allah (God) made pure revelation a living spirit that revives hearts, and the sanctuary of the heart remains flourishing through constant remembrance of Allah (God) and meeting the blessing of existence with absolute gratitude to Him.</p>
+                <div class="ayah">“So remember Me; I will remember you. And be grateful to Me and do not deny Me.”<span class="ayah-ref">[Surah Al-Baqarah: 152]</span></div>
+                
+        </section>
+        
+        <section id="b3-ch4" class="card">
+          <h2 class="sec-title">Chapter IV: Steadfastness of the Heart Before Trials and Shifting Conditions</h2>
+          
+                <div class="wisdom">“All of it is from the grace of Allah (God), and all of creation stands before His door.”</div>
+                <div class="ayah">“O mankind, you are those in need of Allah (God), while Allah (God) is the Free of need, the Praiseworthy.”<span class="ayah-ref">[Surah Fatir: 15]</span></div>
+                <h3 class="sub-title">First: Witnessing Grace and Complete Dependence Upon Allah (God)</h3>
+                <p>The greatest anchor that steadies the heart against life’s storms is the firm certainty that every blessing, knowledge, and success is <strong>pure grace from Allah (God) alone</strong>, while <strong>all of creation—strong and weak alike—stands impoverished before His door</strong>. Thus fear of creatures vanishes, and arrogance and tyranny dissolve.</p>
+                <h3 class="sub-title">Second: Pillars of Steadfastness</h3>
+                <p>The heart stands firm amid changing conditions through surrender to the absolute will of Allah (God), holding good thoughts of Him in every decree, and clinging to supplication: <em>“O Allah (God), Turner of hearts, make our hearts firm upon Your religion.”</em></p>
+                
+        </section>
+        
+        <section id="b3-ch5" class="card">
+          <h2 class="sec-title">Chapter V: The Sound Heart Is the Gateway to Perceiving “The Essence”</h2>
+          
+                <p>Having rectified the instrument of perception in <strong>“The Blessed Reading,”</strong> purified the vessel in <strong>“The Soul,”</strong> and established the center of command in <strong>“The Heart,”</strong> the veil of bewilderment lifts from the human being, preparing them to comprehend their unified totality in the <strong>Fourth Pillar: “The Essence.”</strong></p>
+                
+        </section>
+        
+        <section id="b3-end" class="card">
+          <h2 class="sec-title">Conclusion: Summary of the Understanding of the Heart</h2>
+          
+                <div class="ayah">“Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.”<span class="ayah-ref">[Surah Ali ‘Imran: 8]</span></div>
+                <p>The person is his heart: when the heart is sound, alive with the Qur’an, seated in the sanctuary of servitude conversing with its Lord, and certain that all grace belongs to Allah (God) while all creation stands before His door, the human being attains serenity in this world and salvation in the Hereafter.</p>
+                <div class="salawat-footer">May Allah (God) send peace, blessings, and grace upon our Master and Prophet Muhammad, and upon his family and all his companions; and all praise is due to Allah (God), Lord of the worlds.</div>
+                
+        </section>
+        
+
+        <div class="bottom-return">
+          <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to The Four Pillars Collection</label>
+        </div>
+      </div>
+    </div>
+    
+    <div id="reader-book4" class="book-reader">
+      <nav class="sticky-bar">
+        <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to Collection</label>
+        <a href="#toc-book4" class="bar-btn">Contents</a>
+        <a href="#b4-intro" class="bar-btn">Introduction</a>
+<a href="#b4-ch1" class="bar-btn">Chapter I</a>
+<a href="#b4-ch2" class="bar-btn">Chapter II</a>
+<a href="#b4-ch3" class="bar-btn">Chapter III</a>
+<a href="#b4-ch4" class="bar-btn">Chapter IV</a>
+<a href="#b4-ch5" class="bar-btn">Chapter V</a>
+<a href="#b4-end" class="bar-btn">Conclusion</a>
+
+        <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+      </nav>
+
+      <div class="reader-content">
+        <div class="book-top-banner">
+          <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div style="color:#d4af37; font-size:1.05rem; margin-bottom:4px;">The Fourth Pillar</div>
+          <h1>The Essence</h1>
+          <div class="school">Bright Lights School Rhazi</div>
+        </div>
+
+        <section class="card dedication-box">
+          <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+          <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a light that completes the comprehensive vision of the human being so they know their true reality and stand upright in servitude to Him.</p>
+        </section>
+
+        <section id="toc-book4" class="card toc-box">
+          <h2 class="sec-title">Table of Contents</h2>
+          <ul class="toc-list">
+            <li><a href="#b4-intro">Introduction: Completion of the Comprehensive Picture in “The Essence”</a></li>
+<li><a href="#b4-ch1">Chapter I: The Reality of Human Essence and the Station of Honor</a></li>
+<li><a href="#b4-ch2">Chapter II: The Existence of the Essence Lies in Complete Self-Knowledge and Making Peace With It</a></li>
+<li><a href="#b4-ch3">Chapter III: Uniting the Apparent and the Hidden in the Upright Essence</a></li>
+<li><a href="#b4-ch4">Chapter IV: Gathering the Scattered Essence and Turning Exclusively to the Door of Allah (God)</a></li>
+<li><a href="#b4-ch5">Chapter V: Completion of the Comprehensive Vision of the Four Pillars</a></li>
+<li><a href="#b4-end">Conclusion: Fulfillment of the Four Pillars</a></li>
+
+          </ul>
+        </section>
+
+        
+        <section id="b4-intro" class="card">
+          <h2 class="sec-title">Introduction: Completion of the Comprehensive Picture in “The Essence”</h2>
+          
+                <div class="ayah">“And We have certainly honored the children of Adam and carried them on the land and sea and provided for them of the good things and preferred them over much of what We have created, with definite preference.”<span class="ayah-ref">[Surah Al-Isra: 70]</span></div>
+                <p>All praise is due to Allah (God), who created the human being in the best of stature and perfected upon them the blessing of guidance and clarity; and may peace and blessings be upon His Chosen Messenger ﷺ, whom Allah (God) sent as a mercy to all worlds.</p>
+                <p>In this <strong>Fourth and Comprehensive Pillar (“The Essence”)</strong>, the three preceding pillars—<strong>The Blessed Reading</strong>, <strong>The Soul</strong>, and <strong>The Heart</strong>—unite into one coherent reality, enabling the human being to realize <strong>who they are</strong>, what their true station is, and how to live in existence as one unified being without contradiction or inner split.</p>
+                
+        </section>
+        
+        <section id="b4-ch1" class="card">
+          <h2 class="sec-title">Chapter I: The Reality of Human Essence and the Station of Honor</h2>
+          
+                <h3 class="sub-title">First: The Essence Is the Unifying Totality of the Human Being</h3>
+                <p><strong>The Essence</strong> is not a separate fragment detached from the body, soul, or heart; rather, it is the <strong>comprehensive, unifying reality</strong> in which outward and inward, intellect and heart, material striving and spiritual orientation come together in complete harmony.</p>
+                <div class="ayah">“We have certainly created man in the best of stature.”<span class="ayah-ref">[Surah At-Tin: 4]</span></div>
+                <h3 class="sub-title">Second: The Difference Between the “Honored Essence” and the “Illusory Ego”</h3>
+                <p>Allah (God) distinguished humanity with the honor of creation, the honor of knowledge and expression, and the honor of moral trust. The <strong>Honored Essence</strong>—grounded in witnessing the grace of Allah (God) and standing humbly before His door—differs fundamentally from the <strong>Illusory Ego</strong> nourished by arrogance and heedlessness.</p>
+                
+        </section>
+        
+        <section id="b4-ch2" class="card">
+          <h2 class="sec-title">Chapter II: The Existence of the Essence Lies in Complete Self-Knowledge and Making Peace With It</h2>
+          
+                <div class="wisdom">“The true existence of the Essence lies in the completion of its knowledge; therein resides reconciliation, peaceful living with oneself, and contentment with one’s Lord.”</div>
+                <h3 class="sub-title">First: True Existence of the Essence Begins With Complete Self-Knowledge</h3>
+                <p>The true existence of the Essence remains obscured or unsettled so long as a person is ignorant of their reality, boundaries, and ultimate purpose. Once self-knowledge is completed by the light of pure revelation, <strong>inner reconciliation</strong> is established and the tearing conflict between outward behavior and inward truth comes to an end.</p>
+                <h3 class="sub-title">Second: Peaceful Living With Oneself and Contentment With Allah (God)</h3>
+                <p>Whoever knows their essence and rectifies it through the Qur’an finds peace and companionship living with themselves in calm equilibrium, opening the door to <strong>complete contentment with their Lord</strong> in every state and outcome.</p>
+                <div class="ayah">“Allah (God) is pleased with them, and they are pleased with Him. That is for whoever has feared his Lord.”<span class="ayah-ref">[Surah Al-Bayyinah: 8]</span></div>
+                
+        </section>
+        
+        <section id="b4-ch3" class="card">
+          <h2 class="sec-title">Chapter III: Uniting the Apparent and the Hidden in the Upright Essence</h2>
+          
+                <h3 class="sub-title">First: Healing the Essence from Philosophical Division</h3>
+                <p>The <strong>Upright Essence</strong> restores total unity and harmony to the human being: the inward is illuminated by faith and intimate prayer in the sanctuary of the heart, while the outward is upright through righteous deeds and noble character.</p>
+                <h3 class="sub-title">Second: Pure Servitude Is the Perfection of the Essence</h3>
+                <p>The perfection and dignity of the human essence are realized solely in <strong>pure servitude to Allah (God) alone</strong>—liberating the human being from enslavement to whims and creatures, straightening purpose and direction, and granting enduring tranquility through the sufficiency of Allah (God) for His servant.</p>
+                <div class="ayah">“Is not Allah (God) sufficient for His servant?”<span class="ayah-ref">[Surah Az-Zumar: 36]</span></div>
+                
+        </section>
+        
+        <section id="b4-ch4" class="card">
+          <h2 class="sec-title">Chapter IV: Gathering the Scattered Essence and Turning Exclusively to the Door of Allah (God)</h2>
+          
+                <div class="wisdom">“It gathered the scattered Essence, unified its resolve, aimed straight for the Door, and turned not toward any other than its Lord—thus it came to know its Lord by gathering itself together.”</div>
+                <div class="ayah">“So flee to Allah (God). Indeed, I am to you from Him a clear warner.”<span class="ayah-ref">[Surah Adh-Dhariyat: 50]</span></div>
+                <h3 class="sub-title">First: Gathering the Essence and Unifying Resolve</h3>
+                <p>When a person gathers the scattered fragments of their essence, unifies their resolve toward one sublime goal unto Allah (God), and approaches His door alone without glancing toward anything besides Him, they are freed from fear, greed, and inner dispersion.</p>
+                <h3 class="sub-title">Second: Knowing Its Lord by Gathering Itself Together</h3>
+                <p>Dispersion is a dense veil; to the extent that your essence gathers itself wholly unto Allah (God) and purifies itself from turning to others, true knowledge of Allah (God) unfolds before you across the horizons and within yourself.</p>
+                
+        </section>
+        
+        <section id="b4-ch5" class="card">
+          <h2 class="sec-title">Chapter V: Completion of the Comprehensive Vision of the Four Pillars</h2>
+          
+                <p>Through the union of <strong>The Blessed Reading</strong> (First Pillar), <strong>The Purified Soul</strong> (Second Pillar), <strong>The Sound Heart</strong> (Third Pillar), and <strong>The Unified Essence</strong> (Fourth Pillar), the comprehensive picture of the human being reaches completion in <strong>Bright Lights School Rhazi</strong>—sending forth a balanced, upright human being who serves humanity with knowledge, justice, and mercy.</p>
+                <div class="ayah">“By time, indeed, mankind is in loss—except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.”<span class="ayah-ref">[Surah Al-‘Asr: 1–3]</span></div>
+                
+        </section>
+        
+        <section id="b4-end" class="card">
+          <h2 class="sec-title">Conclusion: Fulfillment of the Four Pillars</h2>
+          
+                <div class="ayah">“All praise is due to Allah (God), who has guided us to this; and we would never have been guided if Allah (God) had not guided us.”<span class="ayah-ref">[Surah Al-A‘raf: 43]</span></div>
+                <p>We ask Allah (God), the All-Knowing, the All-Wise—to whom belongs all knowledge and the pen—to accept this work with gracious acceptance, to benefit His servants everywhere through it, and to make it an ongoing charity and an enduring light until the Day of Judgment.</p>
+                <div class="salawat-footer">May Allah (God) send peace, blessings, and grace upon our Master and Prophet Muhammad, and upon his family and all his companions; and all praise is due to Allah (God), Lord of the worlds.</div>
+                
+        </section>
+        
+
+        <div class="bottom-return">
+          <label for="state-home" class="bar-btn bar-btn-home" onclick="closeBook()">Close &amp; Return to The Four Pillars Collection</label>
+        </div>
+      </div>
+    </div>
+    
+
+</body>
+</html>

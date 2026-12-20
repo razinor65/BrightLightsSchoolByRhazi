@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Blessed Knowledge — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --navy: #06122b;
+    --navy-light: #0d2149;
+    --gold: #d4af37;
+    --gold-bright: #f7dc81;
+    --cream: #fcfaf5;
+    --text-dark: #1a202c;
+    --text-muted: #4a5568;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #eef1f6;
+    color: var(--text-dark);
+    line-height: 1.85;
+    padding: 24px 16px;
+  }
+
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover Wrapper */
+  .cover-container {
+    max-width: 500px;
+    margin: 30px auto;
+    transition: all 0.4s ease;
+  }
+
+  #book-toggle:checked ~ .cover-container {
+    display: none;
+  }
+
+  .book-cover {
+    background: radial-gradient(circle at center, var(--navy-light) 0%, var(--navy) 85%);
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 20px 45px rgba(6, 18, 43, 0.45);
+    text-align: center;
+    position: relative;
+  }
+
+  .cover-inner-border {
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 8px;
+    padding: 48px 28px 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 500px;
+  }
+
+  .cover-emblem {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+  }
+
+  .cover-title {
+    font-size: 2.15rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--gold-bright);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    margin: 16px 0;
+  }
+
+  .cover-divider {
+    width: 110px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 14px auto;
+  }
+
+  .open-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 1.05rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+  }
+
+  .open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.55);
+  }
+
+  .cover-school {
+    margin-top: 32px;
+    font-size: 1.1rem;
+    color: var(--gold-bright);
+    letter-spacing: 1.2px;
+    font-weight: bold;
+  }
+
+  /* Interior Book Container */
+  .book-interior {
+    display: none;
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: var(--cream);
+    border: 1px solid #dfd7c5;
+    border-top: 6px solid var(--navy);
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+  }
+
+  .top-bar {
+    background-color: var(--navy);
+    color: var(--gold-bright);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar-title {
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.4px;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .action-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+
+  .action-btn:hover {
+    background: rgba(212, 175, 55, 0.18);
+  }
+
+  .book-body {
+    padding: 44px 52px;
+  }
+
+  .book-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2d9c8;
+  }
+
+  .book-header h1 {
+    color: var(--navy);
+    font-size: 2.1rem;
+    margin-bottom: 6px;
+  }
+
+  .book-header .school-sub {
+    color: #8c6d1f;
+    font-weight: bold;
+    font-size: 1.05rem;
+    letter-spacing: 0.8px;
+  }
+
+  /* Table of Contents */
+  .toc-section {
+    margin-bottom: 34px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2d9c8;
+  }
+
+  .toc-section h2 {
+    color: var(--navy);
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .toc-list li {
+    margin-bottom: 8px;
+  }
+
+  .toc-list a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 1.05rem;
+    border-bottom: 1px dotted var(--gold);
+    transition: color 0.2s;
+  }
+
+  .toc-list a:hover {
+    color: #8c6d1f;
+  }
+
+  /* Continuous Chapter Flow (No Boxes, Minimal Spacing) */
+  .chapter-section {
+    margin-bottom: 26px;
+  }
+
+  .chapter-section h2 {
+    color: var(--navy);
+    font-size: 1.5rem;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--gold);
+  }
+
+  .chapter-section h3 {
+    color: var(--navy-light);
+    font-size: 1.18rem;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  .chapter-section p {
+    margin-bottom: 14px;
+    text-align: justify;
+    font-size: 1.08rem;
+  }
+
+  .scripture-quote {
+    margin: 16px 0;
+    padding: 12px 20px;
+    border-left: 3px solid var(--gold);
+    background-color: #f6f1e6;
+    font-style: italic;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+
+  .scripture-ref {
+    display: block;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 0.92rem;
+    color: #7a5c14;
+    margin-top: 4px;
+  }
+
+  .clean-list {
+    margin: 10px 0 16px 24px;
+  }
+
+  .clean-list li {
+    margin-bottom: 8px;
+    font-size: 1.06rem;
+  }
+
+  /* Final Dedication Section */
+  .dedication-section {
+    margin-top: 34px;
+    padding-top: 24px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .dedication-section h2 {
+    color: var(--navy);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .dedication-section p {
+    margin-bottom: 14px;
+    font-size: 1.08rem;
+  }
+
+  .closing-blessing {
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--navy);
+    font-size: 1.12rem;
+  }
+
+  @media (max-width: 640px) {
+    .book-body {
+      padding: 28px 20px;
+    }
+    .cover-title {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .cover-container, .top-bar {
+      display: none !important;
+    }
+    .book-interior {
+      display: block !important;
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+    }
+    .book-body {
+      padding: 15px 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Royal Cover (No Bismillah on Outer Cover) -->
+<div class="cover-container">
+  <div class="book-cover">
+    <div class="cover-inner-border">
+      <div style="width:100%;">
+        <svg class="cover-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="32" cy="32" r="18" stroke="#f7dc81" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="5" fill="#f7dc81"/>
+        </svg>
+        <div class="cover-divider"></div>
+        <h1 class="cover-title">The Blessed Knowledge</h1>
+        <div class="cover-divider"></div>
+      </div>
+
+      <div>
+        <label for="book-toggle" class="open-btn">Open Book →</label>
+        <div class="cover-school">Bright Lights School Rhazi</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interior Book Content -->
+<div class="book-interior">
+  <div class="top-bar">
+    <span class="top-bar-title">The Blessed Knowledge — Bright Lights School Rhazi</span>
+    <div class="top-bar-actions">
+      <button class="action-btn" onclick="window.print()">Print / PDF</button>
+      <label for="book-toggle" class="action-btn">Close Cover</label>
+    </div>
+  </div>
+
+  <div class="book-body">
+    <div class="book-header">
+      <h1>The Blessed Knowledge</h1>
+      <div class="school-sub">Bright Lights School Rhazi</div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc-section" id="toc">
+      <h2>Table of Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#intro">Introduction: The Knowledge Is His, the Pen Is His, and the Light Is His</a></li>
+        <li><a href="#ch1">Chapter I: The Source and Purpose of Blessed Knowledge</a></li>
+        <li><a href="#ch2">Chapter II: A Dot of Blessed Light Illuminating the Entire Darkness of Night</a></li>
+        <li><a href="#ch3">Chapter III: The Etiquette and Humility of the Seeker Before the Door of Allah (God)</a></li>
+        <li><a href="#ch4">Chapter IV: The Subjugation of the Earth and Knowing Allah (God) Through His Knowledge</a></li>
+        <li><a href="#ch5">Chapter V: Spreading Blessed Knowledge as an Ongoing Charity for Humanity</a></li>
+        <li><a href="#conclusion">Conclusion: The Perfection of Blessing in Knowledge and Action</a></li>
+        <li><a href="#dedication">Dedication</a></li>
+      </ul>
+    </div>
+
+    <!-- Introduction -->
+    <div class="chapter-section" id="intro">
+      <h2>Introduction: The Knowledge Is His, the Pen Is His, and the Light Is His</h2>
+      <div class="scripture-quote">
+        “Read in the name of your Lord who created—created man from a clinging substance. Read, and your Lord is the most Generous—Who taught by the pen—taught man that which he knew not.”
+        <span class="scripture-ref">[Quran, Surah Al-‘Alaq: 1–5]</span>
+      </div>
+      <p>All praise belongs to Allah (God), the All-Knowing, the All-Wise, who taught by the pen, taught humanity what it did not know, and poured forth from His light upon whomever He willed among His servants. Peace and blessings be upon His chosen Messenger, the teacher of goodness to all humanity, who was sent with pure revelation to bring people out of the darkness of ignorance and illusion into the light of knowledge and certainty.</p>
+      <p>After establishing the foundations of our methodology at <strong>Bright Lights School Rhazi</strong> in <em>The Blessed Reading</em>, we move forward today to the greatest fruit of that reading in this book: <strong>The Blessed Knowledge</strong>.</p>
+      <h3>What Is the Secret of Blessing in Knowledge?</h3>
+      <p>Not everything called knowledge in this world carries blessing. A person may gather vast amounts of information or master lengthy philosophical debates, yet gain nothing from it except anxiety, confusion, and arrogance. Knowledge becomes truly <strong>blessed knowledge</strong> only when it rests upon one foundational truth: <strong>the knowledge belongs to Allah (God), the pen belongs to Him, and the light belongs to Him alone</strong>. When a servant recognizes the true Source of knowledge, humbles themselves before its Giver, and uses it in His obedience and the service of His creation, blessing descends upon that knowledge, expanding its reach, reviving hearts, and extending its benefit across this world and the next.</p>
+    </div>
+
+    <!-- Chapter I -->
+    <div class="chapter-section" id="ch1">
+      <h2>Chapter I: The Source and Purpose of Blessed Knowledge</h2>
+      <h3>First: Pure Revelation as the Origin of Light and the Criterion of Sciences</h3>
+      <p><strong>Blessed knowledge</strong> springs forth from <strong>pure revelation (the Noble Quran)</strong>, which Allah (God) sent down as guidance, light, and a clear criterion. It is the scale against which all fields of understanding and thought are measured: whatever aligns with pure revelation and sound human nature (<em>Fitrah</em>) is truth and light that increases the heart in insight and tranquility, whereas whatever contradicts pure revelation or separates the apparent from the inward is mere illusion and turmoil, no matter how adorned it may appear with eloquent words.</p>
+      <div class="scripture-quote">
+        “And say: My Lord, increase me in knowledge.”
+        <span class="scripture-ref">[Quran, Surah Ta-Ha: 114]</span>
+      </div>
+      <h3>Second: Faith Is the Spirit of Knowledge, and Certainty Is the Spirit of Faith</h3>
+      <p>One of the defining qualities of blessed knowledge is that it never stops at the boundary of a cold, detached intellect; rather, <strong>faith</strong> flows through it just as the soul flows through the body. Knowledge devoid of faith is dry and suffocating because it fills the mind with images and numbers without connecting them to their Creator and Sustainer, leaving the chest constricted and bewildered. Faith breathes life into knowledge, transforming every scientific or cosmic fact into a living sign testifying to the greatness and wisdom of Allah (God). Certainty then anchors that knowledge firmly in the heart so that neither doubts nor shifting desires can shake it, granting the believer lasting intellectual peace—for true awareness of matters brings comfort to the mind, while ignorance breeds turmoil.</p>
+      <div class="scripture-quote">
+        “Allah (God) will raise those who have believed among you and those who were given knowledge, by degrees.”
+        <span class="scripture-ref">[Quran, Surah Al-Mujadilah: 11]</span>
+      </div>
+      <h3>Third: The Noble Purpose of Blessed Knowledge</h3>
+      <p>The purpose of blessed knowledge is never boasting before people, rivalry, or fruitless argument. Rather, its purpose yields three blessed fruits: knowing Allah (God) and affirming His Oneness so that knowledge leads you to stand in humility and reverence at your Lord’s door; purifying the soul and refining the heart so that knowledge elevates your character and cleanses your inner being; and benefiting humanity and cultivating the earth so that your knowledge becomes a lamp illuminating the path for the bewildered and an ongoing charity sought purely for the countenance of Allah (God).</p>
+    </div>
+
+    <!-- Chapter II -->
+    <div class="chapter-section" id="ch2">
+      <h2>Chapter II: A Dot of Blessed Light Illuminating the Entire Darkness of Night</h2>
+      <h3>First: Value Lies in the Blessing of Light, Not in the Quantity of Memorized Facts</h3>
+      <p>A human being may accumulate worldly sciences and arts in their mind yet walk through life stumbling in the darkness of confusion and anxiety; meanwhile, Allah (God) opens the heart of a sincere servant with <strong>a dot of blessed light that illuminates the entire darkness of night, by the grace of Allah (God) upon whomever He wills among His creation</strong>. Dry knowledge is a heavy burden without radiance because it is severed from the remembrance of Allah (God), increasing its possessor in argument and pride without lighting a single step ahead. Blessed knowledge, by contrast, is a living dot of light that descends into the heart by the grace of Allah (God), showing truth as truth and falsehood as falsehood, and dispelling the darkness of doubt, fear, and distraction so that one walks through the night of life with clear insight and certainty.</p>
+      <div class="scripture-quote">
+        “And he to whom Allah (God) has not granted light—for him there is no light.”
+        <span class="scripture-ref">[Quran, Surah An-Nur: 40]</span>
+      </div>
+      <div class="scripture-quote">
+        “That is the bounty of Allah (God), which He gives to whom He wills, and Allah (God) is the Possessor of great bounty.”
+        <span class="scripture-ref">[Quran, Surah Al-Jumu‘ah: 4]</span>
+      </div>
+      <h3>Second: How Heedlessness Extinguishes Blessing and How Faith Revives It</h3>
+      <p>The blessing of knowledge is extinguished whenever it is sought for other than the sake of Allah (God), or whenever the outward appearance is severed from the inward reality. Its blessing returns and its light shines brightly when all credit is returned entirely to Allah (God)—recognizing that the dot of light illuminating the path came not from raw human cleverness, but from the grace and mercy of Allah (God)—and when knowledge is joined to righteous action, causing Allah (God) to bless it and increase its possessor in light upon light.</p>
+    </div>
+
+    <!-- Chapter III -->
+    <div class="chapter-section" id="ch3">
+      <h2>Chapter III: The Etiquette and Humility of the Seeker Before the Door of Allah (God)</h2>
+      <h3>First: The Knowledge of All Creation Is a Single Dot of Light and Ink for Every Pen</h3>
+      <p>Among the greatest causes for blessing to descend upon knowledge is for its bearer to stand in complete humility and absolute need before the door of their Lord, certain that <strong>the knowledge is His, the pen is His, and the light is His alone</strong>, and that the knowledge of all creation—no matter how vast it grows—is nothing more than <strong>a single dot of light and the ink from which all pens draw</strong>.</p>
+      <div class="scripture-quote">
+        “And of knowledge, you have been given only a little.”
+        <span class="scripture-ref">[Quran, Surah Al-Isra: 85]</span>
+      </div>
+      <div class="scripture-quote">
+        “And they encompass not a thing of His knowledge except for what He wills.”
+        <span class="scripture-ref">[Quran, Surah Al-Baqarah: 255]</span>
+      </div>
+      <h3>Second: The Fruits of Humility in Seeking and Conveying Knowledge</h3>
+      <p>When a person adorns themselves with this divine etiquette at the threshold of knowledge, they are saved from the disease of self-admiration and arrogance; they see no superiority for themselves over the servants of Allah (God), viewing themselves instead as a needy seeker standing at the door of the All-Knowing, the All-Wise. Through this humility, the gate of pure understanding opens wide—for humility unlocks the heart to receive the lights of revelation while pride seals the windows of insight—and the tongue and pen are safeguarded from artificiality, speaking and writing only clear truth that benefits people and draws them closer to Allah (God).</p>
+    </div>
+
+    <!-- Chapter IV -->
+    <div class="chapter-section" id="ch4">
+      <h2>Chapter IV: The Subjugation of the Earth and Knowing Allah (God) Through His Knowledge</h2>
+      <h3>First: He Is the One Who Subjugated All That Is on Earth, and Through His Knowledge You Know Him</h3>
+      <p>Allah (God) did not leave humanity lost upon this earth without support; rather, He <strong>subjugated for humanity everything on earth</strong>—the forces of nature, its minerals, its vegetation, its waters, and every science, industry, and modern technology discovered by the human mind across the ages. The supreme secret within this subjugation is that <strong>every piece of knowledge uncovered in this universe is a mirror that introduces you to Allah (God)</strong>.</p>
+      <div class="scripture-quote">
+        “It is He who created for you all of that which is on the earth.”
+        <span class="scripture-ref">[Quran, Surah Al-Baqarah: 29]</span>
+      </div>
+      <div class="scripture-quote">
+        “And He has subjected to you whatever is in the heavens and whatever is on the earth—all from Him. Indeed in that are signs for a people who give thought.”
+        <span class="scripture-ref">[Quran, Surah Al-Jathiyah: 13]</span>
+      </div>
+      <p>This subjugation is a blessing that calls for gratitude. There is no harm in the tools and technologies produced by our modern age; they are blessings subjugated by Allah (God) when understood and used for goodness, and they become afflictions only when the wisdom for which they were created is ignored. The deeper humanity explores the secrets of the atom, outer space, medicine, or modern sciences, the greater its insight becomes into the majesty of the Creator who designed and subjected these laws—transforming scientific discovery from bare material data into a <strong>living knowledge of Allah (God), the All-Knowing, the All-Wise</strong>.</p>
+      <h3>Second: How Blessed Knowledge Turns Worldly Sciences into Worship</h3>
+      <p>When a believer reads the sciences of life through the <strong>dot of blessed light</strong>, they witness the hand of Allah (God) behind every natural law, refusing to stop at the material cause while forgetting its Originator. They dedicate science to cultivating the earth with justice and mercy rather than corruption or tyranny, uniting physical sight with spiritual insight in the <strong>Point of Clarity (Nuqtat al-Bayan)</strong> so that outward scientific understanding harmonizes seamlessly with inward faith and certainty.</p>
+    </div>
+
+    <!-- Chapter V -->
+    <div class="chapter-section" id="ch5">
+      <h2>Chapter V: Spreading Blessed Knowledge as an Ongoing Charity for Humanity</h2>
+      <h3>First: The Trust of Sincere Clarity and Making Knowledge Accessible</h3>
+      <p>Part of fulfilling gratitude for the blessing of <strong>blessed knowledge</strong> is never monopolizing it for oneself or obscuring it with complicated jargon, but rather presenting it clearly and gently to all people so that it becomes <strong>a dot of blessed light illuminating the entire darkness of night</strong> for every seeker of truth and tranquility. Sincerity for Allah (God) alone requires the writer and teacher to seek the countenance of Allah (God) and the benefit of humanity rather than human praise or personal ego, knowing that truth is radiant and clear, and that a sincere word emerging from a heart connected to Allah (God) reaches human hearts without barriers.</p>
+      <div class="scripture-quote">
+        “O you who have believed, fear Allah (God) and speak words of appropriate justice.”
+        <span class="scripture-ref">[Quran, Surah Al-Ahzab: 70]</span>
+      </div>
+      <h3>Second: The Enduring Impact of Blessed Knowledge in This World and the Hereafter</h3>
+      <p>Whenever Allah (God) blesses a servant’s knowledge and pen, He grants it acceptance and permanence. Readers benefit from it during their lives and pass it on to those who come after them, so its reward continues flowing without interruption even after one’s earthly term ends—fulfilling the guidance of the Prophet that <strong>beneficial knowledge</strong> is among the greatest legacies that remain for a human being after death.</p>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="chapter-section" id="conclusion">
+      <h2>Conclusion: The Perfection of Blessing in Knowledge and Action</h2>
+      <div class="scripture-quote">
+        “Exalted are You; we have no knowledge except what You have taught us. Indeed, it is You who is the Knowing, the Wise.”
+        <span class="scripture-ref">[Quran, Surah Al-Baqarah: 32]</span>
+      </div>
+      <p>At the close of this book, the reality of <strong>The Blessed Knowledge</strong> shines forth in its purest meaning: the knowledge belongs to Allah (God), the pen belongs to Him, and the light belongs to Him alone; a dot of blessed light illuminates the entire darkness of night by the grace of Allah (God) upon whomever He wills among His creation; and He is the One who subjugated for us all that is on earth, so that through His knowledge we come to know Him, increasing in faith, certainty, humility, and gratitude, and working to serve humanity and cultivate the earth with truth and mercy.</p>
+    </div>
+
+    <!-- Final Dedication Section -->
+    <div class="dedication-section" id="dedication">
+      <h2>Dedication</h2>
+      <p>We dedicate this blessed book purely for the sake of Allah (God), Lord of all the worlds, and by His grace and favor we write it—for the knowledge is His, the pen is His, and the light is His alone—asking Him by His mercy and bounty to make it sincere for His noble countenance, beneficial to His servants, and a blessed light guiding minds and hearts to truth and certainty.</p>
+      <div class="closing-blessing">Peace and blessing be upon the prophet</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

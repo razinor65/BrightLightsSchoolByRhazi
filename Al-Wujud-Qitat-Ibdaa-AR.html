@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوجود: قطعة إبداع في طياتها رسائل - مدرسة الأنوار المشرقة غازي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Amiri", "Traditional Arabic", "Geeza Pro", "Tahoma", serif;
+    background: #06122b;
+    color: #1c2434;
+    line-height: 1.9;
+  }
+  #book-toggle { display: none; }
+
+  /* Cover View */
+  .cover-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #0c214d 0%, #06122b 80%);
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+
+  .book-cover {
+    width: 100%;
+    max-width: 520px;
+    background: #06122b;
+    border: 3px solid #d4af37;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 30px rgba(212,175,55,0.2);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.75), 0 0 40px rgba(247,220,129,0.35);
+  }
+  .cover-inner {
+    border: 1.5px solid #f7dc81;
+    border-radius: 10px;
+    padding: 48px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 540px;
+  }
+  .cover-bismillah {
+    color: #f7dc81;
+    font-size: 1.45rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+  }
+  .cover-ornament {
+    color: #d4af37;
+    font-size: 1.5rem;
+    margin: 10px 0;
+  }
+  .cover-title {
+    color: #f7dc81;
+    font-size: 2.35rem;
+    font-weight: bold;
+    line-height: 1.45;
+    margin: 18px 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  .cover-divider {
+    width: 65%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, #f7dc81, #d4af37, transparent);
+    margin: 18px auto;
+  }
+  .cover-school {
+    color: #d4af37;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  .open-prompt {
+    margin-top: 34px;
+    display: inline-block;
+    padding: 10px 26px;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    color: #f7dc81;
+    font-size: 1.05rem;
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  /* Reader View */
+  .reader-wrapper {
+    display: none;
+    background: #f8f6f0;
+    min-height: 100vh;
+  }
+  #book-toggle:checked ~ .reader-wrapper { display: block; }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #06122b;
+    border-bottom: 2px solid #d4af37;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-links a {
+    color: #f7dc81;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(212,175,55,0.3);
+  }
+  .nav-links a:hover {
+    background: rgba(212,175,55,0.2);
+  }
+  .action-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-gold {
+    background: #d4af37;
+    color: #06122b;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .btn-outline {
+    background: transparent;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .book-container {
+    max-width: 820px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 45px 40px;
+    border-radius: 12px;
+    border: 1px solid #e0d6be;
+    box-shadow: 0 10px 30px rgba(6,18,43,0.08);
+  }
+  .book-header {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #d4af37;
+    margin-bottom: 30px;
+  }
+  .book-header .bismillah-top {
+    color: #06122b;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .book-header h1 {
+    color: #06122b;
+    font-size: 2.1rem;
+    margin-bottom: 8px;
+  }
+  .book-header .school-sub {
+    color: #9e7b18;
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+
+  .toc-box {
+    background: #fdfbf6;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 22px 28px;
+    margin-bottom: 35px;
+  }
+  .toc-box h2 {
+    color: #06122b;
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e6d8b5;
+    padding-bottom: 8px;
+  }
+  .toc-box ul {
+    list-style: none;
+  }
+  .toc-box li {
+    margin: 8px 0;
+  }
+  .toc-box a {
+    color: #06122b;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+  .toc-box a:hover {
+    color: #9e7b18;
+  }
+
+  .chapter-block {
+    margin-bottom: 42px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #ece5d5;
+    scroll-margin-top: 70px;
+  }
+  .chapter-block:last-child {
+    border-bottom: none;
+  }
+  .chapter-block h2 {
+    color: #06122b;
+    font-size: 1.65rem;
+    margin-bottom: 18px;
+    padding-right: 14px;
+    border-right: 4px solid #d4af37;
+  }
+  .chapter-block h3 {
+    color: #163269;
+    font-size: 1.3rem;
+    margin: 20px 0 10px;
+  }
+  .chapter-block p {
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+  .chapter-block ul, .chapter-block ol {
+    margin: 12px 26px 18px 0;
+    font-size: 1.18rem;
+  }
+  .chapter-block li {
+    margin-bottom: 10px;
+  }
+  .quran-verse {
+    background: #f4f7fc;
+    border-right: 4px solid #06122b;
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 6px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #06122b;
+  }
+  .quran-verse span {
+    display: block;
+    font-size: 0.95rem;
+    color: #9e7b18;
+    margin-top: 4px;
+  }
+  .bismillah-inner {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #06122b;
+    margin-bottom: 12px;
+  }
+  .center-lead {
+    text-align: center !important;
+    font-size: 1.22rem;
+  }
+  .salawat {
+    text-align: center !important;
+    color: #06122b;
+    font-size: 1.25rem;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px dashed #d4af37;
+  }
+
+  @media print {
+    .top-bar, .cover-wrapper { display: none !important; }
+    .reader-wrapper { display: block !important; background: #fff; }
+    .book-container { box-shadow: none; border: none; padding: 0; margin: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover">
+    <div class="cover-inner">
+      <div class="cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="cover-ornament">✦ ❖ ✦</div>
+      <div>
+        <h1 class="cover-title">الوجود: قطعة إبداع في طياتها رسائل</h1>
+        <div class="cover-divider"></div>
+        <div class="cover-school">مدرسة الأنوار المشرقة غازي</div>
+      </div>
+      <div class="cover-ornament">✦ ❖ ✦</div>
+      <div class="open-prompt">اضغط على الكتاب لكي يفتح</div>
+    </div>
+  </label>
+</div>
+
+<div class="reader-wrapper">
+  <div class="top-bar">
+    <div class="nav-links">
+      <a href="#toc">الفهرس</a>
+      <a href="#dedication">الإهداء</a>
+<a href="#intro">المقدمة</a>
+<a href="#ch1">الباب الأول</a>
+<a href="#ch2">الباب الثاني</a>
+<a href="#ch3">الباب الثالث</a>
+<a href="#ch4">الباب الرابع</a>
+<a href="#ch5">الباب الخامس</a>
+<a href="#conclusion">الخاتمة</a>
+    </div>
+    <div class="action-btns">
+      <button class="btn-gold" onclick="window.print()">طباعة / PDF</button>
+      <label for="book-toggle" class="btn-outline">إغلاق الغلاف</label>
+    </div>
+  </div>
+
+  <div class="book-container">
+    <div class="book-header">
+      <div class="bismillah-top">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>الوجود: قطعة إبداع في طياتها رسائل</h1>
+      <div class="school-sub">مدرسة الأنوار المشرقة غازي</div>
+    </div>
+
+    <div id="toc" class="toc-box">
+      <h2>فهرس المحتويات</h2>
+      <ul>
+        <li><a href="#dedication">إهداء</a></li>
+<li><a href="#intro">المقدمة: الغوص في قطعة الإبداع واستخراج الكنوز للعوام</a></li>
+<li><a href="#ch1">الباب الأول: كمال الإبداع في صنعة الله</a></li>
+<li><a href="#ch2">الباب الثاني: حديث الكون — كل جزءٍ من القطعة يتكلم ويُخبّر</a></li>
+<li><a href="#ch3">الباب الثالث: الرسائل المخبوءة في خلق الإنسان ونفسه</a></li>
+<li><a href="#ch4">الباب الرابع: الرسائل المخبوءة في الأقدار وتقلب الأيام</a></li>
+<li><a href="#ch5">الباب الخامس: الشكر المطلق على نعمة الإبداع والوجود</a></li>
+<li><a href="#conclusion">الخاتمة: اكتملت القطعة رسالةً دالةً على كمال الله المصور البديع</a></li>
+      </ul>
+    </div>
+
+    <section id="dedication" class="chapter-block"><h2>إهداء</h2>
+        <div class="bismillah-inner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p class="center-lead">في ملك الله، وعلى بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، ومفتاحاً يغوص به كل قارئٍ في قطعة الإبداع الكوني فيستخرج كنوزها ويهتدي برسائلها إلى ربه.</p>
+        </section>
+<section id="intro" class="chapter-block"><h2>المقدمة: الغوص في قطعة الإبداع واستخراج الكنوز للعوام</h2>
+        <blockquote class="quran-verse">﴿بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ ۖ وَإِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ﴾ <span>[سورة البقرة: 117]</span></blockquote>
+        <p>الحمد لله بديع السماوات والأرض، الذي أتقن كل شيءٍ خلقه، وأودع في طيات هذا الوجود آياتٍ بيّناتٍ ورسائلَ ناطقةً بحكمته ورحمته، والصلاة والسلام على رسوله المصطفى ﷺ، الذي علّم البشرية كيف تقرأ كتاب الكون المفتوح بنور الوحي الصافي.</p>
+        <p>تُقدّم <strong>مدرسة الأنوار المشرقة غازي</strong> هذا الكتاب — <strong>«الوجود: قطعة إبداعٍ في طياتها رسائل»</strong> — ليكون رحلةً معرفيةً وروحيةً نغوص فيها في أعماق هذا الوجود غوص البحّار الخبير، لا لنحتكر الدرر في قاع الغموض، بل <strong>لنُخرج الكنوز صافيةً ميسّرةً للعوامّ وجميع الناس</strong>، فيراها البسيط والعالم على حدٍّ سواء.</p>
+        <h3>لماذا الوجود قطعة إبداعٍ في طياتها رسائل؟</h3>
+        <p>لأن من نظر إلى هذا الكون نظرةً سطحيةً عابرةً لم يرَ إلا أشكالاً وألواناً تتحرك؛ أما من تأمل فيه بـ <strong>عين البصيرة</strong> أدرك أنه أمام <strong>قطعة إبداعٍ إلهيةٍ كاملةٍ لا خلل فيها ولا عبث</strong>، وأن الله سبحانه لم يخلقها للفرجة الصامتة، بل طوى في كل ذرةٍ منها، وفي كل نجمٍ، وفي كل نفسٍ، وفي كل قدرٍ <strong>رسالةً موجّهةً إلى قلب الإنسان</strong> تُعرّفه بخالقه، وتُرشده إلى طريق السلام واليقين.</p>
+        </section>
+<section id="ch1" class="chapter-block"><h2>الباب الأول: كمال الإبداع في صنعة الله</h2>
+        <h3>أولاً: قطعة إبداعٍ كاملةٍ لا تفاوت فيها ولا نقص</h3>
+        <p>حين يصنع البشر لوحةً أو بناءً، مهما بلغت مهارتهم، يظل عملهم محدوداً قابلاً للنقص والتعديل؛ أما <strong>الوجود</strong> الذي أبدعه الله سبحانه، فهو <strong>قطعة إبداعٍ كاملةٌ تامةُ الإتقان</strong> من أولها إلى آخرها.</p>
+        <blockquote class="quran-verse">﴿الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ﴾ <span>[سورة الملك: 3]</span></blockquote>
+        <ul>
+            <li><strong>إبداعٌ في الدقة المتناهية:</strong> كل ذرةٍ في هذا الكون تسير بقانونٍ محكمٍ لا يختل، وتؤدي وظيفتها في صمتٍ وانسجام.</li>
+            <li><strong>إبداعٌ في العظمة والاتساع:</strong> السماوات المرفوعة بغير عمدٍ ترونها، والكواكب السابحة في أفلاكها، والشمس والقمر يجريان بحسابٍ دقيقٍ لا يطغى أحدهما على الآخر.</li>
+            <li><strong>إبداعٌ في الجمال والتناسق:</strong> ألوان الزهور، وتدرج الفجر والغروب، وتنوع المخلوقات؛ جمالٌ مقصودٌ يُبهج النفس ويُشهد القلب على عظمة المبدع سبحانه.</li>
+        </ul>
+        <h3>ثانياً: الإبداع دليلٌ قاطعٌ على وحدانية المبدع</h3>
+        <p>من المستحيل في العقل السليم والفطرة النقية أن توجد قطعة إبداعٍ بهذا الكمال والترابط من تلقاء نفسها، أو أن يكون لها أكثر من صانع؛ لأن تعدد الصانعين يُفسد التناغم ويُحدث التنازع. فكمال هذا الوجود ووحدة قوانينه هما <strong>أول رسالةٍ ساطعةٍ</strong> تقرأها البصيرة: أن لهذا الوجود <strong>مبدعاً واحداً أحداً</strong>، له الملك كله، وله الحمد كله.</p>
+        <blockquote class="quran-verse">﴿صُنْعَ اللَّهِ الَّذِي أَتْقَنَ كُلَّ شَيْءٍ ۚ إِنَّهُ خَبِيرٌ بِمَا تَفْعَلُونَ﴾ <span>[سورة النمل: 88]</span></blockquote>
+        <h3>ثالثاً: كيف نغوص في قطعة الإبداع؟</h3>
+        <p>الغوص في قطعة الإبداع لا يحتاج إلى تعقيدٍ فلسفيٍّ ولا مصطلحاتٍ غامضة؛ بل يحتاج إلى ثلاثة مفاتيح يملكها كل إنسان:</p>
+        <ol>
+            <li><strong>توقّف التأمل:</strong> أن يخرج الإنسان من عجلة الغفلة لينظر بعين الدهشة والتفكر في ما حوله.</li>
+            <li><strong>اجتماع البصر والبصيرة:</strong> أن ترى العينُ الصورةَ الظاهرة، ويلتقط القلبُ الرسالةَ الباطنة من ورائها.</li>
+            <li><strong>صدق التواضع والافتقار:</strong> أن يعلم الغائص أن كل ما يستخرجه من كنوز الفهم إنما هو من فيض الله وتوفيقه.</li>
+        </ol>
+        </section>
+<section id="ch2" class="chapter-block"><h2>الباب الثاني: حديث الكون — كل جزءٍ من القطعة يتكلم ويُخبّر</h2>
+        <h3>أولاً: كل جزءٍ من القطعة يتكلم ويُخبّر بخبرٍ هو فيه آية</h3>
+        <p>لا يوجد في قطعة الإبداع الإلهية جزءٌ صامتٌ أو هامشيٌّ بلا رسالة؛ بل <strong>كل جزءٍ من القطعة يتكلم بلسان حاله، ويُخبّر بخبرٍ هو فيه آية</strong> ساطعةٌ شاهدةٌ على عظمة الخالق وتدبيره:</p>
+        <blockquote class="quran-verse">﴿تُسَبِّحُ لَهُ السَّمَاوَاتُ السَّبْعُ وَالْأَرْضُ وَمَن فِيهِنَّ ۚ وَإِن مِّن شَيْءٍ إِلَّا يُسَبِّحُ بِحَمْدِهِ وَلَٰكِن لَّا تَفْقَهُونَ تَسْبِيحَهُمْ﴾ <span>[سورة الإسراء: 44]</span></blockquote>
+        <ul>
+            <li><strong>الشمس والقمر والنجوم تتكلم:</strong> تُخبّر بانتظام حركتها ودقة مواقيتها عن كمال علم الخالق وقدرته التي لا تعجز عن تدبير المجرات في آنٍ واحد.</li>
+            <li><strong>قطرة الماء وحبة البذرة تتكلم:</strong> تنزل القطرة على الأرض الميتة فتُحييها، وتنشقّ البذرة الصغيرة فتُخرج شجرةً مثمرةً؛ فتُخبّر عن كمال رحمة الله وقدرته على البعث والإحياء.</li>
+            <li><strong>تعاقب الليل والنهار يتكلم:</strong> يجيء الليل بغطائه الهادئ ليسكن الجسد وتستريح النفس، ويعقبه النهار بضيائه ليسعى الإنسان في الرزق؛ خبرٌ يوميٌّ يشهد بكمال عناية الله بالإنسان.</li>
+        </ul>
+        <h3>ثانياً: استخراج الكنوز من رسائل الطبيعة للعوام</h3>
+        <p>حين يغوص القارئ في هذه الرسائل الكونية ببساطةٍ وصدق، يخرج بكنوزٍ عظيمةٍ تغني قلبه وعقله:</p>
+        <ol>
+            <li><strong>كنز اليقين:</strong> أن الكون ليس متروكاً للصدفة، بل كل حركةٍ فيه تجري بعلم الله وحكمته.</li>
+            <li><strong>كنز الأمل:</strong> أن الذي يُحيي الأرض بعد موتها قادرٌ على إحياء القلوب وتفريج الكروب مهما اشتدت.</li>
+            <li><strong>كنز التوازن:</strong> أن كل شيءٍ في الوجود خُلق بقدرٍ موزون، فلا إفراط فيه ولا تفريط.</li>
+        </ol>
+        <blockquote class="quran-verse">﴿إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾ <span>[سورة القمر: 49]</span></blockquote>
+        </section>
+<section id="ch3" class="chapter-block"><h2>الباب الثالث: الرسائل المخبوءة في خلق الإنسان ونفسه</h2>
+        <h3>أولاً: الإنسان آيةٌ ناطقةٌ في قلب قطعة الإبداع</h3>
+        <p>إذا كان <strong>كل جزءٍ من القطعة يتكلم ويُخبّر بخبرٍ هو فيه آية</strong> في السماوات والأرض، فإن <strong>الإنسان نفسه</strong> هو أعظم آيةٍ وأقرب رسالةٍ طُواها الله في هذا الوجود:</p>
+        <blockquote class="quran-verse">﴿وَفِي أَنفُسِكُمْ ۚ أَفَلَا تُبْصِرُونَ﴾ <span>[سورة الذاريات: 21]</span></blockquote>
+        <ul>
+            <li><strong>العين والأذن واللسان تُخبّر:</strong> دقة الإبصار، وتمييز الأصوات، والقدرة على البيان والنطق؛ رسائل ناطقةٌ تشهد بكمال الصنعة ولطف الخالق.</li>
+            <li><strong>القلب والعقل والفطرة تُخبّر:</strong> قدرة الإنسان على التمييز بين الحق والباطل، وحب العدل، والشوق إلى معرفة الله؛ رسائل باطنةٌ تؤكد أن الإنسان لم يُخلق عبثاً، بل خُلق مكرّماً ليعرف ربه ويعبده.</li>
+        </ul>
+        <h3>ثانياً: الكنز المخبوء في معرفة الإنسان لخلقه</h3>
+        <p>حين يقرأ الإنسان الرسالة المكتوبة في خلقه:</p>
+        <ul>
+            <li><strong>يرتفع عن الاحتقار والضياع:</strong> لأنه يدرك أنه صُنعة الله المتقنة وآيةٌ من آياته الباهرة.</li>
+            <li><strong>ويتواضع لخالقه:</strong> لأنه يعلم أن كل ما فيه من سمعٍ وبصرٍ وعقلٍ وحياةٍ هو محض هبةٍ من مبدع السماوات والأرض.</li>
+        </ul>
+        </section>
+<section id="ch4" class="chapter-block"><h2>الباب الرابع: الرسائل المخبوءة في الأقدار وتقلب الأيام</h2>
+        <h3>أولاً: الأقدار جزءٌ من كمال القطعة لا نشازٌ فيها</h3>
+        <p>قد يظن الإنسان القاصر النظر أن الابتلاء أو المنع أو تغير الأحوال خللٌ في لوحة الحياة؛ غير أن من غاص في أعماق قطعة الإبداع أدرك أن <strong>الأقدار نفسها مكتوبةٌ بعلم الله ورحمته</strong>، وأن كل حدثٍ يمرّ بالإنسان يحمل في طياته رسالةً تربويةً حكيمة:</p>
+        <ul>
+            <li><strong>رسالة العطاء واليسر:</strong> تُخبرك بجود الله وكرمه، وتختبر شكرك وإنفاقك في الخير.</li>
+            <li><strong>رسالة المنع والعسر:</strong> تُخبرك بحكمته ولطفه الخفي؛ فكم من منعٍ كان عين العطاء، وكم من شدةٍ أيقظت الفطرة وأعادت القلب إلى باب ربه.</li>
+            <li><strong>رسالة تعاقب الأيام:</strong> تُخبرك أن الدنيا دار عبورٍ وتزود، وأن البقاء الدائم لله وحده.</li>
+        </ul>
+        <blockquote class="quran-verse">﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ ۖ وَعَسَىٰ أَن تُحِبُّوا شَيْئًا وَهُوَ شَرٌّ لَّكُمْ ۗ وَاللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ﴾ <span>[سورة البقرة: 216]</span></blockquote>
+        </section>
+<section id="ch5" class="chapter-block"><h2>الباب الخامس: الشكر المطلق على نعمة الإبداع والوجود</h2>
+        <h3>أولاً: كيف يتلقى القلب رسالة الوجود؟</h3>
+        <p>حين يخرج الغائص من أعماق قطعة الإبداع ومعه هذه الكنوز الصافية، تتحول حياته كلها إلى <strong>مقام شكرٍ ورضا ويقين</strong>:</p>
+        <ol>
+            <li><strong>شكر القلب باليقين والمحبة:</strong> أن يشهد القلب أن كل ذرةٍ في هذا الوجود هي هديةٌ من ربٍّ كريمٍ وسع كل شيءٍ علماً ورحمة.</li>
+            <li><strong>شكر اللسان بالذكر والبيان:</strong> أن يلهج اللسان بالثناء على الله، ويُبلّغ هذه الرسائل الواضحة للناس بلغةٍ سهلةٍ ميسّرةٍ تفتح القلوب.</li>
+            <li><strong>شكر الجوارح بالإحسان والإصلاح:</strong> أن يكون الإنسان في الأرض عنصر بناءٍ ورحمةٍ وتناغم، يليق بكونه جزءاً مكرّماً في قطعة الإبداع الإلهية.</li>
+        </ol>
+        <blockquote class="quran-verse">﴿وَسِعَ رَبُّنَا كُلَّ شَيْءٍ عِلْمًا ۚ عَلَى اللَّهِ تَوَكَّلْنَا﴾ <span>[سورة الأعراف: 89]</span></blockquote>
+        <blockquote class="quran-verse">﴿رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَّحْمَةً وَعِلْمًا﴾ <span>[سورة غافر: 7]</span></blockquote>
+        </section>
+<section id="conclusion" class="chapter-block"><h2>الخاتمة: اكتملت القطعة رسالةً دالةً على كمال الله المصور البديع</h2>
+        <blockquote class="quran-verse">﴿هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ﴾ <span>[سورة الحشر: 24]</span></blockquote>
+        <p>في ختام هذا الغوص المبارك، وبعد أن استخرجنا الكنوز صافيةً ميسّرةً للعوامّ وجميع الناس، تتجلى الحقيقة الكبرى في أبهى صورها:</p>
+        <ul>
+            <li><strong>كل جزءٍ من القطعة يتكلم ويُخبّر بخبرٍ هو فيه آية.</strong></li>
+            <li><strong>وسع الله كل شيءٍ علماً ورحمةً سبحانه، فاكتملت القطعة رسالةً واحدةً جامعةً دالةً على كمال الله المصور البديع.</strong></li>
+            <li>فمن قرأ هذه الرسالة بـ <strong>عين البصر</strong> و<strong>عين البصيرة</strong> في <strong>نقطة البيان</strong>، خرج من حيرة التيه إلى برد اليقين، وعاش في سلامٍ وطمأنينةٍ ورضا مع خالقه ومع الوجود كله.</li>
+        </ul>
+        <p>نسأل الله الخالق البارئ المصور البديع، الذي وسع كل شيءٍ رحمةً وعلماً، أن يجعل هذا الكتاب نوراً نافعاً لعباده، وخالصاً لوجهه الكريم.</p>
+        <p class="salawat"><strong>وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</strong></p>
+        </section>
+  </div>
+</div>
+
+</body>
+</html>

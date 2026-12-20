@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القراءة المباركة: مفتاح المعرفة الوجودية — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  :root {
+    --mysterious-blue-dark: #030a18;
+    --mysterious-blue-mid: #081836;
+    --mysterious-blue-light: #0f2854;
+    --royal-gold: #d4af37;
+    --royal-gold-bright: #f7dc79;
+    --royal-gold-deep: #9e7614;
+    --ivory-paper: #fdfaf2;
+    --cream-parchment: #f6efe0;
+    --ink-dark: #162030;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Amiri', 'Traditional Arabic', 'Geeza Pro', 'Noto Naskh Arabic', Georgia, serif;
+    background: radial-gradient(circle at top center, #0c1f42 0%, #02060f 100%);
+    color: var(--ink-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    line-height: 1.9;
+  }
+
+  #book-toggle {
+    display: none;
+  }
+
+  .cover-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  #book-toggle:checked ~ .cover-wrapper {
+    display: none;
+  }
+
+  #book-toggle:checked ~ .reader-wrapper {
+    display: block;
+    animation: openReveal 0.45s ease forwards;
+  }
+
+  @keyframes openReveal {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .book-cover-label {
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.35s ease;
+  }
+
+  .book-cover-label:hover {
+    transform: translateY(-4px);
+  }
+
+  .book-cover {
+    background: radial-gradient(circle at 45% 38%, var(--mysterious-blue-light) 0%, var(--mysterious-blue-mid) 52%, var(--mysterious-blue-dark) 100%);
+    border: 3.5px solid var(--royal-gold);
+    border-radius: 16px 5px 5px 16px;
+    box-shadow:
+      -10px 16px 36px rgba(0, 0, 0, 0.85),
+      inset 0 0 38px rgba(212, 175, 55, 0.18),
+      inset 16px 0 22px rgba(0, 0, 0, 0.75);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: var(--royal-gold-bright);
+  }
+
+  .book-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(to left, rgba(255,255,255,0.12), rgba(0,0,0,0.65), rgba(212,175,55,0.32));
+    border-left: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .cover-frame {
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 20px 20px 22px;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 72%);
+  }
+
+  .cover-frame::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(247, 220, 121, 0.38);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+
+  .bismillah-gold {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--royal-gold-bright);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 8px;
+  }
+
+  .gold-line {
+    height: 1.5px;
+    width: 65%;
+    margin: 8px auto 12px;
+    background: linear-gradient(to left, transparent, var(--royal-gold-bright), transparent);
+  }
+
+  .school-name-gold {
+    display: inline-block;
+    padding: 4px 18px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 25px;
+    background: rgba(3, 10, 24, 0.72);
+    color: var(--royal-gold-bright);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .royal-emblem {
+    width: 52px;
+    height: 52px;
+    margin: 4px auto 12px;
+    border: 2px solid var(--royal-gold);
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 24, 54, 0.85);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+  }
+
+  .royal-emblem span {
+    transform: rotate(-45deg);
+    font-size: 1.35rem;
+    color: var(--royal-gold-bright);
+  }
+
+  .title-gold {
+    font-size: 2.55rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--royal-gold-bright);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.35);
+    margin-bottom: 6px;
+  }
+
+  .subtitle-gold {
+    font-size: 1.3rem;
+    color: #f3d87c;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .edition-note {
+    font-size: 0.96rem;
+    color: #e6c667;
+    margin-bottom: 16px;
+  }
+
+  .open-action-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #fbe28a 0%, #d4af37 55%, #a87e16 100%);
+    color: #030a18;
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 10px 28px;
+    border-radius: 40px;
+    box-shadow: 0 5px 18px rgba(212, 175, 55, 0.45);
+    border: 1px solid #fff0b3;
+  }
+
+  .reader-wrapper {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    background: var(--ivory-paper);
+    border: 3px solid var(--royal-gold);
+    border-radius: 14px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    margin: 10px auto 30px;
+  }
+
+  .reader-header {
+    background: linear-gradient(90deg, var(--mysterious-blue-dark) 0%, var(--mysterious-blue-light) 50%, var(--mysterious-blue-dark) 100%);
+    color: var(--royal-gold-bright);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid var(--royal-gold);
+  }
+
+  .reader-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .control-btn {
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--royal-gold-bright);
+    border: 1px solid var(--royal-gold);
+    padding: 5px 14px;
+    border-radius: 22px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .control-btn:hover {
+    background: var(--royal-gold);
+    color: var(--mysterious-blue-dark);
+  }
+
+  .chapters-bar {
+    background: var(--cream-parchment);
+    padding: 10px 16px;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .chap-link {
+    background: #ffffff;
+    color: var(--mysterious-blue-mid);
+    border: 1px solid var(--royal-gold);
+    border-radius: 18px;
+    padding: 3px 13px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .chap-link:hover {
+    background: var(--mysterious-blue-mid);
+    color: var(--royal-gold-bright);
+  }
+
+  .book-content {
+    padding: 34px 40px;
+  }
+
+  .opening-bismillah {
+    text-align: center;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--mysterious-blue-mid);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .dedication-box {
+    background: linear-gradient(135deg, #fbf6e8 0%, #f5ecd4 100%);
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px 26px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .dedication-box h2 {
+    color: var(--mysterious-blue-mid);
+    font-size: 1.55rem;
+    margin-bottom: 10px;
+  }
+
+  .dedication-bismillah {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--royal-gold-deep);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .dedication-box p.dedication-text {
+    font-size: 1.28rem;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .toc-box {
+    background: #ffffff;
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 38px;
+  }
+
+  .toc-box h2 {
+    text-align: center;
+    color: var(--mysterious-blue-mid);
+    font-size: 1.65rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .toc-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 15px;
+    background: var(--cream-parchment);
+    color: var(--mysterious-blue-mid);
+    border-right: 4px solid var(--royal-gold);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.08rem;
+  }
+
+  .toc-list li a:hover {
+    background: var(--mysterious-blue-mid);
+    color: var(--royal-gold-bright);
+  }
+
+  .chapter {
+    margin-bottom: 44px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .chapter-banner {
+    background: linear-gradient(135deg, var(--mysterious-blue-dark) 0%, var(--mysterious-blue-light) 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 18px 22px;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--royal-gold-bright);
+    border: 1px solid var(--royal-gold);
+    border-radius: 18px;
+    padding: 2px 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .chapter-banner h2 {
+    color: var(--royal-gold-bright);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  h3 {
+    font-size: 1.42rem;
+    color: var(--mysterious-blue-mid);
+    margin: 22px 0 10px;
+    padding-right: 12px;
+    border-right: 4px solid var(--royal-gold);
+  }
+
+  p {
+    font-size: 1.18rem;
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+
+  strong {
+    color: var(--mysterious-blue-mid);
+  }
+
+  .quran-card {
+    background: linear-gradient(to left, #fbf7eb, #f5ecd4);
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    border-right: 5px solid var(--royal-gold-deep);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 18px 0;
+    text-align: center;
+  }
+
+  .quran-verse {
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #081836;
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 4px;
+  }
+
+  .quran-src {
+    font-size: 0.95rem;
+    color: var(--royal-gold-deep);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .aphorism-box {
+    background: var(--mysterious-blue-dark);
+    color: var(--royal-gold-bright);
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 18px 0;
+    text-align: center;
+    font-size: 1.38rem;
+    font-weight: 700;
+  }
+
+  ul.book-list, ol.book-list {
+    margin: 12px 24px 18px 8px;
+    font-size: 1.15rem;
+  }
+
+  ul.book-list li, ol.book-list li {
+    margin-bottom: 10px;
+  }
+
+  .footer-salawat {
+    background: linear-gradient(135deg, var(--mysterious-blue-dark) 0%, var(--mysterious-blue-light) 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px 20px;
+    text-align: center;
+    color: var(--royal-gold-bright);
+    margin-top: 24px;
+  }
+
+  .footer-salawat p {
+    text-align: center;
+    color: var(--royal-gold-bright);
+    font-size: 1.28rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .footer-salawat .sub-footer {
+    font-size: 1rem;
+    color: #e6c667;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 600px) {
+    .title-gold { font-size: 2.1rem; }
+    .subtitle-gold { font-size: 1.15rem; }
+    .book-content { padding: 22px 18px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .cover-wrapper { display: block !important; page-break-after: always; margin-bottom: 20px; }
+    .reader-wrapper { display: block !important; box-shadow: none; border: none; max-width: 100%; }
+    .reader-header, .chapters-bar, .open-action-badge { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <input type="checkbox" id="book-toggle" />
+
+  <!-- الغلاف الأزرق الغامض المتناسق والكتابة بالذهب الملكي -->
+  <div class="cover-wrapper">
+    <label for="book-toggle" class="book-cover-label" onclick="document.getElementById('book-toggle').checked = true;">
+      <div class="book-cover">
+        <div class="cover-frame">
+          <div class="bismillah-gold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="gold-line"></div>
+          <div class="school-name-gold">مدرسة الأنوار المشرقة غازي</div>
+
+          <div class="royal-emblem"><span>۞</span></div>
+
+          <h1 class="title-gold">القراءة المباركة</h1>
+          <div class="subtitle-gold">مفتاح المعرفة الوجودية</div>
+          <div class="edition-note">النسخة العربية الكاملة • المقدمة والأبواب الخمسة والخاتمة</div>
+
+          <div class="open-action-badge">اضغط على الكتاب لكي يفتح 📖</div>
+        </div>
+      </div>
+    </label>
+  </div>
+
+  <!-- محتوى الكتاب المفتوح بجميع أبوابه الخمسة -->
+  <main class="reader-wrapper" id="reader-top">
+    <div class="reader-header">
+      <div class="reader-header-title">القراءة المباركة • مدرسة الأنوار المشرقة غازي</div>
+      <div class="header-controls">
+        <a href="#toc" class="control-btn">الفهرس</a>
+        <button type="button" class="control-btn" onclick="window.print()">طباعة / PDF</button>
+        <label for="book-toggle" class="control-btn" onclick="document.getElementById('book-toggle').checked = false;">العودة إلى الغلاف →</label>
+      </div>
+    </div>
+
+    <div class="chapters-bar">
+      <a href="#intro" class="chap-link">المقدمة</a>
+      <a href="#ch1" class="chap-link">الباب الأول</a>
+      <a href="#ch2" class="chap-link">الباب الثاني</a>
+      <a href="#ch3" class="chap-link">الباب الثالث</a>
+      <a href="#ch4" class="chap-link">الباب الرابع</a>
+      <a href="#ch5" class="chap-link">الباب الخامس</a>
+      <a href="#conclusion" class="chap-link">الخاتمة</a>
+    </div>
+
+    <div class="book-content">
+      <div class="opening-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <!-- الإهداء مع تصحيح البسملة -->
+      <section class="dedication-box">
+        <h2>إهداء</h2>
+        <div class="dedication-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p class="dedication-text">«على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب، ويكون برحمة الله ومنّته خالصاً لوجه الله الكريم.»</p>
+      </section>
+
+      <!-- فهرس المحتويات -->
+      <nav id="toc" class="toc-box">
+        <h2>فهرس المحتويات</h2>
+        <ul class="toc-list">
+          <li><a href="#intro"><span>المقدمة: ميثاق القراءة الأولى (تجريد القصد والنية)</span><span>◈</span></a></li>
+          <li><a href="#ch1"><span>الباب الأول: القراءة المباركة (أصول الفطرة ووعي العصر)</span><span>◈</span></a></li>
+          <li><a href="#ch2"><span>الباب الثاني: ملتقى العينان في نقطة البيان مجتمعان</span><span>◈</span></a></li>
+          <li><a href="#ch3"><span>الباب الثالث: الحكمة من مشهد الوجود والغاية الأسمى</span><span>◈</span></a></li>
+          <li><a href="#ch4"><span>الباب الرابع: مقام الشهود وثبوت القلب أمام تقلب الأحوال</span><span>◈</span></a></li>
+          <li><a href="#ch5"><span>الباب الخامس: القدر المحتوم وحقيقة الوصول</span><span>◈</span></a></li>
+          <li><a href="#conclusion"><span>الخاتمة: خلاصة القراءة المباركة</span><span>◈</span></a></li>
+        </ul>
+      </nav>
+
+      <!-- المقدمة -->
+      <article id="intro" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">المقدمة</span>
+          <h2>ميثاق القراءة الأولى (تجريد القصد والنية)</h2>
+        </div>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ﴾</p>
+          <p class="quran-src">[سورة العلق: 1 - 5]</p>
+        </div>
+
+        <p>الحمد لله الذي علم بالقلم، علم الإنسان ما لم يعلم، وجعل في الكون آيات بينات لمن ألقى السمع وهو شهيد.</p>
+
+        <p>تبدأ رحلة الإنسان في هذا الوجود بسؤال البحث عن الحقيقة، ولكن المشكلة الكبرى التي تواجه العقل البشري ليست في ندرة المعلومات أو غياب الأدلة، بل في <strong>طريقة القراءة</strong> التي يدخل بها المرء إلى مشهد الحياة. فكثيرون هم الذين يقرأون الكون والأحداث والنصوص، ولكن قليلين هم الذين يخرجون من قراءتهم بيقين يطمئن به القلب وتستقر به النفس.</p>
+
+        <h3>إشكالية النية الخاطئة والخلط بين القصد والصواب</h3>
+        <p>من أخطر المزالق الفكرية التي تعطل العقل عن إدراك الحقائق هو الظن بأن النية الحسنة وحدها تكفي لتصحيح المسار، أو أن سلامة القصد تشفع لفساد المعتقد وسوء التقدير. إن النية الصادقة شرط لقبول العمل الصالح، لكنها لا تقلب الخطأ صواباً، ولا تجعل من القراءة المشوهة معرفة نافعة. حين يدخل الإنسان إلى المشهد الوجودي وهو محمّل بأحكام مسبقة، أو منطلق من رغبة في الجدل والانتصار للذات، فإن بصيرته تُحجب، وتتحول الحقائق الواضحة أمامه إلى ألغاز معقدة تزيده حيرة واضطراباً.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿قُلْ هَلْ نُنَبِّئُكُم بِالْأَخْسَرِينَ أَعْمَالًا ۝ الَّذِينَ ضَلَّ سَعْيُهُمْ فِي الْحَيَاةِ الدُّنْيَا وَهُمْ يَحْسَبُونَ أَنَّهُمْ يُحْسِنُونَ صُنْعًا﴾</p>
+          <p class="quran-src">[سورة الكهف: 103 - 104]</p>
+        </div>
+
+        <h3>مفهوم القراءة المباركة</h3>
+        <p><strong>القراءة المباركة</strong> هي منهج في النظر والتلقي يقوم على تجريد القصد لله وحده، وتحرير العقل من الهوى والتقليد الأعمى، ثم الربط المحكم بين ظاهر الأشياء وباطنها. إنها القراءة التي لا تقف عند حدود المادة الجامدة ولا تتيه في خيالات الأوهام، بل تجعل من كل معلومة يكتسبها الإنسان، ومن كل حدث يمر به، <strong>آيةً</strong> تدله على الحكمة وتقربه من الحق. وبقدر ما تكون القراءة مباركة في منطلقها ومنهجها، تكون ثمرتها سكينة في الروح ووضوحاً في الرؤية.</p>
+      </article>
+
+      <!-- الباب الأول -->
+      <article id="ch1" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">الباب الأول</span>
+          <h2>القراءة المباركة (أصول الفطرة ووعي العصر)</h2>
+        </div>
+
+        <h3>أولاً: أصل الفطرة وبداية المعرفة</h3>
+        <p>لم يُخلق الإنسان في هذا الكون عبثاً، ولم يُترك هملاً بلا بوصلة تهديه. لقد فطره الله في أحسن تقويم، وأودع في أعماقه غريزة التوحيد والعبادة الشاملة، وجعل معرفة النفس هي البوابة الأولى لكل معرفة حقيقية. فالإنسان الذي يجهل حقيقة نفسه، وموقعه في هذا الوجود، والغاية التي وُجد من أجلها، سيظل تائهاً مهما جمع من علوم الدنيا وفنونها.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًا ۚ فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ اللَّهِ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ وَلَٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ﴾</p>
+          <p class="quran-src">[سورة الروم: 30]</p>
+        </div>
+
+        <p>إن البداية الصحيحة لأي قراءة وجودية تبدأ من داخل الإنسان؛ من إدراكه بأنه عبد مخلوق ومربوب، وأن عقله أداة للاستبصار والتدبر لا للتمرد والتأله. وحين تستقيم الفطرة على هذا الأصل، يصبح الكون كله كتاباً مفتوحاً يسهل فك رموزه وقراءة سطوره بيسر وطمأنينة.</p>
+
+        <h3>ثانياً: المعلومة بين النعمة والنقمة</h3>
+        <p>في كل عصر يتدفق على البشرية سيل من المعارف والمعلومات، ويقف الإنسان أمام هذا التدفق أمام خيارين لا ثالث لهما:</p>
+        <ul class="book-list">
+          <li><strong>المعلومة نعمة إذا عُرفت:</strong> حين يمتلك الإنسان الوعي الصحيح، فإنه يضع كل معلومة في موضعها الطبيعي من البناء المعرفي الكلي. هنا تتحول المعلومة إلى نور يكشف الطريق، ويزيد من خشية القلب ويقينه، ويمنح صاحبه قدرة على حسن التصرف واتزان الحكم. فالوعي بالمعلومة والمشهد حق ثابت، وآية جلية لمن أحسن القراءة.</li>
+          <li><strong>المعلومة نقمة إذا جُهلت أو أُسيء توظيفها:</strong> حين تغيب البوصلة الإيمانية والفطرية، تتحول كثرة المعلومات إلى عبء ثقيل يشتت الذهن، ويزرع الشك والقلق، ويدفع صاحبها إلى الغرور أو الضياع. فالمشكلة لم تكن يوماً في وجود المعلومة ذاتها، بل في جهل القارئ بمقاصدها وحدودها.</li>
+        </ul>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿يُؤْتِي الْحِكْمَةَ مَن يَشَاءُ ۚ وَمَن يُؤْتَ الْحِكْمَةَ فَقَدْ أُوتِيَ خَيْرًا كَثِيرًا ۗ وَمَا يَذَّكَّرُ إِلَّا أُولُو الْأَلْبَابِ﴾</p>
+          <p class="quran-src">[سورة البقرة: 269]</p>
+        </div>
+
+        <h3>ثالثاً: لا مشكلة في ما أنتجه العصر</h3>
+        <p>يقع بعض الناس في حيرة أمام تسارع التطور التقني والمعرفي في عصرنا الحديث، فيظنون أن هذه الأدوات المستجدة تمثل تهديداً للفطرة أو عائقاً أمام صفاء الروح. والحقيقة التي تقررها <strong>القراءة المباركة</strong> هي أنه <strong>لا مشكلة إطلاقاً في ما أنتجه العصر</strong> من علوم وتقنيات ووسائل اتصال أو ذكاء اصطناعي.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ﴾</p>
+          <p class="quran-src">[سورة الجاثية: 13]</p>
+        </div>
+
+        <ol class="book-list">
+          <li><strong>وسائل مسخّرة:</strong> تعين العقل المجرد على سرعة البحث، وتنظيم الأفكار، وتوسيع دائرة البيان، وتجاوز حدود الزمان والمكان.</li>
+          <li><strong>خادمة للمرجعية العليا:</strong> فالتقنية مهما بلغت دقتها تبقى أداة تنفيذ وتحليل، بينما يظل الإنسان المكلف هو صاحب الرؤية، وميزان القيم، والمسؤول عن توجيه هذه الأدوات نحو ما ينفع ويبني.</li>
+        </ol>
+      </article>
+
+      <!-- الباب الثاني -->
+      <article id="ch2" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">الباب الثاني</span>
+          <h2>ملتقى العينان في نقطة البيان مجتمعان</h2>
+        </div>
+
+        <h3>أولاً: وحدة الرؤية وسر الاجتماع</h3>
+        <p>الإنسان في رحلة إدراكه للحقائق لم يُمنح أداة واحدة للنظر، بل أودع الله فيه عينين لا تستقيم القراءة الكاملة إلا باجتماعهما: <strong>عين البصر</strong> التي ترصد الظاهر المادي وتتعامل مع الواقع المحسوس وقوانينه، و<strong>عين البصيرة</strong> التي تنفذ إلى المعنى الكامن خلف الصورة وتدرك الحكمة والغاية.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ﴾</p>
+          <p class="quran-src">[سورة فصلت: 53]</p>
+        </div>
+
+        <p>وحين يلتقي هذان المساران في بؤرة واحدة، تتولد <strong>نقطة البيان</strong>. ونقطة البيان هي تلك اللحظة الفكرية والروحية التي يتطابق فيها ما تراه العين في الواقع مع ما يصدقه القلب بالفطرة والوحي. هنا يزول التناقض، وتنكشف الحقيقة ساطعة لا لبس فيها.</p>
+
+        <h3>ثانياً: منشأ التيه وتخبط المناهج الفلسفية</h3>
+        <p>إن أصل الضلال والتخبط الذي وقعت فيه الكثير من الفلسفات البشرية — ومن أبرزها الفلسفة اليونانية القديمة وما تفرع عنها من مدارس فكرية — يكمن في <strong>الفصل التعسفي بين العينين</strong>. لقد حاولت تلك المناهج أن تقرأ الوجود بعين واحدة؛ فإما أن تغرق في المادية البحتة وتنكر ما وراء الحس، وإما أن تطلق العنان لعقل مجرد يسبح في افتراضات ذهنية منفصلة عن الواقع والوحي معاً.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿أَفَلَمْ يَسِيرُوا فِي الْأَرْضِ فَتَكُونَ لَهُمْ قُلُوبٌ يَعْقِلُونَ بِهَا أَوْ آذَانٌ يَسْمَعُونَ بِهَا ۖ فَإِنَّهَا لَا تَعْمَى الْأَبْصَارُ وَلَٰكِن تَعْمَى الْقُلُوبُ الَّتِي فِي الصُّدُورِ﴾</p>
+          <p class="quran-src">[سورة الحج: 46]</p>
+        </div>
+
+        <h3>ثالثاً: حسن قراءة المشهد والبيان المبين</h3>
+        <p>إن <strong>حسن قراءة المشهد</strong> هو الثمرة المباشرة لاجتماع العينين في نقطة البيان، والتحرر من المصطلحات الغامضة والتعقيدات اللفظية الدخيلة التي تسرق صفاء الذهن:</p>
+        <ul class="book-list">
+          <li><strong>ترى العين الظاهرة</strong> دقة الصنعة، وترابط الأسباب، وسنن الكون الجارية.</li>
+          <li><strong>وتدرك البصيرة الباطنة</strong> يد التدبير الإلهي، وحكمة الابتلاء، وغاية الوجود.</li>
+          <li><strong>ويثمر اجتماعهما</strong> يقيناً راسخاً يحول المشهد اليومي العادي إلى آية ناطقة بالحق.</li>
+        </ul>
+      </article>
+
+      <!-- الباب الثالث -->
+      <article id="ch3" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">الباب الثالث</span>
+          <h2>الحكمة من مشهد الوجود والغاية الأسمى</h2>
+        </div>
+
+        <h3>أولاً: الوجود كتاب مفتوح وحكمة لا عبث فيها</h3>
+        <p>حين يستقيم النظر باجتماع البصر والبصيرة، ينكشف للإنسان أن هذا الوجود الواسع بكل ما فيه من كواكب وأفلاك، وأحداث وتقلبات، وأرزاق وابتلاءات، ليس مسرحاً للصدفة ولا ساحة للعبث. إن الوجود كله كتاب مفتوح، سطرته يد القدرة الإلهية بحكمة بالغة وسنن محكمة لا تتبدل. فالخير والشر، والعطاء والمنع، واليسر والعسر، كلها مفردات في لغة التدبير الإلهي.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ﴾</p>
+          <p class="quran-src">[سورة المؤمنون: 115]</p>
+        </div>
+
+        <h3>ثانياً: الغاية الأسمى وتحرير النفس</h3>
+        <p>إن معرفة الحكمة من مشهد الوجود تقود العقل مباشرة إلى إدراك <strong>الغاية الأسمى</strong> التي من أجلها خُلق الإنسان: التحرر من عبودية الشهوات والمادة وأوهام البشر، وتجريد العبودية لله وحده في كل نفس وحركة، فتصبح صلاة الإنسان ونسكه ومحياه ومماته خالصة لوجه الله.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ ۝ لَا شَرِيكَ لَهُ ۖ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا أَوَّلُ الْمُسْلِمِينَ﴾</p>
+          <p class="quran-src">[سورة الأنعام: 162 - 163]</p>
+        </div>
+
+        <h3>ثالثاً: نعمة الوجود وروح العلم</h3>
+        <p>إن أعظم نعمة أُسبغت على الإنسان هي <strong>نعمة الوجود</strong> ذاتها؛ أن أخرجه الله من العدم إلى نور الحياة، ووهبه السمع والبصر والفؤاد ليشهد آياته ويعرفه حق معرفته.</p>
+
+        <div class="aphorism-box">«الإيمان هو روح العلم، واليقين هو روح الإيمان.»</div>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿وَاللَّهُ أَخْرَجَكُم مِّن بُطُونِ أُمَّهَاتِكُمْ لَا تَعْلَمُونَ شَيْئًا وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۙ لَعَلَّكُمْ تَشْكُرُونَ﴾</p>
+          <p class="quran-src">[سورة النحل: 78]</p>
+        </div>
+
+        <p>العلم المجرد من الإيمان يظل جسداً بلا روح؛ يملأ الرأس بالمعلومات لكنه يترك القلب قاحلاً. وحين يجتمع العلم النافع مع الإيمان الصادق واليقين الثابت، تكتمل للإنسان رؤيته الوجودية.</p>
+      </article>
+
+      <!-- الباب الرابع -->
+      <article id="ch4" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">الباب الرابع</span>
+          <h2>مقام الشهود وثبوت القلب أمام تقلب الأحوال</h2>
+        </div>
+
+        <h3>أولاً: تقلب الأحوال سنة كونية لا مفر منها</h3>
+        <p>من الحقائق الراسخة التي تكشفها <strong>القراءة المباركة</strong> أن الدنيا لم تُخلق لتكون دار قرار أو ثبات، بل جُبلت على التغير والتقلب الدائم. فالليل يعقبه النهار، والصحة يعتريها السقم، والغنى قد يبدله الفقر. هذا التقلب المستمر هو <strong>سنة إلهية محكمة</strong> تهدف إلى إيقاظ القلوب من غفلة الاعتماد على الأسباب.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿وَتِلْكَ الْأَيَّامُ نُدَاوِلُهَا بَيْنَ النَّاسِ وَلِيَعْلَمَ اللَّهُ الَّذِينَ آمَنُوا وَيَتَّخِذَ مِنكُمْ شُهَدَاءَ﴾</p>
+          <p class="quran-src">[سورة آل عمران: 140]</p>
+        </div>
+
+        <h3>ثانياً: الارتقاء إلى مقام الشهود</h3>
+        <p>بينما يقف الكثيرون عند حدود الأسباب المباشرة، يرتقي صاحب البصيرة إلى <strong>مقام الشهود</strong>؛ وهو حالة من اليقظة القلبية يرى فيها العبد يد الله المدبرة من وراء ستار الأسباب، فيرى اللطف الخفي في قلب المحنة، ويتحرر من الخوف من المخلوقين، ويحول كل حدث إلى درس يرفع درجته.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿إِنَّ فِي ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ﴾</p>
+          <p class="quran-src">[سورة ق: 37]</p>
+        </div>
+
+        <h3>ثالثاً: ثبوت القلب وسكينة اليقين</h3>
+        <p>إن الثمرة العظمى لمقام الشهود هي <strong>ثبوت القلب</strong>. والقلب الثابت راسخ كالجبل الأشم؛ تمر عليه رياح الفتن فتصيبه في ظاهره، لكنها لا تزعزع يقينه. فإذا ثبت القلب باليقين واستقر على معرفة الله، خضعت له الجوارح في استقامة واتزان، وأصبح في داخله واحة من السكينة والطمأنينة.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
+          <p class="quran-src">[سورة الرعد: 28]</p>
+        </div>
+      </article>
+
+      <!-- الباب الخامس -->
+      <article id="ch5" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">الباب الخامس</span>
+          <h2>القدر المحتوم وحقيقة الوصول</h2>
+        </div>
+
+        <h3>أولاً: حرية الإنسان ومشيئة الله المطلقة</h3>
+        <p>تكتمل الرؤية الوجودية حين يتضح للعقل الميزان الدقيق بين إرادة الإنسان المحدودة ومشيئة الله المطلقة. فالإنسان مطالب بالسعي، والأخذ بالأسباب، وتصحيح النية، لكن المقادير الكلية تجري وفق علم الله الأزلي وحكمته البالغة.</p>
+
+        <div class="aphorism-box">«لك أن تشاء ما تشاء، ولا يكون إلا ما يشاء الله.»</div>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿وَمَا تَشَاءُونَ إِلَّا أَن يَشَاءَ اللَّهُ رَبُّ الْعَالَمِينَ﴾</p>
+          <p class="quran-src">[سورة التكوير: 29]</p>
+        </div>
+
+        <h3>ثانياً: القدر المحتوم بين الرضا والتسليم</h3>
+        <p>القدر المحتوم ليس قيداً يكبل عزيمة الإنسان، بل هو <strong>سياج من الأمان والرحمة</strong> يحيط بالمؤمن. والتسليم الواعي يعني أن يعمل الإنسان بكل جد وإتقان في عالم الأسباب، وقلبه معلق بمسبب الأسباب، راضياً بكل ما يقضي به الله في عالم النتائج.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾</p>
+          <p class="quran-src">[سورة التوبة: 51]</p>
+        </div>
+
+        <h3>ثالثاً: حقيقة الوصول</h3>
+        <p><strong>الوصول</strong> ليس انعزالاً عن الحياة ولا ادعاءً لمقامات غيبية، بل هو عين الاستقامة والوضوح والسكينة:</p>
+        <ol class="book-list">
+          <li><strong>وضوح الرؤية:</strong> اجتماع عين البصر وعين البصيرة في نقطة البيان.</li>
+          <li><strong>الاستقامة على المنهج:</strong> خضوع الجوارح للقلب وتجريد العبودية لله وحده.</li>
+          <li><strong>سكينة اليقين:</strong> قطع دابر الخوف مما هو آت والحزن على ما فات، وتوافق مراد العبد مع مراد الله في كونه.</li>
+        </ol>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ ۝ الَّذِينَ آمَنُوا وَكَانُوا يَتَّقُونَ﴾</p>
+          <p class="quran-src">[سورة يونس: 62 - 63]</p>
+        </div>
+      </article>
+
+      <!-- الخاتمة -->
+      <article id="conclusion" class="chapter" style="border-bottom: none; margin-bottom: 10px; padding-bottom: 10px;">
+        <div class="chapter-banner">
+          <span class="chapter-tag">الخاتمة</span>
+          <h2>خلاصة القراءة المباركة</h2>
+        </div>
+
+        <p>وهكذا تكتمل حلقات <strong>القراءة المباركة</strong>؛ رحلة تبدأ بتجريد النية وتصحيح القصد، وتنطلق من أصل الفطرة ومعرفة النفس، وتستعين بكل ما سخره الله في العصر من علوم وأدوات دون انبهار أو انعزال. ثم تجمع بين البصر والبصيرة في <strong>نقطة البيان</strong>، لتقرأ الوجود كتاباً مفتوحاً ينطق بالحكمة ويدل على الغاية الأسمى.</p>
+
+        <p>وإذا استقرت هذه القراءة في القلب، ارتقى صاحبها إلى <strong>مقام الشهود</strong>، وثبت فؤاده أمام تقلب الأحوال، وسلّم أمره للقدر المحتوم بيقين ورضا، ليبلغ بذلك <strong>حقيقة الوصول</strong>؛ حيث لا خوف يقلقه، ولا حزن يكدر صفوه، بل نور يمشي به في الناس، وقلب عامر بذكر الله وشكره في السر والعلن.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">﴿يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾</p>
+          <p class="quran-src">[سورة الشعراء: 88 - 89]</p>
+        </div>
+
+        <p style="text-align: center; font-weight: 700; font-size: 1.25rem; color: var(--mysterious-blue-mid); margin-top: 20px;">والحمد لله رب العالمين، الذي بنعمته تتم الصالحات.</p>
+      </article>
+
+      <!-- الختام بالصلاة على النبي ﷺ -->
+      <footer class="footer-salawat">
+        <p>وصلى الله وسلم وبارك على سيدنا ونبينا محمد وعلى آله وصحبه أجمعين ﷺ</p>
+        <p class="sub-footer">مدرسة الأنوار المشرقة غازي • القراءة المباركة: مفتاح المعرفة الوجودية</p>
+      </footer>
+    </div>
+  </main>
+
+</body>
+</html>

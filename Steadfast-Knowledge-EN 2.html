@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steadfast Knowledge & The Balance of Moderation — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --navy: #06122b;
+    --navy-light: #0d2149;
+    --gold: #d4af37;
+    --gold-bright: #f7dc81;
+    --cream: #fcfaf5;
+    --ink: #1a202c;
+    --muted: #4a5568;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #eef1f6;
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 17px;
+  }
+
+  /* Pure CSS Cover Toggle */
+  #book-toggle {
+    display: none;
+  }
+
+  .cover-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #132852 0%, #040b1a 100%);
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 480px;
+    min-height: 530px;
+    background-color: var(--navy);
+    border: 3px solid var(--gold);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 8px var(--navy), inset 0 0 0 10px var(--gold-bright);
+    padding: 44px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  .book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.75), inset 0 0 0 8px var(--navy), inset 0 0 0 10px var(--gold-bright);
+  }
+
+  .cover-ornament-top,
+  .cover-ornament-bottom {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  }
+
+  .cover-center {
+    margin: auto 0;
+  }
+
+  .cover-title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .cover-divider {
+    width: 70px;
+    height: 2px;
+    background-color: var(--gold);
+    margin: 0 auto 18px auto;
+  }
+
+  .cover-school {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .cover-hint {
+    font-size: 0.85rem;
+    color: rgba(247, 220, 129, 0.75);
+    letter-spacing: 0.8px;
+    margin-top: 12px;
+  }
+
+  #book-toggle:checked ~ .cover-wrapper {
+    display: none;
+  }
+
+  .book-interior {
+    display: none;
+    background-color: var(--cream);
+    min-height: 100vh;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+  }
+
+  /* Top Navigation Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .top-bar-title {
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-gold {
+    background-color: transparent;
+    color: var(--gold-bright);
+    border: 1px solid var(--gold);
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-gold:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* Main Reading Container */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 28px 80px 28px;
+  }
+
+  .bismillah-header {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 28px;
+    letter-spacing: 0.4px;
+  }
+
+  .dedication-box {
+    border: 1.5px solid var(--gold);
+    background-color: #fffdf8;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    text-align: center;
+    border-radius: 4px;
+  }
+
+  .dedication-box h3 {
+    color: var(--navy);
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .dedication-box .ded-bismillah {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 1.02rem;
+  }
+
+  .toc {
+    border-top: 1.5px solid var(--gold);
+    border-bottom: 1.5px solid var(--gold);
+    padding: 20px 0;
+    margin-bottom: 38px;
+  }
+
+  .toc h3 {
+    color: var(--navy);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .toc ul {
+    list-style: none;
+  }
+
+  .toc li {
+    margin-bottom: 6px;
+  }
+
+  .toc a {
+    color: var(--navy-light);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold);
+  }
+
+  .toc a:hover {
+    color: #9c7a16;
+  }
+
+  /* Continuous Narrative Flow (No Boxes, No Large Gaps) */
+  .section-block {
+    margin-bottom: 28px;
+  }
+
+  h2 {
+    color: var(--navy);
+    font-size: 1.45rem;
+    margin-top: 26px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--gold);
+  }
+
+  p {
+    margin-bottom: 14px;
+    text-align: justify;
+    color: var(--ink);
+  }
+
+  blockquote {
+    margin: 16px 0;
+    padding: 10px 18px;
+    border-left: 3.5px solid var(--gold);
+    background-color: #f7f3e8;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #7c5e10;
+  }
+
+  .closing-blessing {
+    margin-top: 24px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--navy);
+    padding-top: 16px;
+    border-top: 1.5px solid var(--gold);
+  }
+
+  @media print {
+    .cover-wrapper, .top-bar {
+      display: none !important;
+    }
+    .book-interior {
+      display: block !important;
+    }
+    body {
+      background: #fff;
+    }
+    .container {
+      padding: 0;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Compact Royal Cover -->
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" title="Click to Open Book">
+    <div class="cover-ornament-top"></div>
+    <div class="cover-center">
+      <h1 class="cover-title">Steadfast Knowledge &amp; The Balance of Moderation</h1>
+      <div class="cover-divider"></div>
+      <div class="cover-school">Bright Lights School Rhazi</div>
+    </div>
+    <div>
+      <div class="cover-ornament-bottom"></div>
+      <div class="cover-hint">Click anywhere on the cover to open</div>
+    </div>
+  </label>
+</div>
+
+<!-- Book Interior -->
+<div class="book-interior">
+  <div class="top-bar">
+    <div class="top-bar-title">Steadfast Knowledge &amp; The Balance of Moderation — Bright Lights School Rhazi</div>
+    <div class="top-bar-actions">
+      <label for="book-toggle" class="btn-gold">Close Cover</label>
+      <button type="button" class="btn-gold" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="bismillah-header">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+
+    <div class="dedication-box">
+      <h3>Dedication</h3>
+      <div class="ded-bismillah">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <p style="text-align: center; margin-bottom: 0;">
+        With the blessing and guidance of Allah (God), we dedicate this blessed book solely to Allah (God) Almighty, asking Him by His mercy and grace to make it sincere for His Noble Countenance, beneficial to His servants, and a safety valve and anchor of certainty for every mind seeking truth and every heart longing for serenity and balance in an age of turmoil.
+      </p>
+    </div>
+
+    <nav class="toc">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li><a href="#intro">Introduction: The Safety Valve in the Ocean of Deep Meanings</a></li>
+        <li><a href="#ch1">Chapter I: Steadfast Healing Knowledge from the Pure Spring of Revelation</a></li>
+        <li><a href="#ch2">Chapter II: The Balance of Moderation and Its Three Foundations</a></li>
+        <li><a href="#ch3">Chapter III: The Crisis of Our Age Between Material Dryness and Superstition</a></li>
+        <li><a href="#ch4">Chapter IV: Returning to the Point of Clarity in an Age of Distraction</a></li>
+        <li><a href="#ch5">Chapter V: Fruits of Steadfast Knowledge in Life and the Heart</a></li>
+        <li><a href="#conclusion">Conclusion: Light Upon Light</a></li>
+      </ul>
+    </nav>
+
+    <div class="section-block" id="intro">
+      <h2>Introduction: The Safety Valve in the Ocean of Deep Meanings</h2>
+      <blockquote>
+        "And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?"
+        <cite>[Surah Al-Qamar: 17]</cite>
+      </blockquote>
+      <p>
+        All praise belongs to Allah (God), Who sent down the Book with truth and the balance, making His pure revelation a light that guides minds and hearts to the straight path. May peace and blessings be upon His chosen Messenger Muhammad, who was sent with guidance and the religion of truth to bring humanity out of the darkness of illusion and bewilderment into the light of certainty and moderation.
+      </p>
+      <p>
+        <strong>Bright Lights School Rhazi</strong> presents this book—<strong>Steadfast Knowledge &amp; The Balance of Moderation</strong>—to serve as the true safety valve for every seeker and thinker who wishes to dive into the mysteries of existence and profound meanings without losing their way or being swallowed by waves of confusion. By nature, the human being yearns for understanding and longs to uncover great truths; yet sailing into the unseen and intricate realms without an infallible compass exposes the mind to error and plunges it into scattering and intellectual madness. Hence arises the urgent need for <strong>Steadfast Knowledge</strong> drawn from the pure spring of revelation, alongside the <strong>Balance of Moderation</strong> that governs the movement of both mind and heart together.
+      </p>
+    </div>
+
+    <div class="section-block" id="ch1">
+      <h2>Chapter I: Steadfast Healing Knowledge from the Pure Spring of Revelation</h2>
+      <p>
+        We have formulated the true safety valve for every seeker and thinker: <strong>Steadfast Knowledge</strong> is the healer, and it is the anchor that protects the intellect from misguidance, bewilderment, and madness. Intellectual madness and psychological fragmentation occur when a person sails into the unseen and deep meanings relying upon caprice or illusory conjectures wrapped in philosophy and ornate speech—conjectures that have neither bridle nor rein, igniting endless questions without answers and drowning the heart in seas of doubt and anxiety.
+      </p>
+      <p>
+        By contrast, <strong>Steadfast Knowledge</strong>—which is pure revelation joined with sound rational logic—harmonizes completely with the uncorrupted innate disposition (<em>Fitrah</em>) upon which Allah (God) created humanity. It is a living knowledge that grants the mind clear, certain answers that put an end to its confusion. Through it, a person dives into the depths of meaning while remaining tranquil and composed, never overwhelmed by crashing waves because they move by a radiant light and an unshakable proof that neither shifts with whims nor changes across eras.
+      </p>
+      <blockquote>
+        The Prophet (peace and blessings be upon him) said: "Whoever treads a path seeking knowledge, Allah (God) will make easy for him thereby a path to Paradise."
+        <cite>[Narrated by Muslim]</cite>
+      </blockquote>
+      <p>
+        When the intellect drinks from the pure spring of revelation, it perceives the vast difference between barren disputation—which breeds hardness of heart and arrogance—and healing knowledge, which instills reverence and peace. Steadfast knowledge does not merely satisfy mental curiosity; rather, it heals the wounds of the soul, gathers scattered thoughts, and places every truth in its rightful measure until the human being settles securely upon the shore of safety.
+      </p>
+    </div>
+
+    <div class="section-block" id="ch2">
+      <h2>Chapter II: The Balance of Moderation and Its Three Foundations</h2>
+      <p>
+        To keep this deep voyage safe and fruitful, pure divine law established the <strong>Balance of Moderation</strong> to protect the mind and heart from both excess and negligence. This precise balance is anchored in three golden foundations that unite pure intelligence with pure revelation in seamless harmony.
+      </p>
+      <p>
+        The first foundation is <strong>the boundary of the intellect and insight, which is the balance of awareness</strong>. Moderation requires that the intellect recognize the domain and field for which it was created. The human mind possesses tremendous power to read the signs of the cosmos and the self, to dismantle the veils of ignorance and caprice, and to deduce universal laws and wisdom. Yet when it reaches the essence of the Divine Being or the intricate details of the absolute unseen, it stands humble and limited, for those realms lie beyond its capacity and encompassment. Moderation here means allowing the intellect full reign in what it was designed for—reflection, learning, and purifying the soul—and then submitting gracefully to revelation in what lies beyond its detailed grasp. Such submission is neither ignorance nor the suspension of thought; rather, it is the highest degree of intelligence: to know your limit and stand courteously at its threshold.
+      </p>
+      <p>
+        The second foundation is <strong>the balance of knowledge and action, which is the balance of movement</strong>. Continuous immersion in contemplation can sometimes breed lethargy or withdrawal from life, as occurred in the trial of later asceticism where some imagined perfection lay in abandoning the world and isolating oneself from people. In the methodology of pure revelation, however, moderation demands that every steadfast truth you receive and every clear insight you gain be translated into constructive action and movement in daily life. True voyaging does not happen inside locked cells, but through engaging with people in goodness, patience, and justice—for religion is sincere conduct—and fulfilling responsibilities while keeping the heart anchored in its highest purpose, which is Allah (God) Almighty. Knowledge is a blessed tree, and righteous action is its fruit from which creation benefits.
+      </p>
+      <p>
+        The third foundation regulates <strong>the balance of fear and hope, which is the balance of psychological stability</strong>. If a traveler upon the path to Allah (God) is overwhelmed by fear alone—fear of falling short or slipping—their heart breaks in a way that breeds despair, despondency, and madness. Conversely, if hope dominates without action or self-accountability, the person surrenders to caprice and imagines they have arrived when they have not taken a single step. Moderation comes by walking toward Allah (God) on the twin wings of fear and hope together: a reverent fear that guards against pride, arrogance, and error, and a luminous hope that fills the will with optimism, good expectation of Allah (God), and reliance upon His aid after recognizing one's complete weakness—never despairing of the mercy of Allah (God).
+      </p>
+      <blockquote>
+        The Prophet (peace and blessings be upon him) said: "Indeed, the religion is ease, and no one overburdens himself in the religion except that it overcomes him. So aim for what is right, draw near to perfection, and receive glad tidings."
+        <cite>[Narrated by Al-Bukhari]</cite>
+      </blockquote>
+    </div>
+
+    <div class="section-block" id="ch3">
+      <h2>Chapter III: The Crisis of Our Age Between Material Dryness and Superstition</h2>
+      <p>
+        When we examine the condition of humanity in our contemporary age through the lens of this precise balance, we find people veering dangerously toward extremism in two opposite directions—both of which are inevitable consequences of drifting away from the pure spring of revelation and the balance of moderation.
+      </p>
+      <p>
+        On one extreme stands <strong>material dryness</strong>, which has dominated countless minds. Here, existence is reduced entirely to tangible matter, numbers, and machines, while the movement of the heart and spirit is completely erased. This dryness turns the human being into a cold cog inside a silent machine, stripping life of its warmth and meaning. Amid material abundance, the individual suffocates from spiritual emptiness and existential anxiety, because knowledge severed from faith is dry and suffocating, incapable of quenching the thirst of the innate disposition.
+      </p>
+      <p>
+        On the opposite extreme stands <strong>emotional impulsiveness toward superstitions and religious innovations</strong> wrapped in glittering slogans. This path abolishes sound reason and conscious insight, replacing pure revelation with invented rituals and illusions that have no basis in the religion of Allah (God). Thus, a person becomes lost among superstitions that paralyze effort and intellect, sever the outward from the inward, and keep the soul captive to confusion and blind imitation.
+      </p>
+      <p>
+        Here shines the mercy and wisdom of pure divine law, drawing humanity back from both estranged extremes to the <strong>Point of Clarity and Equilibrium</strong>. Neither material dryness that deadens the heart, nor emotional superstition that disables the mind—rather, a unified light that joins the clarity of the discerning intellect with the vitality of the believing heart, so that a person builds the earth through beneficial science and action while their heart remains alive with certainty and constant connection to its Lord.
+      </p>
+    </div>
+
+    <div class="section-block" id="ch4">
+      <h2>Chapter IV: Returning to the Point of Clarity in an Age of Distraction</h2>
+      <p>
+        Returning to the <strong>Point of Clarity</strong> does not require complicated philosophical systems or remote seclusion; it requires an honest stand before the Book of Allah (God) and the authentic Sunnah of His Messenger, combined with a calm, unhurried reading of the existential scene. In the Point of Clarity, the apparent and the hidden unite without contradiction: what you observe in the universe with your physical sight confirms what your heart witnesses through inner insight, and every scientific discovery or worldly blessing becomes a window into the perfection and wisdom of the Creator.
+      </p>
+      <blockquote>
+        The Prophet (peace and blessings be upon him) said: "I have left among you two matters by which, if you hold fast to them, you will never go astray after me: the Book of Allah (God) and my Sunnah."
+        <cite>[Authentic Hadith]</cite>
+      </blockquote>
+      <p>
+        When a seeker anchors themselves in this steadfast reference, the noise of conflicting opinions subsides. They learn to weigh every thought and every trend against the pure revelation: whatever aligns with revelation and sound innate reason is welcomed as light and wisdom, and whatever contradicts them is set aside without hesitation or distress. Thus, the mind rests in clarity, free from the exhaustion of endless doubt.
+      </p>
+    </div>
+
+    <div class="section-block" id="ch5">
+      <h2>Chapter V: Fruits of Steadfast Knowledge in Life and the Heart</h2>
+      <p>
+        When <strong>Steadfast Knowledge</strong> and the <strong>Balance of Moderation</strong> take root within a person, they yield abundant fruits that transform both inner life and outward conduct. First among these fruits is <strong>deep intellectual tranquility</strong>; because genuine awareness of truth brings peace to the mind, whereas ignorance and conjecture breed turmoil. The heart no longer trembles before passing rumors or shifting philosophies, for it stands upon solid ground.
+      </p>
+      <p>
+        Second is <strong>humility and sincerity before Allah (God)</strong>. The more a person realizes that all knowledge belongs to Allah (God), that the pen is His pen, and that human comprehension is merely a single drop of light granted by His grace, the more their arrogance dissolves into gratitude and reverence.
+      </p>
+      <p>
+        Third is <strong>compassion, justice, and constructive service to humanity</strong>. A balanced believer deals with people gently, avoids fanaticism and harshness, uses the tools and sciences of the modern age to serve creation and spread goodness, and remains a beacon of calm guidance for anyone lost in the darkness of confusion.
+      </p>
+    </div>
+
+    <div class="section-block" id="conclusion">
+      <h2>Conclusion: Light Upon Light</h2>
+      <blockquote>
+        "Allah (God) is the Light of the heavens and the earth... Light upon light. Allah (God) guides to His light whom He wills."
+        <cite>[Surah An-Nur: 35]</cite>
+      </blockquote>
+      <p>
+        At the close of this book, the complete picture stands clear and radiant: safe passage through the deep ocean of meaning is guaranteed only by holding fast to <strong>Steadfast Knowledge from the pure spring of revelation</strong> and walking steadily upon the <strong>Balance of Moderation</strong>. Know the boundary of your intellect, unite your knowledge with righteous action, soar between reverent fear and luminous hope, and stand firmly in the Point of Clarity—away from material dryness and away from superstition.
+      </p>
+      <p>
+        We ask Allah (God), the All-Knowing, the All-Wise, to grant us steadfast beneficial knowledge, sound understanding, and unwavering balance, and to make this book a sincere light for His servants and purely for His Noble Countenance.
+      </p>
+      <div class="closing-blessing">
+        May the peace, blessings, and grace of Allah (God) be upon our master and Prophet Muhammad, his family, and all his companions, and all praise is due to Allah (God), Lord of the Worlds.
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

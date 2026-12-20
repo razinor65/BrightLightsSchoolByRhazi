@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tranquility After the Storm — Bright Lights School Rhazi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #f4f1ea;
+    color: #1c2434;
+    line-height: 1.9;
+    padding: 25px 15px;
+  }
+  #book-toggle { display: none; }
+
+  /* Cover View */
+  .cover-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 88vh;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+
+  .book-cover {
+    width: 100%;
+    max-width: 480px;
+    min-height: 550px;
+    background: radial-gradient(circle at center, #0d2149 0%, #06122b 100%);
+    border: 3px solid #d4af37;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 22px 50px rgba(6, 18, 43, 0.45);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+
+  .inner-frame {
+    border: 1.5px solid #f7dc81;
+    border-radius: 8px;
+    flex: 1;
+    padding: 45px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cover-title {
+    font-size: 2.3rem;
+    font-weight: bold;
+    color: #f7dc81;
+    letter-spacing: 0.6px;
+    line-height: 1.35;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+    margin-top: 30px;
+  }
+  .gold-divider {
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, #f7dc81, #d4af37, transparent);
+    margin: 24px auto;
+  }
+  .open-prompt {
+    display: inline-block;
+    padding: 9px 24px;
+    border: 1px solid #d4af37;
+    border-radius: 25px;
+    color: #f7dc81;
+    font-size: 0.92rem;
+    letter-spacing: 1px;
+    background: rgba(212, 175, 55, 0.08);
+  }
+  .school-name {
+    font-size: 1.15rem;
+    color: #d4af37;
+    letter-spacing: 1.4px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  /* Interior Book View */
+  .book-container {
+    display: none;
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fcfaf5;
+    border: 1px solid #dfd6c3;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+  #book-toggle:checked ~ .book-container { display: block; }
+
+  .top-bar {
+    background: #06122b;
+    color: #f7dc81;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid #d4af37;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+  .nav-links a {
+    color: #f7dc81;
+    text-decoration: none;
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+  .nav-links a:hover { background: rgba(212, 175, 55, 0.2); }
+
+  .action-btns { display: flex; gap: 8px; }
+  .btn-gold {
+    background: #d4af37;
+    color: #06122b;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-outline {
+    background: transparent;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .book-content {
+    padding: 45px 50px;
+  }
+  @media (max-width: 650px) {
+    .book-content { padding: 28px 22px; }
+  }
+
+  .header-banner {
+    text-align: center;
+    padding-bottom: 22px;
+    margin-bottom: 26px;
+    border-bottom: 2px solid #d4af37;
+  }
+  .header-banner h1 {
+    color: #06122b;
+    font-size: 2rem;
+    margin-bottom: 6px;
+  }
+  .header-banner .subtitle {
+    color: #8c6d1f;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 1rem;
+  }
+
+  .toc-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2dac8;
+  }
+  .toc-section h2 {
+    color: #06122b;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+  }
+  .toc-list {
+    list-style: none;
+  }
+  .toc-list li {
+    margin-bottom: 7px;
+  }
+  .toc-list a {
+    color: #0d2149;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc-list a:hover {
+    color: #9e7b1e;
+    text-decoration: underline;
+  }
+
+  /* Continuous Narrative Flow */
+  .chapter-block {
+    margin-top: 28px;
+  }
+  h2.section-title {
+    color: #06122b;
+    font-size: 1.48rem;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #dfd3b8;
+  }
+  h3.sub-title {
+    color: #163166;
+    font-size: 1.15rem;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  p {
+    margin-bottom: 14px;
+    text-align: justify;
+    font-size: 1.06rem;
+  }
+  .verse-quote {
+    font-style: italic;
+    color: #0d2149;
+    margin: 14px 20px;
+    padding-left: 14px;
+    border-left: 3px solid #d4af37;
+  }
+  ul.flow-list, ol.flow-list {
+    margin: 10px 0 16px 26px;
+  }
+  ul.flow-list li, ol.flow-list li {
+    margin-bottom: 8px;
+    font-size: 1.04rem;
+  }
+
+  .dedication-end {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 2px solid #d4af37;
+  }
+  .blessing-line {
+    text-align: center;
+    font-weight: bold;
+    color: #06122b;
+    margin-top: 22px;
+    font-size: 1.1rem;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .cover-wrapper, .top-bar { display: none !important; }
+    .book-container { display: block !important; box-shadow: none; border: none; max-width: 100%; }
+    .book-content { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" title="Click to open book">
+    <div class="inner-frame">
+      <div>
+        <div class="cover-title">Tranquility After the Storm</div>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="open-prompt">Click to Open Book</div>
+      <div class="school-name">Bright Lights School Rhazi</div>
+    </div>
+  </label>
+</div>
+
+<div class="book-container">
+  <div class="top-bar">
+    <div class="nav-links">
+      <a href="#toc">Contents</a>
+      <a href="#intro">Introduction</a>
+      <a href="#ch1">Chapter I</a>
+      <a href="#ch2">Chapter II</a>
+      <a href="#ch3">Chapter III</a>
+      <a href="#ch4">Chapter IV</a>
+      <a href="#ch5">Chapter V</a>
+      <a href="#conclusion">Conclusion</a>
+      <a href="#dedication">Dedication</a>
+    </div>
+    <div class="action-btns">
+      <button class="btn-gold" onclick="window.print()">Print / PDF</button>
+      <label for="book-toggle" class="btn-outline">Close Cover</label>
+    </div>
+  </div>
+
+  <div class="book-content">
+    <div class="header-banner">
+      <h1>Tranquility After the Storm</h1>
+      <div class="subtitle">Bright Lights School Rhazi</div>
+    </div>
+
+    <div id="toc" class="toc-section">
+      <h2>Table of Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#intro">Introduction: Tranquility Is Known After the Storms</a></li>
+        <li><a href="#ch1">Chapter I: An Essential Season of Time to Reveal True Mettle</a></li>
+        <li><a href="#ch2">Chapter II: The Refuge of the Heart Amid the Storm</a></li>
+        <li><a href="#ch3">Chapter III: Tranquility Is a Grace Known After the Storms</a></li>
+        <li><a href="#ch4">Chapter IV: The Emergence of Innate Nature in Storms and the Birth of Awareness</a></li>
+        <li><a href="#ch5">Chapter V: Preserving the Grace of Tranquility in Daily Life</a></li>
+        <li><a href="#conclusion">Conclusion: The Dawn of Tranquility and Contentment</a></li>
+        <li><a href="#dedication">Dedication</a></li>
+      </ul>
+    </div>
+
+    <div id="intro" class="chapter-block">
+      <h2 class="section-title">Introduction: Tranquility Is Known After the Storms</h2>
+      <div class="verse-quote">
+        "It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their present faith." [Quran, Al-Fath 48:4]
+      </div>
+      <p>All praise belongs to Allah (God), who alternates the night and the day, turns the seasons of life among humanity with His wisdom and mercy, and sends down tranquility upon the hearts of His patient servants after every storm. Peace and blessings be upon His chosen Messenger, who taught humanity how the heart remains steadfast when winds intensify and rests assured in the promise of Allah (God).</p>
+      <p><strong>Bright Lights School Rhazi</strong> presents this book—<strong>Tranquility After the Storm</strong>—to speak directly to every human being in the reality of daily life. Storms are not a strange exception in human existence; rather, they are <strong>an essential season of time necessary for true mettle to be known</strong>.</p>
+      <h3 class="sub-title">Why Is Tranquility Known Only After the Storm?</h3>
+      <p>Whoever lives their entire life in superficial calm without ever being tested may mistake mere stillness for true tranquility—until the first strong wind reveals the fragility of their foundation. <strong>True tranquility</strong>, however, is that deep, unshakeable peace born <strong>after the storms</strong>: when a person witnesses the helplessness of worldly causes, turns sincerely to their Lord, and Allah (God) sends down into their heart a serenity that no worldly wind can ever disturb again.</p>
+    </div>
+
+    <div id="ch1" class="chapter-block">
+      <h2 class="section-title">Chapter I: An Essential Season of Time to Reveal True Mettle</h2>
+      <h3 class="sub-title">First: Storms Are a Universal Law and a Season of Time</h3>
+      <p>Just as Allah (God) established four seasons upon the earth—without whose alternation plants could neither stand firm nor bear ripe fruit—so too has He placed within human time <strong>seasons of ease and hardship, calm and storm</strong>. A storm is neither random nor unjust; it is an indispensable season of time:</p>
+      <ul class="flow-list">
+        <li><strong>It awakens the heedless:</strong> Lifting the soul out of dull routine and the slumber of forgetfulness into the awakening of awareness and insight.</li>
+        <li><strong>It reorders priorities:</strong> In a single instant, all trivial concerns that once preoccupied the mind fall away, leaving in the heart only what truly deserves to remain.</li>
+        <li><strong>It prepares the earth for rain:</strong> By the eternal laws of Allah (God), no storm ever precedes except that behind it follows clarity of sky, descent of mercy, and growth of goodness.</li>
+      </ul>
+      <div class="verse-quote">
+        "For indeed, with hardship comes ease. Indeed, with hardship comes ease." [Quran, Ash-Sharh 94:5–6]
+      </div>
+
+      <h3 class="sub-title">Second: The Storm Is a Touchstone That Reveals True Mettle</h3>
+      <p>In days of comfort, people appear alike on the surface, and precious metals lie mixed with dust. When the storm blows and winds grow fierce, realities are unveiled and true mettle is known: false masks and illusions fall away, anything built upon pride or attachment to created beings is scattered by the wind, and pure gold remains—the believing heart connected to its Lord, growing brighter, purer, and firmer with every trial.</p>
+      <div class="verse-quote">
+        "Do the people think that they will be left to say, 'We believe' and they will not be tried? But We have certainly tried those before them, and Allah (God) will surely make evident those who are truthful, and He will surely make evident the liars." [Quran, Al-Ankabut 29:2–3]
+      </div>
+
+      <h3 class="sub-title">Third: Reading the Storm With the Eye of Insight</h3>
+      <p>When a person looks at a storm solely with the physical eye of sight, they see nothing but dust, darkness, and turmoil. Yet when they look with the <strong>eye of insight</strong> at the <strong>point of clarity</strong>, they behold the hand of divine wisdom orchestrating every detail behind the clouds, welcoming the storm with patience and awareness rather than panic and despair.</p>
+    </div>
+
+    <div id="ch2" class="chapter-block">
+      <h2 class="section-title">Chapter II: The Refuge of the Heart Amid the Storm</h2>
+      <h3 class="sub-title">First: When Worldly Causes Fail, the Single Door Is Unveiled</h3>
+      <p>In the heart of the storm, when waves crash and winds howl, the human being discovers a truth often forgotten in days of ease: that <strong>material causes alone cannot grant safety</strong>, and that all creation stands helpless before the door of Allah (God). At that moment, the believing heart turns to its sole true refuge—the door of Allah (God), the One and Only.</p>
+      <div class="verse-quote">
+        "Is He [not best] who responds to the desperate one when he calls upon Him and removes evil?" [Quran, An-Naml 27:62]
+      </div>
+      <p>Amid the storm, pride collapses, intention becomes pure, and the heart stands humbly in the sanctuary of servitude, whispering to its Lord without intermediary or pretense. The believer exerts every lawful effort within their capacity and then entrusts the outcome entirely to their Creator, certain that whatever Allah (God) wills comes to pass, and whatever He does not will never occurs.</p>
+
+      <h3 class="sub-title">Second: Three Pillars That Protect the Heart While Winds Blow</h3>
+      <ol class="flow-list">
+        <li><strong>Certainty in the wisdom of the Disposer:</strong> Knowing that no storm blows except by the permission of Allah (God) and in exact measure, never exceeding its limit or lasting beyond its appointed time.</li>
+        <li><strong>Self-restraint and guarding the tongue:</strong> Ensuring the heart neither panics nor complains, for contentment at the first impact is the key to near relief.</li>
+        <li><strong>Holding fast to Pure Revelation (the Noble Quran):</strong> Reciting and reflecting upon the verses of Allah (God) amid hardship anchors the heart just as an anchor steadies a ship in a raging sea.</li>
+      </ol>
+      <div class="verse-quote">
+        "Those who have believed and whose hearts are assured by the remembrance of Allah (God). Unquestionably, by the remembrance of Allah (God) hearts are assured." [Quran, Ar-Ra'd 13:28]
+      </div>
+    </div>
+
+    <div id="ch3" class="chapter-block">
+      <h2 class="section-title">Chapter III: Tranquility Is a Grace Known After the Storms</h2>
+      <h3 class="sub-title">First: The Reality of Tranquility as a Pure Divine Grace</h3>
+      <p><strong>Tranquility is a grace known after the storms.</strong> It is neither a human commodity purchased with wealth nor a fleeting physical comfort; rather, it is <strong>a light and serenity sent down directly by Allah (God) into the depths of the believing heart</strong>, calming its fear, gathering its scattered thoughts, and transforming anxiety into security and confusion into certainty.</p>
+      <div class="verse-quote">
+        "So Allah (God) sent down His tranquility upon him and supported him with soldiers you did not see." [Quran, At-Tawbah 9:40]
+      </div>
+
+      <h3 class="sub-title">Second: Why Humanity Tastes the True Worth of This Grace Only After the Storm</h3>
+      <p>Just as cool water is never truly appreciated until after intense thirst, and dawn is never felt in its full splendor until after a long night, so too is tranquility known after the storms. The storm empties the heart of impurities and attachment to anything other than Allah (God), preparing it as a clean vessel to receive serenity. And by contrast, after tasting the bitterness of turmoil and fear during the storm, the heart recognizes with certainty that this newfound peace comes not from its own strength, but as <strong>pure grace and favor from Allah (God)</strong> worthy of absolute gratitude.</p>
+
+      <h3 class="sub-title">Third: Signs of the Descent of Tranquility Upon the Heart</h3>
+      <p>When Allah (God) sends down the grace of tranquility upon a servant's heart after the storm, three noble signs appear: an expansion and openness of the chest free from resentment toward people or destiny; steadiness of heart and clarity of thought that sees wisdom in all that passed; and an overflow of gratitude and contentment with Allah (God).</p>
+    </div>
+
+    <div id="ch4" class="chapter-block">
+      <h2 class="section-title">Chapter IV: The Emergence of Innate Nature in Storms and the Birth of Awareness</h2>
+      <div class="verse-quote">
+        "In times of storm, innate nature emerges and the outer shell is lifted; it cries out to its Creator knowing His mercy, and knowing there is no rescuer besides Him—speaking without its owner's permission: a living sign."
+      </div>
+      <h3 class="sub-title">First: In Storms, Innate Nature Emerges and the Outer Shell Is Lifted</h3>
+      <p>In days of calm and heedlessness, a thick shell of illusions, sterile arguments, preoccupation with material means, and artificiality can accumulate over the human soul. Yet when the <strong>storm</strong> strikes and distress intensifies, an astonishing natural transformation takes place: <strong>the false outer shell is lifted in an instant, and sound innate nature (Fitrah) emerges in its original purity</strong>.</p>
+      <p>Innate nature cries out to its Creator knowing His mercy, certain that no rescuer exists besides Him as every illusion tied to created beings vanishes from the horizon. Even the tongue that long argued or neglected remembrance, and the heart that long hesitated, are seen in the height of the storm uttering the plea of pure monotheism and returning to Allah (God) <strong>without their owner's permission</strong>—becoming a living sign proving that faith in the Creator is deeply rooted in the human soul.</p>
+      <div class="verse-quote">
+        "And when adversity touches you at sea, lost are [all] those you invoke except for Him." [Quran, Al-Isra 17:67]
+      </div>
+
+      <h3 class="sub-title">Second: After the Storm — The Birth of Awareness and Lasting Maturity</h3>
+      <p>When the storm subsides and tranquility descends, the human being does not return as they were before; rather, a new awareness and lasting maturity are born within them. They preserve the covenant of their innate nature after the clouds clear, enjoy clarity of insight and balanced judgment, and treat others with deeper mercy and compassion after having tasted both the bitterness of the storm and the coolness of serenity.</p>
+    </div>
+
+    <div id="ch5" class="chapter-block">
+      <h2 class="section-title">Chapter V: Preserving the Grace of Tranquility in Daily Life</h2>
+      <h3 class="sub-title">How to Preserve Tranquility After the Storm Lays Down Its Burdens</h3>
+      <p>Because <strong>tranquility is a grace known after the storms</strong>, thanking Allah (God) for it and safeguarding it ensures its light remains alive in the heart during days of prosperity just as in days of hardship, through three practical principles:</p>
+      <ul class="flow-list">
+        <li><strong>Remembering the sign of innate nature every day:</strong> Reminding oneself in times of well-being of the complete dependence upon Allah (God) that appeared so clearly during the storm.</li>
+        <li><strong>Contentment and surrender to the seasons of time:</strong> Meeting changing days as alternating seasons ordained by the wisdom of Allah (God)—neither growing arrogant in the spring of ease nor despairing in the winter of hardship.</li>
+        <li><strong>Constant remembrance and gratitude for existence and well-being:</strong> For gratitude binds existing blessings and attracts blessings yet to come.</li>
+      </ul>
+      <div class="verse-quote">
+        "If you are grateful, I will surely increase you [in favor]." [Quran, Ibrahim 14:7]
+      </div>
+    </div>
+
+    <div id="conclusion" class="chapter-block">
+      <h2 class="section-title">Conclusion: The Dawn of Tranquility and Contentment</h2>
+      <div class="verse-quote">
+        "It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their present faith. And to Allah (God) belong the soldiers of the heavens and the earth, and ever is Allah (God) Knowing and Wise." [Quran, Al-Fath 48:4]
+      </div>
+      <p>At the close of this book, the radiant picture of the wisdom behind storms and tranquility stands complete: storms are an essential season of time necessary to reveal true mettle; in times of storm, innate nature emerges, the outer shell is lifted, and the soul cries out to its Creator knowing His mercy and knowing there is no rescuer besides Him; and once the winds clear, tranquility shines forth as a pure divine grace filling the heart with certainty, faith, and contentment with Allah (God), Lord of all the worlds.</p>
+    </div>
+
+    <div id="dedication" class="dedication-end">
+      <h2 class="section-title">Dedication</h2>
+      <p>We dedicate this blessed book sincerely to Allah (God), Lord of all the worlds, asking Him by His boundless mercy and grace to make it purely for His Noble Face, beneficial to His servants, and a source of coolness, peace, and tranquility for every heart passing through the storms of life until it tastes the sweetness of certainty and contentment with its Creator.</p>
+      <div class="blessing-line">Peace and blessing be upon the prophet</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

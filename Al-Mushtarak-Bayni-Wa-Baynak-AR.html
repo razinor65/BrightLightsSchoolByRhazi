@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المشترك بيني وبينك — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+  :root {
+    --royal-navy: #06122b;
+    --royal-navy-deep: #030a18;
+    --gold-main: #d4af37;
+    --gold-bright: #f7dc81;
+    --paper-bg: #fcfaf4;
+    --paper-card: #ffffff;
+    --ink-dark: #161d2b;
+    --ink-muted: #4a5568;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Amiri', 'Noto Naskh Arabic', Georgia, serif;
+    background-color: var(--royal-navy-deep);
+    color: var(--ink-dark);
+    line-height: 2.1;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Checkbox State Toggle */
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover View */
+  .cover-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: radial-gradient(circle at center, #0d224c 0%, var(--royal-navy-deep) 100%);
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 470px;
+    min-height: 520px;
+    background: linear-gradient(155deg, #0a1b3f 0%, var(--royal-navy) 65%, #040c1e 100%);
+    border: 2px solid var(--gold-main);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 35px rgba(212, 175, 55, 0.12);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+  }
+
+  .book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.85), 0 0 28px rgba(212, 175, 55, 0.28);
+  }
+
+  .cover-inner-border {
+    flex: 1;
+    border: 1px solid rgba(247, 220, 129, 0.55);
+    border-radius: 6px;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .cover-bismillah {
+    font-size: 1.45rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .cover-center {
+    margin: auto 0;
+    padding: 18px 0;
+  }
+
+  .cover-title {
+    font-size: 2.55rem;
+    font-weight: 700;
+    line-height: 1.45;
+    background: linear-gradient(180deg, #fff3c4 0%, var(--gold-bright) 45%, var(--gold-main) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.65));
+    margin-bottom: 14px;
+  }
+
+  .cover-divider {
+    width: 110px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    margin: 0 auto 14px;
+  }
+
+  .cover-subtitle {
+    font-size: 1.15rem;
+    color: rgba(247, 220, 129, 0.9);
+  }
+
+  .cover-footer {
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .school-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+  }
+
+  .open-hint {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--royal-navy);
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  }
+
+  /* Inside Book View */
+  .book-interior {
+    display: none;
+    background-color: var(--paper-bg);
+    min-height: 100vh;
+  }
+
+  #book-toggle:checked ~ .cover-wrapper {
+    display: none;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+    animation: fadeInPage 0.5s ease;
+  }
+
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--royal-navy);
+    border-bottom: 2px solid var(--gold-main);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  .top-bar-title {
+    color: var(--gold-bright);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+    color: var(--royal-navy);
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease;
+  }
+
+  .btn-gold:hover {
+    opacity: 0.9;
+  }
+
+  /* Main Reading Container */
+  .manuscript {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 44px 28px 80px;
+    background-color: var(--paper-card);
+    box-shadow: 0 0 40px rgba(6, 18, 43, 0.06);
+    border-right: 1px solid rgba(212, 175, 55, 0.25);
+    border-left: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .opening-bismillah {
+    text-align: center;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+    margin-bottom: 28px;
+  }
+
+  /* Dedication */
+  .dedication-section {
+    text-align: center;
+    padding: 24px 20px;
+    margin-bottom: 34px;
+    border-top: 1px solid rgba(212, 175, 55, 0.45);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    background-color: #faf7ee;
+  }
+
+  .dedication-section h2 {
+    font-size: 1.45rem;
+    color: var(--royal-navy);
+    margin-bottom: 10px;
+  }
+
+  .dedication-section p {
+    font-size: 1.25rem;
+    color: #2c3545;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Table of Contents */
+  .toc-nav {
+    margin-bottom: 42px;
+    padding: 20px 24px;
+    background-color: #f8f6ef;
+    border-right: 3px solid var(--gold-main);
+  }
+
+  .toc-nav h3 {
+    font-size: 1.35rem;
+    color: var(--royal-navy);
+    margin-bottom: 12px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 8px 20px;
+  }
+
+  .toc-list a {
+    color: var(--royal-navy);
+    text-decoration: none;
+    font-size: 1.15rem;
+    transition: color 0.2s;
+  }
+
+  .toc-list a:hover {
+    color: #9e7c18;
+    text-decoration: underline;
+  }
+
+  /* Continuous Flowing Chapters (No Boxes, Minimal Calm Spacing) */
+  .chapter-flow {
+    margin-top: 30px;
+  }
+
+  .chapter-heading {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .chapter-flow p {
+    font-size: 1.32rem;
+    color: var(--ink-dark);
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+
+  .quran-verse {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+    text-align: center;
+    margin: 20px auto;
+    padding: 10px 18px;
+    line-height: 2;
+  }
+
+  .verse-ref {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .closing-salawat {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(212, 175, 55, 0.45);
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--royal-navy);
+  }
+
+  .closing-school {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #9e7c18;
+    margin-top: 8px;
+  }
+
+  @media print {
+    .top-bar { display: none !important; }
+    .cover-wrapper { display: flex !important; page-break-after: always; min-height: 95vh; }
+    .book-interior { display: block !important; }
+    .manuscript { box-shadow: none; border: none; padding: 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .cover-title { font-size: 2.1rem; }
+    .manuscript { padding: 28px 18px 60px; }
+    .chapter-flow p { font-size: 1.22rem; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- الغلاف الملكي القصير -->
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" title="اضغط لفتح الكتاب">
+    <div class="cover-inner-border">
+      <div class="cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="cover-center">
+        <h1 class="cover-title">المشترك بيني وبينك</h1>
+        <div class="cover-divider"></div>
+        <p class="cover-subtitle">رسالةٌ في الأُنس الإنساني والصلة بالخالق الواحد</p>
+      </div>
+      <div class="cover-footer">
+        <div class="school-name">مدرسة الأنوار المشرقة غازي</div>
+        <span class="open-hint">اضغط لفتح الكتاب</span>
+      </div>
+    </div>
+  </label>
+</div>
+
+<!-- داخل الكتاب المتصل -->
+<div class="book-interior">
+  <header class="top-bar">
+    <span class="top-bar-title">المشترك بيني وبينك — مدرسة الأنوار المشرقة غازي</span>
+    <div class="top-bar-actions">
+      <button class="btn-gold" onclick="window.print()">طباعة / PDF</button>
+      <label for="book-toggle" class="btn-gold">إغلاق الغلاف</label>
+    </div>
+  </header>
+
+  <main class="manuscript">
+    <div class="opening-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+    <section class="dedication-section" id="dedication">
+      <h2>إهداء</h2>
+      <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+      على بركة الله وتوفيقه؛ لله تعالى ربِّ العالمين وخالقِ الناس أجمعين نهدي هذا الكتاب المبارك، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، وجسرَ مودةٍ ونورٍ ورحمةٍ يجمع القلوب المتباعدة، ويُخرج كل نفسٍ من عزلتها المغلقة إلى رحابة الأخوّة الإنسانية والصلة بالخالق الواحد.</p>
+    </section>
+
+    <nav class="toc-nav" aria-label="فهرس المحتويات">
+      <h3>فهرس الكتاب</h3>
+      <ul class="toc-list">
+        <li><a href="#intro">المقدمة: رسالةٌ تفتح باب العزلة المغلقة</a></li>
+        <li><a href="#ch1">الباب الأول: المشترك الأعظم — خالقٌ واحدٌ أوجدني وأوجدك</a></li>
+        <li><a href="#ch2">الباب الثاني: المشترك في الأصل — خلقٌ من نفسٍ واحدة</a></li>
+        <li><a href="#ch3">الباب الثالث: المشترك في سُنّة الحياة ومراحل العمر</a></li>
+        <li><a href="#ch4">الباب الرابع: المشترك في الوجدان والفطرة — شوق الروح إلى الحق والراحة</a></li>
+        <li><a href="#ch5">الباب الخامس: المشترك في تفاصيل اليوم والابتلاء — أفراحنا وأحزاننا واحد</a></li>
+        <li><a href="#ch6">الباب السادس: المشترك في العبور والمنتهى — رحلتنا واحدة إلى الله</a></li>
+        <li><a href="#conclusion">الخاتمة: من الوحدانية المغلقة إلى رحابة الأخوّة والنور</a></li>
+      </ul>
+    </nav>
+
+    <section class="chapter-flow" id="intro">
+      <h2 class="chapter-heading">المقدمة: رسالةٌ تفتح باب العزلة المغلقة</h2>
+      <p>كثيراً ما يمشي الإنسان في شوارع هذا العالم الواسع وهو يحمل في صدره شعوراً خفياً بالوحدة والغربة؛ يظنّ أن همومه لا يشعر بها سواه، وأن تجربته في الحياة معزولةٌ عن تجارب الآخرين، وأن الاختلاف في اللغة أو اللون أو المكان أو الظروف قد بنى بينه وبين الناس جدراناً عاليةً لا يمكن عبورها. وهكذا ينغلق كثيرٌ من الناس داخل دائرة ذواتهم الضيقة، فيضيق عليهم الكون بما رحب، وتثقل عليهم أعباء الحياة لأنهم يحملونها وحدهم في عزلةٍ نفسيةٍ موحشة.</p>
+      <p>ومن هنا تُقدّم <strong>مدرسة الأنوار المشرقة غازي</strong> هذا الكتاب — <strong>«المشترك بيني وبينك»</strong> — ليكون يداً حانيةً تطرق باب تلك الوحدانية المغلقة برفقٍ وصدق، وتقول لكل إنسانٍ على وجه الأرض أياً كان اسمه أو لونه أو وطنه أو زمانه: تعالَ ننظر معاً لا إلى ما يُفرّقنا على السطح، بل إلى <strong>المشترك العظيم الذي يجمع بيني وبينك</strong> في الأعماق.</p>
+      <p>فعندما يتأمل الإنسان بعين البصيرة الهادئة، يكتشف أن ما يجمع البشر أعظم وأعمق وأبقى بكثيرٍ مما يظنونه سبباً للفرقة أو التنافر. فهناك خالقٌ واحدٌ أوجدنا جميعاً، وأصلٌ واحدٌ انحدرنا منه، وسُنّةٌ واحدةٌ للحياة تجري علينا جميعاً، وفطرةٌ واحدةٌ تخفق في صدورنا بالحب والخوف والأمل والبحث عن الراحة. وحين يدرك القارئ هذا المشترك الكبير، تتسع روحه، ويزول عن صدره ثِقَل العزلة، ويجد نفسه في أُنسٍ وطمأنينةٍ وراحةٍ لم يذقها من قبل.</p>
+    </section>
+
+    <section class="chapter-flow" id="ch1">
+      <h2 class="chapter-heading">الباب الأول: المشترك الأعظم — خالقٌ واحدٌ أوجدني وأوجدك</h2>
+      <p>إن أول وأعظم مشتركٍ يجمع بيني وبينك، وبين كل إنسانٍ مشى على هذه الأرض منذ فجر التاريخ وإلى أن يرث الله الأرض ومن عليها، هو <strong>أن لنا خالقاً واحداً</strong> أوجدنا من العدم محض فضلٍ وكرمٍ ورحمة. لم يخلقك ربٌّ وخلقني ربٌّ آخر، ولم تُرزق من سماءٍ غير سمائي، ولا تتنفس هواءً غير الهواء الذي سخّره الله للجميع؛ بل كلانا خرج إلى هذا الوجود بقدرة الخالق الواحد الأحد، وكلانا يفتقر في كل نفسٍ يتنفسه وفي كل نبضةٍ في قلبه إلى رعايته وعطائه.</p>
+      <p>انظر إلى الشمس حين تُشرق في الصباح؛ إنها تُرسل دفئها ونورها على الجميع دون تمييزٍ بين غنيٍّ وفقير، أو قريبٍ وبعيد. وانظر إلى المطر حين ينزل من السماء؛ إنه يُحيي الأرض للجميع، ويملأ الأنهار والآبار ليشرب كل حيٍّ على وجه البسيطة. هذا الكرم الإلهي الشامل يخبرنا بلغةٍ صامتةٍ بليغةٍ أن الخالق الواحد قد جعلنا شركاء في نعمته، وشركاء في فضله، وشركاء في العبودية والافتقار إليه.</p>
+      <p>وحين يستقر في وعيك أن الذي خلقك وأحسن تقويمك هو نفسه الذي خلق كل إنسانٍ تراه أمامك، يتغير نظرك إلى الناس تغيراً جذرياً؛ فلا تعود ترى في الآخر غريباً أو خصماً، بل ترى فيه صُنعة الخالق الواحد وآيةً من آيات إبداعه ورحمته، فتلين القلوب، وتزول القسوة، ويحلّ محلها احترامٌ عميقٌ وألفةٌ صادقة.</p>
+    </section>
+
+    <section class="chapter-flow" id="ch2">
+      <h2 class="chapter-heading">الباب الثاني: المشترك في الأصل — خلقٌ من نفسٍ واحدة</h2>
+      <p>وإلى جانب اشتراكنا في الخالق الواحد، يجمع بيني وبينك مشتركٌ آخر لا يقلّ عمقاً وجمالاً، وهو <strong>أن البشرية كلها خُلقت من نفسٍ واحدة</strong>. فنحن جميعاً أبناء أصلٍ واحد، وشجرةٍ إنسانيةٍ واحدةٍ امتدت فروعها في مشارق الأرض ومغاربها، وتنوعت ألوان أوراقها وألسنتها وثقافاتها، ولكن جذرها واحدٌ وماءها واحدٌ ومعدنها واحد.</p>
+      <div class="quran-verse">
+        ﴿يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً﴾
+        <span class="verse-ref">[سورة النساء: 1]</span>
+      </div>
+      <p>إن هذا الأصل الواحد يعني ببساطةٍ ووضوحٍ أن بيني وبينك وشيجة قرابةٍ حقيقيةٍ لا تستطيع الجغرافيا ولا الحدود ولا اختلاف الألوان أن تمحوها. فدموع الفرح ودموع الحزن في عيني هي ذاتها في عينيك، وخفقات القلب عند الخوف وعند الأمان هي ذاتها في صدري وفي صدرك، وحاجة الروح إلى الكرامة والعدل والمودة هي ذاتها عند كل إنسانٍ في أقصى الشرق أو أقصى الغرب.</p>
+      <p>والعجب كل العجب ممن يبني من اختلاف الألوان أو اللغات سبباً للتعالي أو الانغلاق؛ فإن هذا التنوع في الخلق لم يُجعل ليتنافر الناس أو يتقاتلوا، بل ليتعارفوا ويتكاملوا، وليشهدوا عظمة الخالق الذي أبدع من نفسٍ واحدةٍ هذا التنوع البديع، كما قال سبحانه: <strong>﴿يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ﴾</strong> [سورة الحجرات: 13]. فإذا نظرت إلى كل إنسانٍ بوصفه فرعاً من نفسك وأخاً لك في الأصل، سقطت حواجز الغربة، وخرجت من وحدانيتك المغلقة إلى دفء العائلة الإنسانية الكبرى.</p>
+    </section>
+
+    <section class="chapter-flow" id="ch3">
+      <h2 class="chapter-heading">الباب الثالث: المشترك في سُنّة الحياة ومراحل العمر</h2>
+      <p>وإذا تأملت في مسيرة الحياة التي يقطعها كل واحدٍ منا، وجدت أن سُنّة الحياة واحدةٌ تجري على الجميع بلا استثناء، وإن اختلفت ألوان الأيام وتبدلت الأزمان. فكل إنسانٍ في هذا العالم يمرّ بالمراحل ذاتها، ويتذوق الكؤوس ذاتها، ويمشي على الطريق ذاته من البداية إلى النهاية.</p>
+      <p>نبدأ جميعاً رحلتنا في هذه الحياة <strong>أطفالاً ضعفاء</strong> لا نملك لأنفسنا حولاً ولا قوة، نحتاج إلى يدٍ حانيةٍ تُطعمنا، وقلبٍ رحيمٍ يرعانا، وصدرٍ دافئٍ يأوينا. ثم نكبر معاً لنعبر مرحلة <strong>الشباب والقوة والطموح</strong>؛ حيث تتوقد في الصدور الآمال، ويشتد السعي في الأرض، وتكثر التجارب بين نجاحٍ وإخفاق، وإقدامٍ وتردد، وفرحٍ وانكسار. ثم تمضي بنا الأيام في سُنّتها الهادئة نحو <strong>الكهولة والشيخوخة</strong>؛ حيث يهدأ صخب الجسد، وتنضج التجربة، ويعود الإنسان إلى حالةٍ من الضعف والافتقار تُذكّره ببدايته الأولى، وتُهيّئه للقاء خالقه الذي بدأه أول مرة.</p>
+      <div class="quran-verse">
+        ﴿اللَّهُ الَّذِي خَلَقَكُم مِّن ضَعْفٍ ثُمَّ جَعَلَ مِن بَعْدِ ضَعْفٍ قُوَّةً ثُمَّ جَعَلَ مِن بَعْدِ قُوَّةٍ ضَعْفًا وَشَيْبَةً ۚ يَخْلُقُ مَا يَشَاءُ ۖ وَهُوَ الْعَلِيمُ الْقَدِيرُ﴾
+        <span class="verse-ref">[سورة الروم: 54]</span>
+      </div>
+      <p>انظر كم يبعث هذا المشترك على التواضع والرحمة! فحين ترى طفلاً صغيراً، فإنك ترى طفولتك التي مضت؛ وحين ترى شاباً يكدح ويسعى، فإنك ترى حماستك وسعيك؛ وحين ترى شيخاً كبيراً قد انحنى ظهره وضعفت خطواته، فإنك ترى صورتك القادمة إن مدّ الله في عمرك. وبذلك تتحول مراحل الحياة من مجرد أرقامٍ تمرّ في التقويم إلى مدرسةٍ مشتركةٍ تُعلّمنا أننا جميعاً مسافرون في قطارٍ واحد، تجمعنا الرحلة ذاتها والمصير ذاته.</p>
+    </section>
+
+    <section class="chapter-flow" id="ch4">
+      <h2 class="chapter-heading">الباب الرابع: المشترك في الوجدان والفطرة — شوق الروح إلى الحق والراحة</h2>
+      <p>وإذا غصنا أعمق في أعماق النفس الإنسانية، وجدنا أن هناك مشتركاً خفياً نابضاً بالحياة يجمع بيني وبينك وبين كل إنسانٍ على وجه الأرض، ألا وهو <strong>المشترك في الفطرة والوجدان</strong>. ففي داخل كل صدرٍ بشريٍّ صوتٌ داخليٌّ نقيٌّ يُحبّ الحق ويميل إلى العدل، ويُعظّم الصدق والوفاء، ويرقّ للرحمة والإحسان، وينفر بطبيعته من الظلم والقسوة والخيانة. مهما اختلفت اللغات التي نتحدث بها، وتباينت البلاد التي نعيش فيها، فإن لغة الفطرة في قلوبنا واحدةٌ لا تحتاج إلى مترجم.</p>
+      <p>انظر إلى كل إنسانٍ حين يُظلم أو يُقهر؛ كيف ينتفض في داخله ذلك الإحساس الفطري بالكرامة، ويطلب العدل والإنصاف؟ وانظر إليه حين يرى طفلاً يبكي أو محتاجاً يتألم؛ كيف تتحرك في صدره تلك الشفقة الإنسانية التي أودعها الله في قلوب عباده؟ إن هذا التوافق الوجداني العميق يثبت أن الخالق الواحد قد فطر الناس جميعاً على معدنٍ واحدٍ من الخير، وجعل في كل قلبٍ نافذةً مفتوحةً تشتاق إلى النور والحقيقة والسكينة، كما قال سبحانه وتعالى: <strong>﴿فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًا ۚ فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ اللَّهِ﴾</strong> [سورة الروم: 30].</p>
+      <p>ومن أعظم تجليات هذا المشترك الوجداني أننا جميعاً نبحث عن <strong>الراحة والطمأنينة</strong>. قد تختلف الطرق التي يسلكها الناس في ظاهر الأمر؛ فهذا يظن راحته في جمع المال، وذاك يبحث عنها في السفر والترحال، وآخر يطلبها في العلم أو العمل؛ ولكن الدافع الحقيقي في أعماق الجميع واحد: كلٌّ منا يبحث عن سكنٍ يأوي إليه قلبه، وعن أمانٍ يزيل عنه وحشة الخوف والقلق. وحين تدرك أن الذي يجلس بجانبك أو يمرّ أمامك في الطريق يحمل في صدره الشوق ذاته إلى الأمان والراحة، يذوب الجليد من قلبك، وتنظر إلى الناس بعين العطف والتفهم لا بعين الحذر والانغلاق.</p>
+    </section>
+
+    <section class="chapter-flow" id="ch5">
+      <h2 class="chapter-heading">الباب الخامس: المشترك في تفاصيل اليوم والابتلاء — أفراحنا وأحزاننا واحد</h2>
+      <p>كثيراً ما يظن الإنسان حين يشتد عليه الهمّ أو يمرّ بابتلاءٍ صعبٍ أن مصيبته فريدةٌ لم يمرّ بها أحدٌ من قبله، فيُغلق على نفسه أبواب غرفته وأبواب قلبه، ويستسلم لوحدانيةٍ ثقيلةٍ تزيد ألمه أضعافاً. غير أن التأمل الهادئ في تفاصيل الحياة اليومية يكشف لنا أننا شركاء في أدق تفاصيل العيش، وشركاء في سُنّة الابتلاء والفرح على حدٍّ سواء.</p>
+      <p>ففي كل صباحٍ يستيقظ الناس في مشارق الأرض ومغاربها على الإيقاع ذاته؛ كلنا نجوع ونعطش فنحتاج إلى طعامٍ وشرابٍ يسوقه الله إلينا، وكلنا نتعب ونكدح فنحتاج إلى نومٍ وراحةٍ تُجدد قوانا، وكلنا نمرض فنفتقر إلى الشفاء والعافية، وكلنا نفقد أحبةً فنذرف الدموع، ونرزق بنعمٍ فتُشرق وجوهنا بالابتسامة. فليس هناك بيتٌ على وجه الأرض إلا وقد دخله الفرح يوماً ودخله الحزن يوماً آخر، وليس هناك إنسانٌ معفىً من تقلبات الأيام بين عسرٍ ويسر، وضيقٍ وفرج، ودمعةٍ وبسمة.</p>
+      <p>وما أجمل ما يفعله هذا الإدراك في نفس القارئ حين يستحضره بصدق! إنه يُخرجه فوراً من سجن الأنانية والانغلاق على الذات؛ فبدلاً من أن يسأل الإنسان نفسه بمرارة: لماذا يحدث هذا لي وحدي؟ يرفع رأسه ليرى قافلة البشرية كلها تسير معه في الطريق ذاته، وتُجاهد الابتلاءات ذاتها، وتنتظر الفرج من الرب الرحيم ذاته. عندها يتحول الألم الفردي إلى تعاطفٍ إنسانيٍّ واسع؛ فتُشارك الناس أفراحهم بقلبٍ صافٍ لا يعرف الحسد، وتُواسيهم في أحزانهم بقلبٍ رحيمٍ لا يعرف القسوة، وتكتشف أن مشاركة الهمّ والرحمة مع الخلق تُخفف ثِقَل الحياة وتملأ الروح بالدفء والأمان.</p>
+    </section>
+
+    <section class="chapter-flow" id="ch6">
+      <h2 class="chapter-heading">الباب السادس: المشترك في العبور والمنتهى — رحلتنا واحدة إلى الله</h2>
+      <p>وإذا نظرنا إلى أفق هذه الحياة ونهايتها، تجلّى أمامنا المشترك الأخير الذي يضع كل شيءٍ في حجمه الحقيقي ويُنهي كل خصومةٍ وغرور؛ ألا وهو <strong>المشترك في العبور والمنتهى</strong>. فنحن جميعاً في هذه الدنيا مسافرون عابرو سبيل؛ نزلنا في هذه الأرض ضيوفاً لفترةٍ محدودةٍ قدّرها الله بعلمه وحكمته، ثم نرحل عنها جميعاً كما جئنا إليها، تاركين خلفنا كل ما جمعناه من متاعٍ أو ألقابٍ أو مظاهر، لا يصحب الواحد منا إلا عمله الصالح وسريرته النقية.</p>
+      <p>انظر إلى المقابر في أي بلدٍ من بلدان العالم؛ هناك يسكن الغنيّ والفقير جنباً إلى جنب، والقويّ والضعيف في ترابٍ واحد، والعالم والجاهل في صمتٍ واحد، قد تساوت رؤوسهم تحت الثرى، وانقطعت بينهم الفوارق التي طالما فرّقتهم في الحياة الدنيا. هذا المشهد الصامت هو أبلغ موعظةٍ تُذكّرنا بأن رحلتنا واحدة، وأن مصيرنا واحد، وأننا جميعاً راجعون إلى خالقنا الواحد الذي بدأنا أول مرة، كما قال سبحانه: <strong>﴿يَا أَيُّهَا الْإِنسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَاقِيهِ﴾</strong> [سورة الانشقاق: 6].</p>
+      <p>إن استحضار هذا المنتهى المشترك لا يبعث في النفس كآبةً ولا خوفاً، بل يبعث فيها سكينةً عجيبةً وحريةً حقيقية؛ لأنه يُحرّر الإنسان من صراعات الدنيا التافهة، ويُعلّمه أن الحياة أقصر من أن تُنفق في القطيعة أو الكراهية أو الانغلاق. فما دام الجميع عابري سبيلٍ إلى الله، فما أجمل أن نترافق في هذا السفر بالكلمة الطيبة، والقلب السليم، واليد الممدودة بالخير، حتى نلقى ربنا بقلوبٍ مطمئنةٍ راضيةٍ مرضية.</p>
+    </section>
+
+    <section class="chapter-flow" id="conclusion">
+      <h2 class="chapter-heading">الخاتمة: من الوحدانية المغلقة إلى رحابة الأخوّة والنور</h2>
+      <p>في ختام هذه الصفحات التي نسجناها بصدقٍ ومحبةٍ لكل إنسان، لعلّك تشعر الآن وأنت تُنهي القراءة أن جدران العزلة التي كانت تُحيط بقلبك قد ذابت شيئاً فشيئاً، وأن صدرك قد اتسع ليشمل هذا العالم كله بنظرةٍ جديدةٍ ملؤها الأُنس والرحمة واليقين. لقد رأيت في مرآة هذا الكتاب أنك لست غريباً في هذا الكون، ولست وحيداً في رحلتك؛ بل أنت جزءٌ أصيلٌ من أسرةٍ إنسانيةٍ كبرى يجمعها خالقٌ واحدٌ أرحم بها من نفسها، وأصلٌ واحدٌ انحدرت منه، وفطرةٌ واحدةٌ تخفق بالحب والبحث عن الحق، وسُنّةُ حياةٍ ومصيرٍ واحدٍ يجمع الجميع.</p>
+      <p>فإذا خرجت اليوم إلى الناس بعد قراءة هذه الكلمات، فانظر إليهم بعين البصيرة التي ترى <strong>المشترك بيني وبينك</strong> قبل أن ترى أي اختلافٍ عابر؛ ابتسم في وجه أخيك الإنسان، والتمس له العذر، وشاركه الخير، وادعُ له بالهداية والرحمة كما تدعو لنفسك. وعندها ستجد أن وحدانيتك المغلقة قد تحولت إلى جنةٍ من الأُنس والتواصل الصادق، وأن قلبك قد استقرّ في راحةٍ عميقةٍ لأنه اتصل بالخالق الواحد، وتصالح مع خلقه أجمعين.</p>
+      <p>نسأل الله رب العالمين، خالق السماوات والأرض ومؤلف القلوب، أن يجعل هذا الكتاب نوراً يهدي القلوب، وجسراً يجمع الناس على الحق والرحمة، وأن يجعله خالصاً لوجهه الكريم.</p>
+
+      <div class="closing-salawat">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</div>
+      <div class="closing-school">مدرسة الأنوار المشرقة غازي</div>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

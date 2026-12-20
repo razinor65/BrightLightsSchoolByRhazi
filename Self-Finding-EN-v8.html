@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Finding — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --blue-deep: #06122b;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Times, serif;
+    background: #06122b;
+    color: var(--text-ink);
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px; background: #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .book-cover {
+    width: 100%; max-width: 440px; min-height: 560px;
+    background: #06122b;
+    border: 3px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.8), inset 0 0 28px rgba(212,175,55,0.2);
+    cursor: pointer; text-align: center; user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+  .cover-inner {
+    border: 1.5px solid rgba(212,175,55,0.75);
+    border-radius: 11px;
+    padding: 36px 20px;
+    min-height: 524px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .cover-kicker {
+    color: var(--gold-primary);
+    font-size: 1.12rem;
+    font-style: italic;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+  }
+  .gold-line {
+    width: 72%; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 22px auto;
+  }
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 2.85rem;
+    font-weight: bold;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin: 0;
+  }
+  .open-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #06122b;
+    font-weight: bold;
+    font-size: 1.02rem;
+    padding: 9px 24px;
+    border-radius: 25px;
+    margin-top: 44px;
+  }
+  .book-content { display: none; background-color: var(--ivory-paper); min-height: 100vh; }
+  #book-toggle:checked ~ .book-content { display: block; }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #06122b; border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  }
+  .bar-btn {
+    color: var(--gold-bright); text-decoration: none; font-size: 0.88rem;
+    padding: 5px 11px; border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .bar-btn:hover { background: var(--gold-primary); color: #06122b; font-weight: bold; }
+  .bar-btn-cover { background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #06122b; font-weight: bold; }
+  .reader-body { max-width: 840px; margin: 0 auto; padding: 32px 22px 70px; }
+  .book-banner {
+    text-align: center; padding: 26px 20px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-bottom: 28px;
+  }
+  .book-banner .kicker { font-size: 1.1rem; color: var(--gold-primary); font-style: italic; margin-bottom: 4px; }
+  .book-banner h1 { font-size: 2.35rem; margin: 6px 0; }
+  .book-banner .school { font-size: 1.2rem; color: var(--gold-primary); }
+  .card {
+    background: #ffffff; border: 1px solid #e5dcc5;
+    border-left: 5px solid #06122b; border-radius: 10px;
+    padding: 26px 24px; margin-bottom: 26px;
+  }
+  .dedication-box { background: var(--ivory-card); border: 1.5px solid var(--gold-primary); text-align: center; }
+  .dedication-basmala { font-size: 1.15rem; font-weight: bold; color: #06122b; margin-bottom: 10px; }
+  .toc-box { background: var(--ivory-card); border-left: 5px solid var(--gold-primary); }
+  .toc-list { list-style: none; margin-top: 12px; margin-left: 0; }
+  .toc-list li { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #d5cab0; }
+  .toc-list a { color: #06122b; text-decoration: none; font-size: 1.08rem; font-weight: bold; }
+  h2.sec-title { color: #06122b; font-size: 1.55rem; border-bottom: 2px solid var(--gold-primary); padding-bottom: 8px; margin-bottom: 18px; }
+  h3.sub-title { color: #14336b; font-size: 1.25rem; margin-top: 20px; margin-bottom: 8px; }
+  p { font-size: 1.12rem; margin-bottom: 14px; text-align: justify; }
+  ul, ol { margin: 10px 0 16px 26px; font-size: 1.1rem; }
+  li { margin-bottom: 8px; }
+  .wisdom {
+    background: #06122b; color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary); border-radius: 10px;
+    padding: 18px 20px; margin: 20px 0; text-align: center;
+    font-size: 1.18rem; font-weight: bold;
+  }
+  @media print {
+    .cover-wrapper, .sticky-bar { display: none !important; }
+    .book-content { display: block !important; }
+    body { background: #ffffff; }
+  }
+</style>
+<script>
+  function toggleBook(open) {
+    document.getElementById('book-toggle').checked = open;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" onclick="toggleBook(true)">
+    <div class="cover-inner">
+      <div class="cover-kicker">Self-Reminding to All People</div>
+      <h1 class="cover-title">Self Finding</h1>
+      <div class="gold-line"></div>
+      <div class="cover-school">Bright Lights School Rhazi</div>
+      <span class="open-pill">Click on the Book to Open</span>
+    </div>
+  </label>
+</div>
+
+<div class="book-content">
+  <nav class="sticky-bar">
+    <label for="book-toggle" class="bar-btn bar-btn-cover" onclick="toggleBook(false)">Back to Cover</label>
+    <a href="#toc" class="bar-btn">Contents</a>
+    <a href="#sec-0" class="bar-btn">Introduction</a>
+<a href="#sec-1" class="bar-btn">Chapter I</a>
+<a href="#sec-2" class="bar-btn">Chapter II</a>
+<a href="#sec-3" class="bar-btn">Chapter III</a>
+<a href="#sec-4" class="bar-btn">Chapter IV</a>
+<a href="#sec-5" class="bar-btn">Chapter V</a>
+<a href="#sec-6" class="bar-btn">Conclusion</a>
+
+    <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+  </nav>
+
+  <div class="reader-body">
+    <div class="book-banner">
+      <div class="kicker">Self-Reminding to All People</div>
+      <h1>Self Finding</h1>
+      <div class="school">Bright Lights School Rhazi</div>
+    </div>
+
+    <section class="card dedication-box">
+      <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+      <div class="dedication-basmala">In the Name of the One Creator of Heaven and Earth</div>
+      <p style="text-align:center; margin-bottom:0;">With sincere gratitude and hope; unto the One Beautiful Creator of heaven and Earth and all this existence we dedicate this book, asking Him by His boundless mercy to make every page a gentle light for every human heart—so that each reader may find themselves in peace, realize that they are a sign pointing to their Lord who created them, and see that all creation is just like them.</p>
+    </section>
+
+    <section id="toc" class="card toc-box">
+      <h2 class="sec-title">Table of Contents</h2>
+      <ul class="toc-list"><li><a href="#sec-0">Introduction: Welcome Home to Yourself</a></li>
+<li><a href="#sec-1">Chapter I: The Shared Foundation and the Unlimited Gift of Existence</a></li>
+<li><a href="#sec-2">Chapter II: Why We Feel Lost in a Crowded World</a></li>
+<li><a href="#sec-3">Chapter III: The Beautiful Existence Around and Within You</a></li>
+<li><a href="#sec-4">Chapter IV: The Treasure Hiding Inside You — A Sign Pointing to Your Lord</a></li>
+<li><a href="#sec-5">Chapter V: Living in Peace With Yourself and Existence</a></li>
+<li><a href="#sec-6">Conclusion: You Arrive When You Find Yourself From Within</a></li>
+</ul>
+    </section>
+
+    <section id="sec-0" class="card"><h2 class="sec-title">Introduction: Welcome Home to Yourself</h2>
+    <p>Every human being walking upon this earth—regardless of where they were born, what language they speak, or what path their life has taken—shares the <strong>exact same foundation of existence</strong>. We all breathe the same air, stand beneath the same sky, carry a beating heart inside our chest, and share the same quiet longing to understand who we are and why we are here.</p>
+    <p>This book, <strong><em>Self Finding</em></strong>, presented by <strong>Bright Lights School Rhazi</strong>, is not written to overwhelm your mind or weigh down your heart. It is a calm, welcoming space—a <strong>comfort zone for honest reflection</strong>—where you can pause from the noise of the world, look gently inside yourself, and rediscover the beauty of who you truly are.</p>
+    <h3 class="sub-title">Let Us Be Honest and See With the Eye of Truth</h3>
+    <p>When we set aside pride, fear, and imitation, and look at life honestly with <strong>the eye of truth</strong>, something extraordinary happens: existence ceases to feel like a random accident or a heavy burden. Instead, it reveals itself as an <strong>unlimited, breathtaking gift from the One Creator of heaven and Earth and all this existence</strong>—a gift surrounding us from the smallest invisible atom to the vastest planets turning in the heavens.</p>
+    <p>Every breath you take, every thought you form, and every bounty placed in your path carries a message of wisdom and care. Together, step by step, let us begin digging beneath the surface of routine and discovering the truth of our existence.</p>
+    </section>
+<section id="sec-1" class="card"><h2 class="sec-title">Chapter I: The Shared Foundation and the Unlimited Gift of Existence</h2>
+    <h3 class="sub-title">First: All Human Beings Share the Same Foundation of Existence</h3>
+    <p>Before titles, cultures, wealth, or outward differences divide people into categories, there is a deeper truth that unites us all: <strong>we share the same origin and the same foundation of existence</strong>. Not one of us chose to create ourselves, nor did any of us design the beating of our own heart or the spark of consciousness inside our mind.</p>
+    <ul>
+      <li><strong>We share the same vulnerability and need:</strong> Every human being needs air, water, warmth, meaning, and peace of heart.</li>
+      <li><strong>We share the same dignity of design:</strong> Each person has been fashioned with remarkable care, equipped with eyes to observe, a mind to reflect, and a heart capable of recognizing truth and beauty.</li>
+    </ul>
+    <p>When you realize that every human being stands on this same shared foundation, loneliness fades—and a quiet sense of kinship and humility takes its place.</p>
+    <h3 class="sub-title">Second: One Creator of Heaven and Earth — From the Atom to Every Planet</h3>
+    <p>Look around you with unhurried eyes and honest reason. All of creation is woven together by a single, unbroken harmony—from the tiniest particle to the furthest galaxy—proving clearly to every open heart that there is <strong>One Creator of heaven and Earth and all this existence</strong>, without partner or division:</p>
+    <ul>
+      <li><strong>In the unseen microscopic world:</strong> Every tiny atom holds together in precise harmony, forming the air you inhale, the water that refreshes you, and the very cells of your body—all governed by the exact same laws.</li>
+      <li><strong>In the vast heavens above:</strong> Every star and every planet moves in silent, measured order—giving you light by day, gentle calm by night, and seasons that sustain life upon Earth.</li>
+      <li><strong>Within your own being:</strong> Your sight, hearing, memory, emotion, and ability to love and understand are continuous gifts from the <strong>One Creator of heaven and Earth</strong>, renewed every single second without you ever asking for them.</li>
+    </ul>
+    <div class="wisdom">“One seamless universe, one shared human foundation, and One Creator of heaven and Earth and all this existence—whose wisdom unites the smallest atom with every planet in the heavens.”</div>
+    <h3 class="sub-title">Third: Seeing Through the Picture to Understand the Message in Every Bounty</h3>
+    <p>A painting does not exist merely to display colors on a canvas; it exists to express the wisdom and intention of the artist behind it. Likewise, <strong>can we look through the picture of creation to see the wisdom behind it, and understand the message hidden inside every bounty?</strong></p>
+    <p>When you look with <strong>the eye of truth</strong>:</p>
+    <ol>
+      <li><strong>Every bounty is a message of care:</strong> The sun’s warmth, the sweetness of fruit, the relief of sleep, and the comfort of a kind word are not silent coincidences—they are living messages telling you that the <strong>One Creator of heaven and Earth</strong> knows you, sustains you, and cares for your existence.</li>
+      <li><strong>Beauty points to a Beautiful Creator:</strong> Order never comes from chaos, and breathtaking beauty never springs from blind emptiness. The beauty woven into existence is the clearest reflection of the <strong>One Beautiful Creator of heaven and Earth</strong> who fashioned it all.</li>
+      <li><strong>Self-finding begins with honest wonder:</strong> The moment you pause and ask with sincerity, <em>“Who placed all of this around me and within me?”</em>, the door of true self-discovery swings wide open.</li>
+    </ol>
+    </section>
+<section id="sec-2" class="card"><h2 class="sec-title">Chapter II: Why We Feel Lost in a Crowded World</h2>
+    <h3 class="sub-title">First: Looking Everywhere Except Within</h3>
+    <p>If existence is such an abundant, generous gift, why do so many people walk through life feeling anxious, restless, or strangely lost? When we look with <strong>the eye of truth</strong>, the answer is simple and gentle: <strong>we spend our lives looking everywhere except within ourselves</strong>.</p>
+    <p>From a young age, the world trains our eyes to look outward:</p>
+    <ul>
+      <li><strong>Chasing noise and endless distractions:</strong> Screens, headlines, opinions, and daily rushes keep the mind constantly occupied on the surface, leaving no quiet moment to listen to the voice of our own heart.</li>
+      <li><strong>Measuring ourselves by outward labels:</strong> People begin to believe they are merely their job, their bank balance, their appearance, or what others say about them—forgetting the living, honored human being beneath those temporary labels.</li>
+      <li><strong>Living on borrowed thoughts:</strong> Instead of pausing to ask what is true and what brings real peace, many simply imitate the crowd around them, even when the crowd itself is lost.</li>
+    </ul>
+    <h3 class="sub-title">Second: The Disconnection Between Mind and Heart</h3>
+    <p>Another quiet reason behind human restlessness is <strong>the separation between what we know with our mind and what we feel in our heart</strong>. A person can gather vast amounts of information about the outer world while remaining a complete stranger to their own inner self.</p>
+    <p>When the mind runs ahead without the heart, knowledge feels dry and heavy. Yet the moment you slow down, step into a <strong>comfort zone of honest stillness</strong>, and allow your mind and heart to meet, the fog begins to lift. You realize you were never truly broken—you were simply disconnected from your own foundation and from the <strong>One Creator of heaven and Earth</strong> who sustains you every instant.</p>
+    <h3 class="sub-title">Third: Stepping Into Your Comfort Zone of Truth</h3>
+    <p>Self-finding does not require harshness, fear, or exhausting struggle. It begins the moment you give yourself permission to be honest:</p>
+    <ol>
+      <li><strong>Acknowledge your human limits:</strong> You do not have to carry the universe on your shoulders; you are a created being, cared for by the <strong>One All-Wise Lord of heaven and Earth</strong>.</li>
+      <li><strong>Release what is false:</strong> Let go of the pressure to impress people or pretend you have no questions.</li>
+      <li><strong>Listen to your innate nature:</strong> Beneath all the noise of life, your original nature still recognizes truth, goodness, and beauty the instant it sees them.</li>
+    </ol>
+    </section>
+<section id="sec-3" class="card"><h2 class="sec-title">Chapter III: The Beautiful Existence Around and Within You</h2>
+    <h3 class="sub-title">First: Every Detail of Creation Speaks of One Beautiful Creator</h3>
+    <p>Once your eyes begin to see through the surface picture of life, you discover something astonishing: <strong>you are surrounded by intentional beauty from every direction</strong>. Look closely at the world around you with an unhurried heart:</p>
+    <ul>
+      <li><strong>The harmony of nature:</strong> The gentle transition from night to dawn, the roots of a tree drawing water silently from the soil, the breeze that cools a warm afternoon, and the rain that revives dry Earth—nothing is random, and nothing is wasted.</li>
+      <li><strong>The precision of design:</strong> From the symmetry of a snowflake to the orbit of distant planets, every single element obeys one unified, harmonious law that makes life possible, comfortable, and joyful.</li>
+    </ul>
+    <p>When you witness such unified beauty, your own reason and heart naturally whisper the same truth: <strong>a beautiful, harmonious existence can only come from One Beautiful Creator of heaven and Earth</strong>. Every sunset, every blooming flower, and every drop of pure water is an open invitation from <strong>the Lord</strong> to know His generosity, gentleness, and wisdom.</p>
+    <h3 class="sub-title">Second: The Hidden Universe Within Yourself</h3>
+    <p>Even more remarkable than the stars above is the <strong>universe placed inside your own being</strong>:</p>
+    <ul>
+      <li><strong>The miracle of your awareness:</strong> You do not merely exist like a stone; you <em>know</em> that you exist. You can wonder, reflect, forgive, hope, and recognize beauty.</li>
+      <li><strong>The resilience of your heart:</strong> Even after seasons of sadness or confusion, a single ray of truth or kindness can warm your chest and restore life to your spirit.</li>
+      <li><strong>The compass of conscience:</strong> Inside every human being is an innate sense that loves justice, appreciates mercy, and longs for inner peace.</li>
+    </ul>
+    <h3 class="sub-title">Third: Reading the Message Written in Every Bounty</h3>
+    <p>When you pause to appreciate the beauty around you and within you, your relationship with life transforms completely:</p>
+    <ul>
+      <li><strong>Gratitude replaces anxiety:</strong> Instead of worrying constantly about what is missing, your eyes open to the unlimited bounties already holding you up.</li>
+      <li><strong>Wonder awakens love:</strong> Recognizing the care woven into your creation softens your heart toward the <strong>One Creator of heaven and Earth</strong>—not out of fear, but out of genuine appreciation, trust, and closeness.</li>
+      <li><strong>Existence feels like home:</strong> You begin to walk through the world not as a lost stranger, but as an honored guest welcomed into a beautiful creation by the <strong>One Merciful Lord</strong>.</li>
+    </ul>
+    </section>
+<section id="sec-4" class="card"><h2 class="sec-title">Chapter IV: The Treasure Hiding Inside You — A Sign Pointing to Your Lord</h2>
+    <div class="wisdom">“When a person finds themselves, they find their treasure. Every person is a treasure hiding inside of them—a book that must be read correctly. You arrive when you find yourself from within; it is already in you—you do not have to look far outside for it.”</div>
+    <h3 class="sub-title">First: Every Person Is a Treasure Hiding Inside of Them</h3>
+    <p>So many people spend their entire lives searching anxiously across the world for wealth, validation, or peace—never realizing that <strong>every person is a treasure hiding inside of them</strong>. When a person truly finds themselves, they find their treasure.</p>
+    <ul>
+      <li><strong>You are a living book that must be read correctly:</strong> Just as a precious book reveals its wisdom only when opened with patience, clarity, and the right light, your own being is a book written by the <strong>One Creator of heaven and Earth</strong>. When you read yourself with honesty and the eye of truth—free from fear, pride, or harsh self-judgment—every page reveals meaning, dignity, and purpose.</li>
+      <li><strong>It is already in you—you do not have to look far outside for it:</strong> You do not need to chase distant illusions or become someone else to be whole. The foundation of truth, awareness, and peace has already been placed <strong>from within</strong> you by the <strong>Lord</strong> who fashioned you. <strong>You arrive when you find yourself from within.</strong></li>
+    </ul>
+    <h3 class="sub-title">Second: When You Find Yourself, You Find That You Are a Sign Pointing to Your Lord Who Created You—and All Creation Is Just Like You</h3>
+    <p>When you read the book of your own self correctly, the greatest existential truth unveils itself to fill your heart with wonder and certainty: <strong>when you find yourself, you find that you are a sign pointing to your Lord who created you, and all creation is just like you</strong>:</p>
+    <ol>
+      <li><strong>You are a living sign pointing to your Lord who created you:</strong> Everything within you—your life, awareness, sight, hearing, and beating heart—did not bring itself into being out of nothing; rather, it stands as an eloquent witness and a radiant sign pointing to the power, wisdom, and mercy of <strong>your Lord who created you</strong>.</li>
+      <li><strong>And all creation is just like you:</strong> Every atom in the universe, every plant upon the Earth, every star in the sky, and every human being walking beside you is just like you—a created being dependent upon its Creator, and a living sign bearing witness to the <strong>One Creator of heaven and Earth</strong> who fashioned and sustains it.</li>
+      <li><strong>Unity of vision within yourself and across the horizons:</strong> In that moment, the illusion of proud separation dissolves, and blind chaos disappears; you see yourself and all creation as one open book of signs pointing gently to the <strong>One Lord</strong>.</li>
+    </ol>
+    <div class="wisdom">“When you find yourself, you find that you are a sign pointing to your Lord who created you, and all creation is just like you—living signs bearing witness to the One Creator of heaven and Earth.”</div>
+    </section>
+<section id="sec-5" class="card"><h2 class="sec-title">Chapter V: Living in Peace With Yourself and Existence</h2>
+    <h3 class="sub-title">First: Walking Through Life in Your Comfort Zone of Truth</h3>
+    <p>Once you discover the treasure within yourself and recognize that you are a sign pointing to your Lord—and that all creation is just like you—daily life takes on a new, effortless calm:</p>
+    <ul>
+      <li><strong>Peace with yourself:</strong> Inner conflict fades because you are no longer running away from who you are or pretending to be what you are not, embracing yourself as an honored sign created by <strong>the Lord</strong>.</li>
+      <li><strong>Peace with others:</strong> When you know that every human being shares the same foundation of existence, comes from the <strong>One Creator of heaven and Earth</strong>, is just like you a sign pointing to their Lord, and carries a hidden treasure within, judgment gives way to kindness, patience, and genuine respect.</li>
+      <li><strong>Peace with existence:</strong> Every morning becomes a fresh gift, every breath a quiet reminder of care, and every creature around you a companion bearing witness to the oneness and wisdom of <strong>the Lord</strong>.</li>
+    </ul>
+    <h3 class="sub-title">Second: Simple Daily Habits to Stay Connected Within</h3>
+    <p>You can keep this clarity alive every day through gentle, natural practices:</p>
+    <ol>
+      <li><strong>Pause in quiet gratitude:</strong> Take a few moments each day simply to notice the bounties surrounding you—from the air you breathe to the beating of your heart—and thank the <strong>One Beautiful Creator of heaven and Earth</strong>.</li>
+      <li><strong>Read yourself with kindness and honesty:</strong> Whenever anxiety or confusion visits, step back into stillness and ask calmly, <em>“What is the truth of this moment?”</em></li>
+      <li><strong>Share light with others:</strong> A warm smile, a truthful word, and a compassionate heart help other people recognize the treasure hidden inside themselves too.</li>
+    </ol>
+    </section>
+<section id="sec-6" class="card"><h2 class="sec-title">Conclusion: You Arrive When You Find Yourself From Within</h2>
+    <p>Every step of this journey leads to one comforting, liberating realization: <strong>you were never lost in an empty universe, and you were never alone</strong>.</p>
+    <p>From the smallest invisible atom to every planet turning in the sky, <strong>existence is an unlimited, beautiful gift from the One Beautiful Creator of heaven and Earth and all this existence</strong>—and right at the center of that gift stands <strong>you</strong>, carrying a priceless treasure placed <strong>from within</strong> your own being, and witnessing that <strong>you are a sign pointing to your Lord who created you, and all creation is just like you</strong>.</p>
+    <ul>
+      <li><strong>Read the book of yourself correctly</strong> with honesty and the eye of truth.</li>
+      <li><strong>Recognize the message in every bounty</strong> surrounding you and sustaining you.</li>
+      <li><strong>Rest in the comfort of knowing your One Creator and Lord of heaven and Earth</strong>, whose wisdom shaped you and whose mercy embraces all existence.</li>
+    </ul>
+    <div class="wisdom">“You do not have to look far outside for what was placed inside you from the very beginning. You arrive the moment you find yourself from within; and when you find yourself, you find that you are a sign pointing to your Lord who created you, and all creation is just like you—finding peace with the One Creator of heaven and Earth and all existence, with creation, and with your own heart.”</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

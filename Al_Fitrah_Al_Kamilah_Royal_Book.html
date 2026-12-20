@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفطرة الكاملة: نور الخلق وبراءة البداية — مدرسة الأنوار المشرقة (غازي)</title>
+<style>
+  :root {
+    --royal-blue: #0d234a;
+    --royal-blue-deep: #07142e;
+    --royal-blue-light: #1a3a73;
+    --royal-gold: #c99b3b;
+    --royal-gold-bright: #e6be60;
+    --royal-gold-soft: #f5e6c4;
+    --ivory-bg: #fcfaf4;
+    --paper-bg: #fffdf8;
+    --text-ink: #172338;
+    --text-muted: #4a5870;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Amiri", "Traditional Arabic", "Scheherazade New", "Geeza Pro", "Noto Naskh Arabic", Georgia, serif;
+    background: radial-gradient(circle at top, #18366b 0%, #07142e 100%);
+    color: var(--text-ink);
+    min-height: 100vh;
+    padding: 28px 14px 48px;
+    line-height: 2;
+    direction: rtl;
+  }
+
+  .book-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  details.royal-book {
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--royal-gold);
+    background: var(--paper-bg);
+    overflow: hidden;
+    transition: all 0.35s ease;
+  }
+
+  /* الغلاف الملكي الأزرق والذهبي القابل للفتح والإغلاق بلمسة واحدة */
+  summary.royal-cover {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(145deg, #0b1f44 0%, #122f63 50%, #081734 100%);
+    color: var(--royal-gold-soft);
+    padding: 44px 28px 36px;
+    text-align: center;
+    border-bottom: 3px solid var(--royal-gold);
+    user-select: none;
+    outline: none;
+  }
+
+  summary.royal-cover::-webkit-details-marker {
+    display: none;
+  }
+
+  .cover-frame {
+    border: 2px solid var(--royal-gold);
+    border-radius: 14px;
+    padding: 32px 22px 26px;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(201, 155, 59, 0.10) 0%, transparent 72%);
+    box-shadow: inset 0 0 0 4px rgba(13, 35, 74, 0.9), inset 0 0 0 5px rgba(230, 190, 96, 0.55);
+  }
+
+  .school-badge {
+    display: inline-block;
+    padding: 6px 22px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 30px;
+    color: var(--royal-gold-bright);
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    background: rgba(7, 20, 46, 0.65);
+    margin-bottom: 22px;
+  }
+
+  .emblem-circle {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    border: 3px solid var(--royal-gold-bright);
+    box-shadow: 0 0 0 5px rgba(13, 35, 74, 0.95), 0 0 0 7px var(--royal-gold), 0 0 28px rgba(230, 190, 96, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #183a75 0%, #091a3a 100%);
+  }
+
+  .emblem-circle svg {
+    width: 66px;
+    height: 66px;
+  }
+
+  h1.book-title {
+    font-size: 2.55rem;
+    font-weight: 700;
+    color: var(--royal-gold-bright);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+
+  .book-subtitle {
+    font-size: 1.32rem;
+    color: #f3e7cb;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .gold-divider {
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--royal-gold-bright), transparent);
+    margin: 0 auto 22px;
+  }
+
+  .cover-action-btn {
+    display: inline-block;
+    padding: 11px 30px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, var(--royal-gold-bright), var(--royal-gold));
+    color: var(--royal-blue-deep);
+    font-weight: 700;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  summary.royal-cover:hover .cover-action-btn {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(230, 190, 96, 0.35);
+  }
+
+  details.royal-book[open] summary.royal-cover {
+    padding: 22px 24px;
+  }
+
+  details.royal-book[open] .cover-frame {
+    padding: 18px 18px;
+  }
+
+  details.royal-book[open] .emblem-circle {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 10px;
+  }
+
+  details.royal-book[open] .emblem-circle svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  details.royal-book[open] h1.book-title {
+    font-size: 1.85rem;
+    margin-bottom: 4px;
+  }
+
+  details.royal-book[open] .book-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+
+  .label-close {
+    display: none;
+  }
+
+  details.royal-book[open] .label-open {
+    display: none;
+  }
+
+  details.royal-book[open] .label-close {
+    display: inline-block;
+  }
+
+  /* محتوى الكتاب الداخلي */
+  .book-interior {
+    background: var(--ivory-bg);
+    padding: 36px 32px 44px;
+  }
+
+  /* لوحة البسملة والصلاة على النبي داخل الكتاب */
+  .bismillah-plaque {
+    background: linear-gradient(180deg, #ffffff 0%, #f9f3e3 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 32px;
+    box-shadow: 0 6px 20px rgba(13, 35, 74, 0.07);
+  }
+
+  .bismillah-text {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--royal-blue);
+    margin-bottom: 8px;
+  }
+
+  .salawat-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #8f6819;
+  }
+
+  /* الفهرس التفاعلي */
+  .toc-box {
+    background: #ffffff;
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 36px;
+    box-shadow: 0 6px 18px rgba(13, 35, 74, 0.06);
+  }
+
+  .toc-title {
+    font-size: 1.5rem;
+    color: var(--royal-blue);
+    text-align: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--royal-gold-soft);
+    font-weight: 700;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .toc-item {
+    display: block;
+    text-decoration: none;
+    background: var(--ivory-bg);
+    border: 1px solid #e4d2a7;
+    border-right: 4px solid var(--royal-blue);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--royal-blue);
+    transition: all 0.2s ease;
+  }
+
+  .toc-item:hover {
+    background: #f5ebd2;
+    border-right-color: var(--royal-gold);
+    transform: translateX(-3px);
+  }
+
+  .toc-item strong {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--royal-blue);
+  }
+
+  .toc-item span {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+  }
+
+  /* تنسيق الأبواب والفصول */
+  article.chapter {
+    background: #ffffff;
+    border: 1px solid #e6d6b1;
+    border-radius: 16px;
+    padding: 32px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 24px rgba(13, 35, 74, 0.05);
+    position: relative;
+  }
+
+  .chapter-header {
+    border-bottom: 2px solid var(--royal-gold-soft);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: var(--royal-blue);
+    color: var(--royal-gold-bright);
+    padding: 3px 16px;
+    border-radius: 20px;
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .chapter-header h2 {
+    font-size: 1.65rem;
+    color: var(--royal-blue);
+    line-height: 1.5;
+  }
+
+  .chapter p {
+    font-size: 1.24rem;
+    color: var(--text-ink);
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+
+  .wisdom-quote {
+    background: linear-gradient(90deg, #fdf8ec 0%, #f6ebd0 100%);
+    border-right: 5px solid var(--royal-gold);
+    border-left: 1px solid #e6d2a2;
+    border-top: 1px solid #e6d2a2;
+    border-bottom: 1px solid #e6d2a2;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--royal-blue);
+    line-height: 1.85;
+  }
+
+  .quran-verse {
+    text-align: center;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #0d234a;
+    background: #f4f7fc;
+    border: 1px solid #cdd9ed;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 20px 0;
+  }
+
+  .chapter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px dashed #dfcca0;
+    font-size: 1rem;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: var(--royal-blue);
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--royal-gold-soft);
+    transition: background 0.2s ease;
+  }
+
+  .nav-link:hover {
+    background: var(--royal-gold-bright);
+  }
+
+  /* خاتمة الكتاب */
+  .book-colophon {
+    text-align: center;
+    padding: 28px 20px;
+    background: linear-gradient(145deg, #0b1f44 0%, #122f63 100%);
+    color: var(--royal-gold-soft);
+    border-radius: 14px;
+    border: 2px solid var(--royal-gold);
+    margin-top: 16px;
+  }
+
+  .book-colophon p {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .book-colophon .school-sign {
+    color: var(--royal-gold-bright);
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 600px) {
+    .book-interior {
+      padding: 22px 16px 32px;
+    }
+    article.chapter {
+      padding: 22px 18px;
+    }
+    h1.book-title {
+      font-size: 1.95rem;
+    }
+    .chapter p {
+      font-size: 1.15rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="book-wrapper" id="top">
+  <details class="royal-book">
+    <!-- الغلاف الملكي الأزرق والذهبي: اضغط لفتح الكتاب أو إغلاقه -->
+    <summary class="royal-cover">
+      <div class="cover-frame">
+        <div class="school-badge">مدرسة الأنوار المشرقة (غازي)</div>
+
+        <div class="emblem-circle" aria-hidden="true">
+          <!-- شعار نجمة البصيرة الذهبية داخل الدائرة الزرقاء -->
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="42" stroke="#e6be60" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="50,12 60,38 88,38 65,55 74,82 50,65 26,82 35,55 12,38 40,38" fill="#e6be60" stroke="#fff7df" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="11" fill="#0d234a" stroke="#e6be60" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <h1 class="book-title">الفِطْرَةُ الكَامِلَةُ</h1>
+        <p class="book-subtitle">نُورُ الخَلْقِ وَبَرَاءَةُ البِدَايَةِ</p>
+
+        <div class="gold-divider"></div>
+
+        <div class="cover-action-btn">
+          <span class="label-open">📖 اضغط هنا لفتح الكتاب</span>
+          <span class="label-close">📕 اضغط هنا لإغلاق الكتاب</span>
+        </div>
+      </div>
+    </summary>
+
+    <!-- محتوى الكتاب الداخلي -->
+    <div class="book-interior">
+
+      <!-- لوحة البسملة والصلاة على النبي داخل الكتاب -->
+      <div class="bismillah-plaque">
+        <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="salawat-text">اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</div>
+      </div>
+
+      <!-- الفهرس العام -->
+      <nav class="toc-box" id="toc" aria-label="فهرس الكتاب">
+        <div class="toc-title">فِهْرِسُ أَبْوَابِ الكِتَابِ</div>
+        <div class="toc-grid">
+          <a class="toc-item" href="#intro">
+            <strong>المُقَدِّمَةُ التَّأْسِيسِيَّةُ</strong>
+            <span>توطئة ومنهج الرسالة في كشف أصل الفطرة</span>
+          </a>
+          <a class="toc-item" href="#ch1">
+            <strong>البَابُ الأَوَّلُ: كَمَالُ الفِطْرَةِ</strong>
+            <span>الإنسان لم يُخلق فارغاً بل كامل الفطرة</span>
+          </a>
+          <a class="toc-item" href="#ch2">
+            <strong>البَابُ الثَّانِي: الفِطْرَةُ وَالدِّينُ</strong>
+            <span>الفطرة من رحمة الله وعدله ونعمه</span>
+          </a>
+          <a class="toc-item" href="#ch3">
+            <strong>البَابُ الثَّالِثُ: ثَبَاتُ الفِطْرَةِ وَتَقَلُّبُ النَّفْسِ</strong>
+            <span>المغريات وسُنَن الابتلاءات التي لا مفر منها</span>
+          </a>
+          <a class="toc-item" href="#ch4">
+            <strong>البَابُ الرَّابِعُ (الخَاتِمَةُ): الذِّكْرَى وَالبَرَاءَةُ</strong>
+            <span>الفطرة تعلم وتعرف، والولادة على البراءة</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- المقدمة -->
+      <article class="chapter" id="intro">
+        <div class="chapter-header">
+          <span class="chapter-tag">تَوْطِئَةٌ وَمَنْهَجٌ</span>
+          <h2>المُقَدِّمَةُ: العَوْدَةُ إِلَى الأَصْلِ الأَوَّلِ</h2>
+        </div>
+
+        <p>الحمد لله الذي أتقن كل شيء خلقه، وبدأ خلق الإنسان على أصفى فطرة وأقوم تقويم، والصلاة والسلام الأتمان الأكملان على سيدنا محمد المبعوث رحمةً للعالمين، وعلى آله الطيبين الطاهرين.</p>
+
+        <p>تأتي هذه الرسالة امتداداً لمنهج <strong>«مدرسة الأنوار المشرقة (غازي)»</strong> في قراءة الإنسان والوجود قراءةً أصيلةً تتحرر من أوهام الفلسفات المتناقضة وتقليد الموروثات التي حجبت عن العقول بساطة الحقيقة ونورها.</p>
+
+        <p>إنَّ أخطر ما يُفسد على الإنسان رحلته في الحياة أن يجهل حقيقته الأولى، فيظن أنه جاء إلى هذا الوجود تائهاً فارغاً يبحث عن بوصلة من صنع البشر؛ بينما الحقيقة الساطعة أنَّ الله تعالى قد أودع فيه <strong>الفطرة الكاملة السوية</strong> منذ لحظة الخلق الأولى، وجعلها نوره الداخلي الذي يهديه إلى الحق والعدل والجمال.</p>
+
+        <div class="chapter-footer">
+          <a class="nav-link" href="#toc">↑ العودة إلى الفهرس</a>
+          <a class="nav-link" href="#ch1">الباب الأول ←</a>
+        </div>
+      </article>
+
+      <!-- الباب الأول -->
+      <article class="chapter" id="ch1">
+        <div class="chapter-header">
+          <span class="chapter-tag">البَابُ الأَوَّلُ</span>
+          <h2>الإِنْسَانُ لَمْ يُخْلَقْ فَارِغًا بَلْ كَامِلَ الفِطْرَةِ</h2>
+        </div>
+
+        <p>تذهب بعض النظريات البشرية القاصرة إلى الظن بأنَّ الإنسان يولد كصفحةٍ خاليةٍ من كل معنى أو بوصلة، ينتظر من يملؤه من الخارج؛ وهذا وهمٌ يقلب حقائق الخلق رأساً على عقب. فالإنسان لم يُخلق فارغاً قط، بل خُلق <strong>كامل الفطرة</strong>، مزوداً بالاستعداد التام لمعرفة خالقه والتمييز بين الحق والباطل.</p>
+
+        <div class="wisdom-quote">
+          «الذي يظن أنه فارغٌ بلا فطرة يعيش في صراع داخلي؛ لأنه لا يستطيع أن يخرج من فطرته وإن كان جاهلاً بها، فهي شيءٌ فيه لا مفر منه، ولهذا الإنسان يتذكر؛ وعندما يعلم أنه كامل الفطرة يُقبل على العيش، ولن يكون الإنسان بلا فطرة، فأي مخلوق من المخلوقات له فطرته.»
+        </div>
+
+        <p>إنَّ سرَّ الشقاء النفسي والحيرة التي يعيشها كثيرٌ من الناس يكمن في هذا الصراع الداخلي؛ حين يحاول الإنسان إنكار فطرته أو العيش على خلافها، فتقاومه فطرته المغروسة في أعماق قلبه لأنها حقيقةٌ وجوديةٌ فيه لا يملك الفكاك منها. فإذا استيقظ وأدرك أنه خُلق كامل الفطرة غير ناقص ولا تائه، سكن اضطرابه، وأقبل على العيش بطمأنينةٍ وامتلاءٍ ويقين.</p>
+
+        <p>وهذا القانون سارٍ في ملكوت الله كله؛ فما من مخلوقٍ في هذا الكون إلا وقد أودع الله فيه فطرته التي تهديه لوظيفته وغايته، والإنسان هو سيد هذه المخلوقات وأكملها فطرةً واستعداداً.</p>
+
+        <div class="chapter-footer">
+          <a class="nav-link" href="#intro">→ المقدمة</a>
+          <a class="nav-link" href="#toc">↑ الفهرس</a>
+          <a class="nav-link" href="#ch2">الباب الثاني ←</a>
+        </div>
+      </article>
+
+      <!-- الباب الثاني -->
+      <article class="chapter" id="ch2">
+        <div class="chapter-header">
+          <span class="chapter-tag">البَابُ الثَّانِي</span>
+          <h2>الفِطْرَةُ مِنْ رَحْمَةِ اللَّهِ وَعَدْلِهِ وَنِعَمِهِ — وَتَطَابُقُهَا مَعَ الدِّينِ</h2>
+        </div>
+
+        <p>ليست الفطرة مجرد صفة عابرة في تكوين الإنسان، بل هي أعظم نعمةٍ يبدأ بها العبد رحلته في الحياة، وتجلٍّ ساطعٌ لرحمة الله وعدله المطلق؛ إذ لم يترك الله عباده في ظلمة الحيرة، بل سبقت رحمته تكليفَه، فغرس في قلوبهم النور الذي يهديهم إليه قبل أن يقرؤوا كتاباً أو يسمعوا حجة.</p>
+
+        <div class="quran-verse">
+          ﴿فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًا ۚ فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ اللَّهِ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ﴾
+        </div>
+
+        <div class="wisdom-quote">
+          «الفطرة من رحمة الله وعدله ونعمه على عباده؛ الفطرة سوية والدين سوي، يلتقيان طبيعةَ العيش معاً.»
+        </div>
+
+        <p>إنَّ من أوهام العقول المنحرفة أن تتصور وجود خصومةٍ أو تناقضٍ بين الفطرة الإنسانية وبين الدين الحق؛ فالفطرة التي خلقها الله <strong>سويةٌ</strong> لا اعوجاج فيها، والدين الذي أنزله الله <strong>سويٌّ</strong> لا تعقيد فيه. وحين يلتقيان في حياة الإنسان، فإنهما <strong>يلتقيان طبيعةَ العيش معاً</strong> في انسجامٍ تامٍّ وسلاسةٍ فطريةٍ تُشعر الإنسان بأنه يعيش على وفق حقيقته التي خُلق من أجلها.</p>
+
+        <div class="chapter-footer">
+          <a class="nav-link" href="#ch1">→ الباب الأول</a>
+          <a class="nav-link" href="#toc">↑ الفهرس</a>
+          <a class="nav-link" href="#ch3">الباب الثالث ←</a>
+        </div>
+      </article>
+
+      <!-- الباب الثالث -->
+      <article class="chapter" id="ch3">
+        <div class="chapter-header">
+          <span class="chapter-tag">البَابُ الثَّالِثُ</span>
+          <h2>ثَبَاتُ الفِطْرَةِ وَتَقَلُّبُ النَّفْسِ بَيْنَ المَغْرِيَاتِ وَالابْتِلَاءَاتِ</h2>
+        </div>
+
+        <p>قد يتساءل الباحث: إذا كانت الفطرة كاملةً وسويةً ومن رحمة الله وعدله، فلماذا يضلُّ كثيرٌ من الناس وينحرفون عن جادة الحق؟ والجواب يكمن في التمييز الدقيق بين <strong>ثبات الفطرة</strong> وبين <strong>تقلّب النفس</strong>.</p>
+
+        <div class="wisdom-quote">
+          «الفطرة دائماً موجودة لا تتغير، والنفس متقلبة متغيرة بين الأحوال والمغريات، وسُنَن الابتلاءات لا مفر منها.»
+        </div>
+
+        <p>فالفطرة الإلهية أصلٌ ثابتٌ لا يتبدل ولا ينعدم من الإنسان مهما طال به الأمد؛ كالذهب الخالص الذي يحتفظ بجوهره النقي وإن علاه الغبار. وإنما يقع التغير والاضطراب في <strong>النفس</strong> التي تتقلب بين أحوال الضيق والسعة، وتتعرض لبريق <strong>المغريات</strong> والشهوات والتقليد الأعمى، فتحجب عن نفسها نور فطرتها لا أن فطرتها قد زالت.</p>
+
+        <p>وهنا تتجلى حكمة الله في <strong>سُنَن الابتلاءات التي لا مفر منها</strong> في هذه الدنيا؛ إذ تأتي الشدائد والامتحانات لتهزَّ النفس المتقلبة وتوقظها من غفلة المغريات، فتعود إلى أصلها الثابت وهو الفطرة السوية، ويمتاز الصادق من الغافل.</p>
+
+        <div class="chapter-footer">
+          <a class="nav-link" href="#ch2">→ الباب الثاني</a>
+          <a class="nav-link" href="#toc">↑ الفهرس</a>
+          <a class="nav-link" href="#ch4">الباب الرابع ←</a>
+        </div>
+      </article>
+
+      <!-- الباب الرابع (الخاتمة) -->
+      <article class="chapter" id="ch4">
+        <div class="chapter-header">
+          <span class="chapter-tag">البَابُ الرَّابِعُ — الخَاتِمَةُ</span>
+          <h2>الذِّكْرَى وَبَرَاءَةُ البِدَايَةِ</h2>
+        </div>
+
+        <p>كيف يثبت الإنسان نفسه على فطرته السوية وسط أمواج الحياة وتقلباتها؟ الجواب في كلمةٍ واحدةٍ جامعة: <strong>الذِّكْرَى</strong>. فالإنسان لا يحتاج إلى اختراع حقيقةٍ جديدة، بل يحتاج إلى تذكّر الحقيقة المغروسة في أعماقه منذ الأزل.</p>
+
+        <div class="wisdom-quote">
+          «بالذكرى يكون، لأن الفطرة تعلم وتعرف؛ والإنسان يولد على فطرة صافية وورقة بيضاء من الذنوب (البراءة).»
+        </div>
+
+        <p>إنَّ الفطرة في أصلها <strong>تعلم وتعرف</strong> خالقها، وتأنس بالحق وتستوحش من الباطل؛ ولذلك جعل الله وظيفة الوحي والأنبياء التذكير: ﴿فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ﴾. وعندما يولد الإنسان، فإنه يولد جامعاً بين أمرين عظيمين: <strong>فطرةٍ صافيةٍ كاملةِ المعرفة والاستعداد</strong>، و<strong>ورقةٍ بيضاء من الذنوب والآثام (البراءة)</strong>.</p>
+
+        <p>فمن حافظ على صفاء تلك الورقة البيضاء بالذكرى الدائمة لله، وبقراءة آياته في الأنفس والآفاق، بقي قلبه موصولاً بنور فطرته الأولى، وعاش مطمئناً راضياً شاكراً لله رب العالمين.</p>
+
+        <div class="chapter-footer">
+          <a class="nav-link" href="#ch3">→ الباب الثالث</a>
+          <a class="nav-link" href="#toc">↑ العودة إلى الفهرس</a>
+          <a class="nav-link" href="#top">▲ أعلى الغلاف</a>
+        </div>
+      </article>
+
+      <!-- تذييل الكتاب -->
+      <footer class="book-colophon">
+        <p>وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَصَلَّى اللَّهُ وَسَلَّمَ وَبَارَكَ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ أَجْمَعِينَ.</p>
+        <div class="school-sign">إِصْدَارُ: مَدْرَسَةِ الأَنْوَارِ المُشْرِقَةِ (غَازِي)</div>
+      </footer>
+
+    </div>
+  </details>
+</div>
+
+</body>
+</html>

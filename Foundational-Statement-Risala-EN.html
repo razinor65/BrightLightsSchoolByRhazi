@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundational Statement — Bright Lights School Rhazi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #06122b;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #1a202c;
+    line-height: 1.85;
+  }
+
+  #open-book-toggle {
+    display: none;
+  }
+
+  /* Cover Screen */
+  .cover-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #0b1f47 0%, #06122b 80%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    cursor: pointer;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  #open-book-toggle:checked ~ .cover-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cover-frame {
+    width: 100%;
+    max-width: 560px;
+    min-height: 760px;
+    border: 2px solid #d4af37;
+    padding: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    background-color: #06122b;
+  }
+
+  .cover-inner-border {
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    flex: 1;
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+
+  .corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: #f7dc81;
+    border-style: solid;
+  }
+  .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  .cover-bismillah {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #f7dc81;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+  }
+
+  .cover-title-block {
+    margin: auto 0;
+  }
+
+  .cover-main-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #f7dc81;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .cover-divider {
+    width: 110px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 0 auto 20px auto;
+  }
+
+  .cover-subtitle {
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #e8cfa0;
+    line-height: 1.5;
+  }
+
+  .cover-school {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #d4af37;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  .open-hint {
+    font-size: 0.9rem;
+    color: rgba(247, 220, 129, 0.65);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* Reading View (Single Continuous Letter) */
+  .reading-wrapper {
+    display: none;
+    min-height: 100vh;
+    background-color: #f5f1e8;
+    padding-bottom: 60px;
+  }
+
+  #open-book-toggle:checked ~ .reading-wrapper {
+    display: block;
+  }
+
+  .top-bar {
+    background-color: #06122b;
+    color: #f7dc81;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #d4af37;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-royal {
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #f7dc81;
+    padding: 6px 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .btn-royal:hover {
+    background-color: #d4af37;
+    color: #06122b;
+  }
+
+  .letter-sheet {
+    max-width: 780px;
+    margin: 40px auto;
+    background-color: #fcfaf5;
+    padding: 65px 70px;
+    box-shadow: 0 10px 35px rgba(6, 18, 43, 0.08);
+    border-top: 4px solid #06122b;
+    border-bottom: 4px solid #06122b;
+  }
+
+  .letter-bismillah {
+    text-align: center;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #06122b;
+    margin-bottom: 28px;
+  }
+
+  .letter-header {
+    text-align: center;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(6, 18, 43, 0.18);
+  }
+
+  .letter-header h1 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.85rem;
+    color: #06122b;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .letter-header .subtitle {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #8a6d1b;
+  }
+
+  h2 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.32rem;
+    color: #06122b;
+    margin-top: 34px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+  }
+
+  p {
+    font-size: 1.22rem;
+    color: #1f2937;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  ol, ul {
+    margin-left: 24px;
+    margin-bottom: 18px;
+  }
+
+  li {
+    font-size: 1.22rem;
+    color: #1f2937;
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+
+  li strong {
+    color: #06122b;
+  }
+
+  .letter-closing {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(6, 18, 43, 0.18);
+  }
+
+  .letter-signature {
+    margin-top: 28px;
+    text-align: right;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #06122b;
+  }
+
+  @media (max-width: 680px) {
+    .letter-sheet {
+      margin: 20px 12px;
+      padding: 36px 24px;
+    }
+    .cover-main-title {
+      font-size: 1.95rem;
+    }
+    .cover-frame {
+      min-height: 640px;
+    }
+  }
+
+  @media print {
+    .cover-screen, .top-bar {
+      display: none !important;
+    }
+    .reading-wrapper {
+      display: block !important;
+      background: #ffffff;
+      padding: 0;
+    }
+    .letter-sheet {
+      box-shadow: none;
+      margin: 0;
+      padding: 20px 30px;
+      border: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="open-book-toggle">
+
+<!-- Honorable Royal Cover -->
+<label for="open-book-toggle" class="cover-screen" title="Click to open the Foundational Statement">
+  <div class="cover-frame">
+    <div class="cover-inner-border">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div class="cover-bismillah">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+
+      <div class="cover-title-block">
+        <div class="cover-main-title">Foundational Statement</div>
+        <div class="cover-divider"></div>
+        <div class="cover-subtitle">The Methodology of Sound Reading of the Existential Scene</div>
+      </div>
+
+      <div>
+        <div class="cover-school">Bright Lights School Rhazi</div>
+        <div class="open-hint">Click to Open</div>
+      </div>
+    </div>
+  </div>
+</label>
+
+<!-- Continuous Single-Letter Interior -->
+<div class="reading-wrapper">
+  <div class="top-bar">
+    <div class="top-bar-title">Bright Lights School Rhazi</div>
+    <div class="top-bar-actions">
+      <button class="btn-royal" onclick="window.print()">Print / PDF</button>
+      <label for="open-book-toggle" class="btn-royal">Close Cover</label>
+    </div>
+  </div>
+
+  <article class="letter-sheet">
+    <div class="letter-bismillah">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+
+    <header class="letter-header">
+      <h1>Foundational Statement of Bright Lights School Rhazi</h1>
+      <div class="subtitle">The Methodology of Sound Reading of the Existential Scene</div>
+    </header>
+
+    <h2>Preamble: Why Do We Establish This Methodology?</h2>
+    <p>Philosophy originally arose as a search for the truth of existence and the origin of the universe. However, philosophical thought—particularly in its Greek roots—fell into prolonged confusion and conflicting theories because the intellect dealt with parts of the existential scene in isolation from its Creator, remaining trapped in a cycle of conjecture and chasing mirages without reaching certainty. From here, Bright Lights School Rhazi sets forth to present a clear critical and constructive methodology that brings the mind out of confusion and ambiguity into tranquility and certainty, addressing both the general public and specialists in the language of insight and sound proof.</p>
+
+    <h2>First: Diagnosing the Crisis of Traditional Philosophical Thought</h2>
+    <ol>
+      <li><strong>The Shortcoming of the Partial View:</strong> Restricting inquiry to the study of matter or outward form in isolation from the overarching purpose of existence, which plunged philosophies into contradiction and warring schools of thought.</li>
+      <li><strong>The Dilemma of Separating the Apparent and the Hidden:</strong> The inability to build a bridge connecting the apparent world (matter and motion) with the hidden meaning (wisdom and divine governance), resulting either in dry materialism that denies what lies beyond nature, or in detached idealism and subjective mysticism isolated from the laws of reality.</li>
+      <li><strong>Confusing Information with Wisdom:</strong> Contenting oneself with accumulating definitions and dry logical disputation that breeds doubt, rather than grasping the wisdom that yields certainty and stability of the soul.</li>
+    </ol>
+
+    <h2>Second: The Foundational Pillars of the School</h2>
+    <ol>
+      <li><strong>The Origination of Existence and Absolute Dependence:</strong> All existence rests upon the origination, will, and power of the Creator. The reality of higher knowledge is manifested when the mind recognizes the absolute dependence of the created upon the Creator; nothing subsists by itself, nor can the universe be understood except by referring it back to its Originator.</li>
+      <li><strong>The Comprehensive View of Existence:</strong> The true exit from the confusion of philosophers lies in possessing a holistic vision that connects the part to the whole and the image to the Fashioner, placing every phenomenon within its true cosmic context.</li>
+      <li><strong>The Integration of the Apparent and the Hidden:</strong> In this methodology, the apparent is not a veil over truth, but rather a mirror and proof pointing to the hidden; reading the material form well inevitably leads to beholding the wisdom latent behind it.</li>
+      <li><strong>The Balance of Reason and Insight:</strong> Sound knowledge does not rest upon detached reason alone, nor upon unrestrained intuition devoid of standards, but upon the synergy of sound reason with the faculties of insight and faith-grounded certainty to apprehend the truth.</li>
+      <li><strong>Freedom Governed by Cosmic, Human, and Divine Laws:</strong> The human being is a creature endowed with free choice, yet human freedom moves consciously within an integrated system of natural, positive, and divine laws; by upholding this balance, the flourishing of the earth and the uprightness of life are realized.</li>
+    </ol>
+
+    <h2>Third: The Rules of Sound Reading of the Existential Scene</h2>
+    <ul>
+      <li><strong>First Rule — Sincere Detachment in Seeking Truth:</strong> Purifying the mind from whims and sterile argumentation, and seeking truth for its own sake rather than for intellectual rivalry.</li>
+      <li><strong>Second Rule — Holistic Observation Before Partial Judgment:</strong> Refraining from rushing to interpret any event or phenomenon in isolation from the laws of the universe and the wisdom of divine governance.</li>
+      <li><strong>Third Rule — Moving from Information to Wisdom:</strong> Transcending mere outward observation of things to deduce the purpose and meaning to which they guide.</li>
+      <li><strong>Fourth Rule — Linking Knowledge with Action and Certainty:</strong> Any knowledge that does not bear fruit in tranquility of heart, uprightness of conduct, and constructive stewardship on earth is incomplete knowledge.</li>
+    </ul>
+
+    <div class="letter-closing">
+      <h2>Conclusion and Covenant</h2>
+      <p>Bright Lights School Rhazi is not merely a theoretical addition to the shelves of philosophical debate; rather, it is a practical call to rebuild human awareness and rectify the path of observing the universe and the self, so that reason becomes a light guiding its possessor to certainty, rather than an arena for wandering and turmoil.</p>
+
+      <div class="letter-signature">Bright Lights School Rhazi</div>
+    </div>
+  </article>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النفس الحرة — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  :root {
+    --blue-deep: #06122b;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Amiri", "Traditional Arabic", "Geeza Pro", Georgia, serif;
+    background: #06122b;
+    color: var(--text-ink);
+    line-height: 1.95;
+    min-height: 100vh;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px; background: #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .book-cover {
+    width: 100%; max-width: 440px; min-height: 560px;
+    background: #06122b;
+    border: 3px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.8), inset 0 0 28px rgba(212,175,55,0.2);
+    cursor: pointer; text-align: center; user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+  .cover-inner {
+    border: 1.5px solid rgba(212,175,55,0.75);
+    border-radius: 11px;
+    padding: 28px 20px;
+    min-height: 524px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover-basmala { color: var(--gold-bright); font-size: 1.35rem; font-weight: bold; }
+  .gold-line {
+    width: 72%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 14px auto;
+  }
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 2.75rem;
+    font-weight: bold;
+    line-height: 1.3;
+    margin: 12px 0;
+  }
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  .open-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #06122b;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 9px 26px;
+    border-radius: 25px;
+    margin-top: 18px;
+  }
+  .book-content { display: none; background-color: var(--ivory-paper); min-height: 100vh; }
+  #book-toggle:checked ~ .book-content { display: block; }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #06122b; border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  }
+  .bar-btn {
+    color: var(--gold-bright); text-decoration: none; font-size: 0.92rem;
+    padding: 5px 11px; border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .bar-btn:hover { background: var(--gold-primary); color: #06122b; font-weight: bold; }
+  .bar-btn-cover { background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #06122b; font-weight: bold; }
+  .reader-body { max-width: 820px; margin: 0 auto; padding: 32px 22px 70px; }
+  .book-banner {
+    text-align: center; padding: 26px 20px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-bottom: 28px;
+  }
+  .book-banner .basmala { font-size: 1.4rem; margin-bottom: 8px; }
+  .book-banner h1 { font-size: 2.55rem; margin: 6px 0; }
+  .book-banner .school { font-size: 1.25rem; color: var(--gold-primary); }
+  .card {
+    background: #ffffff; border: 1px solid #e5dcc5;
+    border-right: 5px solid #06122b; border-radius: 10px;
+    padding: 26px 24px; margin-bottom: 26px;
+  }
+  .dedication-box { background: var(--ivory-card); border: 1.5px solid var(--gold-primary); text-align: center; }
+  .dedication-basmala { font-size: 1.4rem; font-weight: bold; color: #06122b; margin-bottom: 10px; }
+  .toc-box { background: var(--ivory-card); border-right: 5px solid var(--gold-primary); }
+  .toc-list { list-style: none; margin-top: 12px; }
+  .toc-list li { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #d5cab0; }
+  .toc-list a { color: #06122b; text-decoration: none; font-size: 1.18rem; font-weight: bold; }
+  h2.sec-title { color: #06122b; font-size: 1.8rem; border-bottom: 2px solid var(--gold-primary); padding-bottom: 8px; margin-bottom: 18px; }
+  h3.sub-title { color: #14336b; font-size: 1.38rem; margin-top: 20px; margin-bottom: 8px; }
+  p { font-size: 1.22rem; margin-bottom: 14px; text-align: justify; }
+  ul, ol { margin: 10px 26px 16px 0; font-size: 1.2rem; }
+  li { margin-bottom: 8px; }
+  .ayah {
+    background: #f9f5e8; border-right: 4px solid var(--gold-primary);
+    border-left: 1px solid #eadfb9; border-top: 1px solid #eadfb9; border-bottom: 1px solid #eadfb9;
+    padding: 15px 18px; margin: 18px 0; border-radius: 8px;
+    font-size: 1.32rem; color: #06122b; font-weight: bold; text-align: center;
+  }
+  .ayah-ref { display: block; font-size: 0.98rem; color: var(--gold-dark); margin-top: 5px; font-weight: normal; }
+  .wisdom {
+    background: #06122b; color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary); border-radius: 10px;
+    padding: 16px 20px; margin: 20px 0; text-align: center;
+    font-size: 1.28rem; font-weight: bold;
+  }
+  .salawat-footer {
+    text-align: center; padding: 22px 18px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-top: 30px; font-size: 1.25rem; font-weight: bold;
+  }
+  @media print {
+    .cover-wrapper, .sticky-bar { display: none !important; }
+    .book-content { display: block !important; }
+    body { background: #ffffff; }
+  }
+</style>
+<script>
+  function toggleBook(open) {
+    document.getElementById('book-toggle').checked = open;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" onclick="toggleBook(true)">
+    <div class="cover-inner">
+      <div>
+        <div class="cover-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="gold-line"></div>
+      </div>
+      <div>
+        <h1 class="cover-title">النفس الحرة</h1>
+        <div class="gold-line"></div>
+        <div class="cover-school">مدرسة الأنوار المشرقة غازي</div>
+      </div>
+      <div>
+        <span class="open-pill">اضغط على الكتاب لكي يفتح</span>
+      </div>
+    </div>
+  </label>
+</div>
+
+<div class="book-content">
+  <nav class="sticky-bar">
+    <label for="book-toggle" class="bar-btn bar-btn-cover" onclick="toggleBook(false)">العودة للغلاف</label>
+    <a href="#toc" class="bar-btn">الفهرس</a>
+    <a href="#sec-0" class="bar-btn">المقدمة</a>
+<a href="#sec-1" class="bar-btn">الباب الأول</a>
+<a href="#sec-2" class="bar-btn">الباب الثاني</a>
+<a href="#sec-3" class="bar-btn">الباب الثالث</a>
+<a href="#sec-4" class="bar-btn">الباب الرابع</a>
+<a href="#sec-5" class="bar-btn">الباب الخامس</a>
+<a href="#sec-6" class="bar-btn">الخاتمة</a>
+
+    <button class="bar-btn" onclick="window.print()">طباعة / PDF</button>
+  </nav>
+
+  <div class="reader-body">
+    <div class="book-banner">
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>النفس الحرة</h1>
+      <div class="school">مدرسة الأنوار المشرقة غازي</div>
+    </div>
+
+    <section class="card dedication-box">
+      <h2 class="sec-title" style="border:none; margin-bottom:6px;">إهداء</h2>
+      <div class="dedication-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p style="text-align:center; margin-bottom:0;">على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، ومفتاحاً لتحرير النفوس من رقّ الوهم والهوى إلى عزّة العبودية لله وحده.</p>
+    </section>
+
+    <section id="toc" class="card toc-box">
+      <h2 class="sec-title">فهرس المحتويات</h2>
+      <ul class="toc-list"><li><a href="#sec-0">المقدمة: الوهم في الخارج والحقيقة في الداخل</a></li>
+<li><a href="#sec-1">الباب الأول: فطرة الحرية الإنسانية وحدودها الحكيمة</a></li>
+<li><a href="#sec-2">الباب الثاني: سجون النفس الخفية وقانون الشهوات</a></li>
+<li><a href="#sec-3">الباب الثالث: تحليق النفس الحرة في الآفاق واستقبال الحقائق</a></li>
+<li><a href="#sec-4">الباب الرابع: حرية الفكر والقراءة والبصيرة</a></li>
+<li><a href="#sec-5">الباب الخامس: العيش بنفسٍ حرةٍ في الحياة وخدمة الإنسانية</a></li>
+<li><a href="#sec-6">الخاتمة: حقيقة التحرر برحمة الله — غوصٌ في دفينة النفس</a></li>
+</ul>
+    </section>
+
+    <section id="sec-0" class="card"><h2 class="sec-title">المقدمة: الوهم في الخارج والحقيقة في الداخل</h2>
+    <div class="ayah">﴿وَقُلِ الْحَقُّ مِن رَّبِّكُمْ ۖ فَمَن شَاءَ فَلْيُؤْمِن وَمَن شَاءَ فَلْيَكْفُرْ﴾<span class="ayah-ref">[سورة الكهف: 29]</span></div>
+    <p>الحمد لله الذي خلق الإنسان مكرّماً، ووهبه نعمة الاختيار والعقل والبصيرة، والصلاة والسلام على رسوله المصطفى ﷺ، الذي بُعث بالوحي الصافي ليُحرر البشرية من عبادة العباد والأوثان والأهواء إلى عبادة رب العباد وحده لا شريك له.</p>
+    <p>تُقدّم <strong>مدرسة الأنوار المشرقة غازي</strong> في هذا الكتاب — <strong>«النفس الحرة»</strong> — رؤيةً صافيةً تُعيد لمفهوم الحرية معناه الحقيقي بعد أن شوّهته الفلسفات المادية والأهواء المتقلبة.</p>
+    <h3 class="sub-title">أين يخطئ الناس في البحث عن الحرية؟</h3>
+    <p>يبحث أكثر الناس عن الحرية في <strong>الخارج</strong>: في التمرد على الضوابط، أو الانفلات من القيم، أو تغيير المظاهر، بينما تبقى أنفسهم في <strong>الداخل</strong> مكبّلةً بسلاسل الشهوات، ومخاوف الخلق، وتقليد الآخرين، وحيرة الجهل. والحقيقة التي يقررها الوحي الصافي والفطرة السوية هي أن <strong>الحرية الحقيقية تبدأ من الداخل</strong>؛ فإذا تحررت النفس من الداخل استنارت واطمأنت، ولو أحاطت بها القيود المادية، وإذا استُعبدت النفس من الداخل بقيت سجينةً ولو ملكت الدنيا بأسرها.</p>
+    </section>
+<section id="sec-1" class="card"><h2 class="sec-title">الباب الأول: فطرة الحرية الإنسانية وحدودها الحكيمة</h2>
+    <h3 class="sub-title">أولاً: الحرية فطرةٌ أصيلة في الإنسان</h3>
+    <p>لم يُخلق الإنسان آلةً صماء مجبرةً بلا إرادة، بل أودع الله في فطرته <strong>حرية الاختيار والتفكير والقراءة والتعبير</strong>؛ وبهذه الحرية الفطرية الأصيلة استحق الإنسان أمانة التكليف، وصار مسؤولاً عن قصده وعمله.</p>
+    <ul>
+      <li><strong>حرية القراءة والنظر:</strong> أن يفتح الإنسان عينيه وبصيرته ليتأمل آيات الله في الآفاق وفي نفسه دون تقليدٍ أعمى.</li>
+      <li><strong>حرية الفكر والتعبير:</strong> أن يُعمل عقله في طلب الحق، ويُعبّر عن الحقائق بالكلمة الطيبة والبيان الصادق.</li>
+      <li><strong>حرية التوجه القلبي:</strong> أن يختار بملء إرادته الإقبال على الله وطاعته.</li>
+    </ul>
+    <div class="ayah">﴿لَا إِكْرَاهَ فِي الدِّينِ ۖ قَد تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ﴾<span class="ayah-ref">[سورة البقرة: 256]</span></div>
+    <h3 class="sub-title">ثانياً: الحرية المنضبطة لا الفوضى المطلقة</h3>
+    <p>من أخطر المغالطات المعاصرة أن يُقال إن الحرية تعني <strong>الإطلاق بلا حدود</strong>؛ ففي هذا الكون المحكم لا يوجد مخلوقٌ مطلق القدرة أو مطلق الحرية إلا الله الواحد القهار. أما حرية الإنسان فهي <strong>فطريةٌ ثابتةٌ ومضبوطةٌ بحدودٍ حكيمة</strong> تحفظ عليه إنسانيته:</p>
+    <ol>
+      <li><strong>الحدود الإلهية والشرعية:</strong> التي رسمها الخالق العليم رحمةً بعباده، لكي لا يُهلك الإنسان نفسه أو يظلم غيره.</li>
+      <li><strong>السنن الكونية والطبيعية:</strong> التي تحكم قدرات الجسد والعقل والزمان والمكان.</li>
+      <li><strong>الضوابط الأخلاقية والفطرية:</strong> التي تمنع تحوّل الحرية إلى عدوانٍ أو فوضى تهدم العمران.</li>
+    </ol>
+    <div class="ayah">﴿وَمَا تَشَاءُونَ إِلَّا أَن يَشَاءَ اللَّهُ رَبُّ الْعَالَمِينَ﴾<span class="ayah-ref">[سورة التكوير: 29]</span></div>
+    <h3 class="sub-title">ثالثاً: الحكمة من ضبط الحرية</h3>
+    <p>كما أن النهر لا يجري نافعاً للناس إلا بين ضفتين تحفظان ماءه من التبدد والغرق، فكذلك <strong>النفس الحرة</strong>؛ لا تثمر حريتها نوراً وخيراً إلا إذا جرت بين ضفتي <strong>العلم الصادق</strong> و<strong>الشرع الحكيم</strong>. فإذا خرجت عن ضفتيها تحولت من حريةٍ مُكرّمة إلى طغيانٍ وهوىً يُغرق صاحبه في الشقاء.</p>
+    </section>
+<section id="sec-2" class="card"><h2 class="sec-title">الباب الثاني: سجون النفس الخفية وقانون الشهوات</h2>
+    <div class="wisdom">«الإنسان سجين نفسه، والنفس سجينة شهواتها، ولا حرج في الشهوات ما دام قانونٌ يحكمها ويحميها»</div>
+    <h3 class="sub-title">أولاً: الإنسان سجين نفسه، والنفس سجينة شهواتها</h3>
+    <p>أقسى السجون التي يُحبس فيها الإنسان ليست تلك التي تُبنى من الحجارة والحديد، بل هي <strong>سجون الداخل</strong>؛ حيث يصبح <strong>الإنسان سجين نفسه، وتصبح النفس سجينة شهواتها</strong>. فكلما استجاب المرء لشهواته بلا ميزان، أحكمت حول عنقه قيداً جديداً حتى يفقد إرادته، ويغدو أسيراً لرغباته ومخاوفه وتقليده للناس.</p>
+    <div class="ayah">﴿أَرَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ أَفَأَنتَ تَكُونُ عَلَيْهِ وَكِيلًا﴾<span class="ayah-ref">[سورة الفرقان: 43]</span></div>
+    <h3 class="sub-title">ثانياً: لا حرج في الشهوات ما دام قانونٌ يحكمها ويحميها</h3>
+    <p>ليس في دين الله ولا في الفطرة السوية حربٌ على الشهوات الفطرية ولا إماتةٌ لغرائز الحياة؛ بل الحقيقة المشرقة هي أنه <strong>لا حرج في الشهوات ما دام قانونٌ يحكمها ويحميها</strong>:</p>
+    <ul>
+      <li><strong>القانون الإلهي يحكمها:</strong> فيضع لها الحدّ العادل الذي يمنع طغيانها وتجاوزها، فلا تتحول من نعمةٍ إلى معول هدمٍ للجسد والروح.</li>
+      <li><strong>والقانون الإلهي يحميها:</strong> فيصونها من الابتذال والتبدد، ويوجّه طاقتها نحو عمارة الأرض، وحفظ النسل، وطيب العيش الحلال.</li>
+    </ul>
+    <div class="ayah">﴿زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ مِنَ النِّسَاءِ وَالْبَنِينَ وَالْقَنَاطِيرِ الْمُقَنطَرَةِ مِنَ الذَّهَبِ وَالْفِضَّةِ وَالْخَيْلِ الْمُسَوَّمَةِ وَالْأَنْعَامِ وَالْحَرْثِ ۗ ذَٰلِكَ مَتَاعُ الْحَيَاةِ الدُّنْيَا ۖ وَاللَّهُ عِندَهُ حُسْنُ الْمَآبِ﴾<span class="ayah-ref">[سورة آل عمران: 14]</span></div>
+    <p>فإذا خضعت الشهوة لقانون الوحي الصافي، تحولت من سجانٍ يُذلّ الإنسان إلى خادمٍ أمينٍ يعينه على أداء رسالته في الحياة.</p>
+    </section>
+<section id="sec-3" class="card"><h2 class="sec-title">الباب الثالث: تحليق النفس الحرة في الآفاق واستقبال الحقائق</h2>
+    <div class="wisdom">«النفس الحرة التي تحررت من قيودها الوهمية تطير كالطائر الحرّ وعُشّه في الآفاق، تنظر للحقائق من الأعلى بدون قيود أوهام؛ وصاحبها الرجل الحرّ تأتيه الحقائق صِفافاً تُعرّفه على نفسها»</div>
+    <h3 class="sub-title">أولاً: كالطائر الحرّ وعُشّه في الآفاق</h3>
+    <p>حين تتخلص النفس من قيودها الوهمية — قيود الكبر، والغفلة، والتعلق بالمخلوقين، والهوى المنفلت — تنفتح أمامها السماوات الرحبة؛ فتغدو <strong>كالطائر الحرّ وعُشّه في الآفاق</strong>، لا تحبسه أقفاص الدنيا الضيقة، ولا تُثقله أوهام التراب، بل <strong>ينظر إلى الحقائق من الأعلى بدون قيود أوهام</strong>، فيرى الصورة الكاملة للوجود بصفاءٍ واتزان.</p>
+    <div class="ayah">﴿سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ﴾<span class="ayah-ref">[سورة فصلت: 53]</span></div>
+    <h3 class="sub-title">ثانياً: صاحبها الرجل الحرّ تأتيه الحقائق صِفافاً تُعرّفه على نفسها</h3>
+    <p>إذا ارتقت النفس إلى هذا المقام السامي من التحرر الداخلي والعبودية الخالصة لله وحده، فإن صاحبها — <strong>الإنسان الحرّ</strong> — لا يعود يلهث خلف الشبهات ولا يتخبط في الظنون؛ بل <strong>تأتيه الحقائق صِفافاً تُعرّفه على نفسها</strong>، واضحةً جليةً لا لبس فيها ولا غموض:</p>
+    <ul>
+      <li><strong>تنكشف له حقيقة الدنيا:</strong> فيأخذ منها بلا تعلق، ويترك منها بلا حسرة.</li>
+      <li><strong>وتنكشف له حقيقة الخلق:</strong> فيرحمهم ويحسن إليهم دون أن يخافهم أو يرجوهم من دون الله.</li>
+      <li><strong>وتنكشف له حقيقة العبودية:</strong> فيعلم أن تمام حريته إنما هو في خضوعه الكامل لخالقه الواحد الأحد، الذي بيده ملكوت كل شيء.</li>
+    </ul>
+    <div class="ayah">﴿وَاتَّقُوا اللَّهَ ۖ وَيُعَلِّمُكُمُ اللَّهُ ۗ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ﴾<span class="ayah-ref">[سورة البقرة: 282]</span></div>
+    </section>
+<section id="sec-4" class="card"><h2 class="sec-title">الباب الرابع: حرية الفكر والقراءة والبصيرة</h2>
+    <h3 class="sub-title">أولاً: تحرير العقل من التقليد الأعمى والأوهام الفلسفية</h3>
+    <p>لا تكتمل حرية النفس إلا إذا تحرر العقل من قيود التبعية العمياء، ومن التناقضات التي زرعتها الفلسفات المجزّأة حين فصلت بين الظاهر والباطن. فالإنسان الحرّ يقرأ الوجود بعينين مبصرتين — <strong>عين البصر</strong> و<strong>عين البصيرة</strong> في <strong>نقطة البيان</strong> — فلا يقبل وهماً يخالف الوحي الصافي، ولا ينبهر بضجيج عصره، بل يزن كل فكرةٍ بميزان القرآن الكريم والفطرة السوية.</p>
+    <div class="ayah">﴿قُلْ هَاتُوا بُرْهَانَكُمْ إِن كُنتُمْ صَادِقِينَ﴾<span class="ayah-ref">[سورة البقرة: 111]</span></div>
+    <h3 class="sub-title">ثانياً: حرية الفكر والتعبير في كنف الحق</h3>
+    <p>حين يستنير الفكر بنور الوحي، تصبح <strong>حرية الفكر والقراءة والتعبير</strong> أداةً للبناء والبيان الصادق، لا معولاً للجدل العقيم؛ فيُعبّر الإنسان عن الحقائق بكلمةٍ طيبةٍ نافعة، متحرراً من الخوف من لوم اللائمين أو طلب ثناء المخلوقين.</p>
+    </section>
+<section id="sec-5" class="card"><h2 class="sec-title">الباب الخامس: العيش بنفسٍ حرةٍ في الحياة وخدمة الإنسانية</h2>
+    <h3 class="sub-title">أولاً: ملامح الإنسان الحرّ في واقع الحياة</h3>
+    <p>من أشرقت في داخله <strong>الحرية الحقيقية</strong> عاش في هذه الدنيا عزيزاً مطمئناً:</p>
+    <ul>
+      <li><strong>سكينة القلب واتزانه:</strong> فلا تستفزه تقلبات الأحوال، ولا يكسره فقدُ دنيا، ولا يبطره إقبالها.</li>
+      <li><strong>الرضا عن الله وشكر نعمة الوجود:</strong> يشهد أن كل ما به من علمٍ وحريةٍ وتوفيقٍ إنما هو محض فضلٍ من الله.</li>
+      <li><strong>الرحمة بالخلق وخدمة الإنسانية:</strong> لأن النفس الحرة لا تحمل حسداً ولا ضغينةً، بل تفيض بالخير والنفع للناس أجمعين.</li>
+    </ul>
+    <div class="ayah">﴿مَنْ عَمِلَ صَالِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً﴾<span class="ayah-ref">[سورة النحل: 97]</span></div>
+    </section>
+<section id="sec-6" class="card"><h2 class="sec-title">الخاتمة: حقيقة التحرر برحمة الله — غوصٌ في دفينة النفس</h2>
+    <div class="ayah">﴿وَلَوْلَا فَضْلُ اللَّهِ عَلَيْكُمْ وَرَحْمَتُهُ مَا زَكَىٰ مِنكُم مِّنْ أَحَدٍ أَبَدًا وَلَٰكِنَّ اللَّهَ يُزَكِّي مَن يَشَاءُ﴾<span class="ayah-ref">[سورة النور: 21]</span></div>
+    <div class="ayah">﴿لِلَّهِ الْأَمْرُ مِن قَبْلُ وَمِن بَعْدُ﴾<span class="ayah-ref">[سورة الروم: 4]</span></div>
+    <div class="wisdom">«لا يكون هذا التحرر إلا برحمة الله على الإنسان، وما توفيق العباد إلا بالله؛ قد يعلم الإنسان وهو على تحرير نفسه لا يقدر، ففيها يعرف حقيقة الأمر لله من قبل ومن بعد، وهذا غوصٌ خاصٌّ يدركه كل غواصٍ في دفينة النفس»</div>
+    <p>في ختام هذا الكتاب، وبعد أن طوّفنا في معاني الحرية الفطرية، وقانون الشهوات، وتحليق النفس الحرة في الآفاق؛ يقف الإنسان أمام أعمق حقيقةٍ يدركها كل غواصٍ صادقٍ في أغوار نفسه:</p>
+    <ul>
+      <li><strong>لا يكون هذا التحرر إلا برحمة الله على الإنسان، وما توفيق العباد إلا بالله:</strong> فليست حرية النفس إنجازاً ذاتياً يستقل به المخلوق عن خالقه، بل هي محض رحمةٍ ومنّةٍ يتفضل بها الله على من صدق في اللجوء إليه.</li>
+      <li><strong>قد يعلم الإنسان وهو على تحرير نفسه لا يقدر:</strong> فقد يقرأ المرء العلوم، ويعرف مواضع القيود، ويدرك أسباب الأسر الداخلي، ثم يجد نفسه عاجزاً بحوله وقوته عن كسر قيدٍ واحدٍ من قيود نفسه وهواه.</li>
+      <li><strong>ففيها يعرف حقيقة الأمر لله من قبل ومن بعد:</strong> عند لحظة العجز البشري تلك ينكشف له التوحيد الخالص؛ فيوقن أن الأمر كله لله من قبل ومن بعد، فيطرح حوله وقوته عند باب الله، ويستمد المدد من الرحيم القدير، فيُحرّره الله برحمته تحريراً لا تقدر عليه قوى الأرض مجتمعة.</li>
+      <li><strong>وهذا غوصٌ خاصٌّ يدركه كل غواصٍ في دفينة النفس:</strong> معنىً دقيقٌ لا يناله من اكتفى بظواهر القول، بل يذوقه ويشهده كل من غاص بصدقٍ وتواضعٍ في دفينة نفسه، فرأى افتقاره التام إلى ربه، واستغناء ربه عن العالمين.</li>
+    </ul>
+    <p>نسأل الله العليم الحكيم، الذي له الأمر من قبل ومن بعد، أن يرحمنا برحمته الواسعة، وأن يُحرر نفوسنا من كل قيدٍ يحجبنا عنه، وأن يجعل هذا الكتاب نوراً نافعاً لعباده، وخالصاً لوجهه الكريم.</p>
+    <div class="salawat-footer">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

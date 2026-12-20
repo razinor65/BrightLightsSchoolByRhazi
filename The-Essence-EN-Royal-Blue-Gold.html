@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Essence — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --royal-blue-dark: #071329;
+    --royal-blue-mid: #0d2247;
+    --royal-blue-light: #16366e;
+    --royal-gold: #d4af37;
+    --royal-gold-bright: #f5d77f;
+    --royal-gold-dim: #9e7e1b;
+    --ivory-bg: #fcfaf2;
+    --ivory-card: #f6f1e1;
+    --text-dark: #1a2233;
+    --text-muted: #4a5568;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    background-color: #050d1c;
+    color: var(--text-dark);
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover Wrapper */
+  .cover-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    background: radial-gradient(circle at center, #102854 0%, #050d1c 100%);
+  }
+
+  #book-toggle:checked ~ .cover-container {
+    display: none;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(145deg, var(--royal-blue-light) 0%, var(--royal-blue-mid) 45%, var(--royal-blue-dark) 100%);
+    border: 3px solid var(--royal-gold);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75), inset 0 0 25px rgba(212, 175, 55, 0.18);
+    cursor: pointer;
+    position: relative;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    user-select: none;
+  }
+
+  .book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 0 35px rgba(245, 215, 127, 0.28);
+  }
+
+  .cover-inner-frame {
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    border-radius: 10px;
+    padding: 24px 18px;
+    position: relative;
+  }
+
+  .cover-inner-frame::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border: 1px dashed rgba(245, 215, 127, 0.35);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .basmala-cover {
+    color: var(--royal-gold-bright);
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  .pillar-badge {
+    display: inline-block;
+    color: var(--royal-gold);
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    background: rgba(7, 19, 41, 0.6);
+    padding: 3px 16px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+  }
+
+  .ornament-line {
+    width: 65%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
+    margin: 12px auto;
+  }
+
+  .book-title {
+    color: var(--royal-gold-bright);
+    font-size: 2.6rem;
+    font-weight: bold;
+    margin: 10px 0 8px;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+    line-height: 1.25;
+  }
+
+  .school-name {
+    color: var(--royal-gold);
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-top: 14px;
+    margin-bottom: 22px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  .open-prompt {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--royal-gold), var(--royal-gold-dim));
+    color: var(--royal-blue-dark);
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 8px 24px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    margin-top: 4px;
+  }
+
+  /* Book Interior */
+  .book-interior {
+    display: none;
+    background-color: var(--ivory-bg);
+    min-height: 100vh;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(90deg, var(--royal-blue-dark), var(--royal-blue-mid), var(--royal-blue-dark));
+    border-bottom: 2px solid var(--royal-gold);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  .nav-btn {
+    color: var(--royal-gold-bright);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 5px 11px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--royal-gold);
+    color: var(--royal-blue-dark);
+    font-weight: bold;
+  }
+
+  .nav-btn-close {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: var(--royal-gold);
+    font-weight: bold;
+  }
+
+  .page-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 24px 70px;
+  }
+
+  .header-banner {
+    text-align: center;
+    padding: 28px 20px;
+    background: linear-gradient(145deg, var(--royal-blue-mid), var(--royal-blue-dark));
+    color: var(--royal-gold-bright);
+    border: 2px solid var(--royal-gold);
+    border-radius: 12px;
+    margin-bottom: 34px;
+    box-shadow: 0 8px 24px rgba(7, 19, 41, 0.18);
+  }
+
+  .header-banner .basmala {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--royal-gold-bright);
+  }
+
+  .header-banner h1 {
+    font-size: 2.35rem;
+    margin: 6px 0;
+    color: var(--royal-gold-bright);
+  }
+
+  .header-banner .school {
+    font-size: 1.15rem;
+    color: var(--royal-gold);
+    margin-top: 6px;
+  }
+
+  .section-card {
+    background: #ffffff;
+    border: 1px solid #e6dec8;
+    border-left: 5px solid var(--royal-blue-mid);
+    border-radius: 10px;
+    padding: 28px 26px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  }
+
+  .dedication-card {
+    background: var(--ivory-card);
+    border: 1.5px solid var(--royal-gold);
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  .dedication-basmala {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--royal-blue-mid);
+    margin-bottom: 12px;
+  }
+
+  .toc-card {
+    background: var(--ivory-card);
+    border-left: 5px solid var(--royal-gold);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin-top: 14px;
+  }
+
+  .toc-list li {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #d5cab0;
+  }
+
+  .toc-list a {
+    color: var(--royal-blue-mid);
+    text-decoration: none;
+    font-size: 1.08rem;
+    font-weight: bold;
+  }
+
+  .toc-list a:hover {
+    color: var(--royal-gold-dim);
+  }
+
+  h2.chapter-title {
+    color: var(--royal-blue-dark);
+    font-size: 1.65rem;
+    border-bottom: 2px solid var(--royal-gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  h3.sub-title {
+    color: var(--royal-blue-light);
+    font-size: 1.28rem;
+    margin-top: 22px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.12rem;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 12px 0 18px 26px;
+    font-size: 1.1rem;
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+
+  .quran-verse {
+    background: linear-gradient(to right, #f9f5e8, #fffdf7);
+    border-left: 4px solid var(--royal-gold);
+    border-right: 1px solid #eadfb9;
+    border-top: 1px solid #eadfb9;
+    border-bottom: 1px solid #eadfb9;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    color: var(--royal-blue-dark);
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .quran-ref {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--royal-gold-dim);
+    margin-top: 6px;
+    font-style: normal;
+    font-weight: normal;
+  }
+
+  .wisdom-box {
+    background: linear-gradient(145deg, var(--royal-blue-dark), var(--royal-blue-mid));
+    color: var(--royal-gold-bright);
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    text-align: center;
+    font-size: 1.18rem;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(7, 19, 41, 0.15);
+  }
+
+  .footer-blessing {
+    text-align: center;
+    padding: 26px 20px;
+    background: linear-gradient(145deg, var(--royal-blue-dark), var(--royal-blue-mid));
+    color: var(--royal-gold-bright);
+    border: 2px solid var(--royal-gold);
+    border-radius: 12px;
+    margin-top: 36px;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
+  @media print {
+    .cover-container, .top-nav {
+      display: none !important;
+    }
+    .book-interior {
+      display: block !important;
+    }
+    body {
+      background: #ffffff;
+    }
+    .section-card {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Cover View -->
+<div class="cover-container">
+  <label for="book-toggle" class="book-cover" onclick="document.getElementById('book-toggle').checked = true;">
+    <div class="cover-inner-frame">
+      <div class="basmala-cover">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <div class="pillar-badge">The Fourth Pillar of the Comprehensive Series</div>
+      <div class="ornament-line"></div>
+      <h1 class="book-title">The Essence</h1>
+      <div class="ornament-line"></div>
+      <div class="school-name">Bright Lights School Rhazi</div>
+      <div class="open-prompt">Click on the Book to Open</div>
+    </div>
+  </label>
+</div>
+
+<!-- Book Interior View -->
+<div class="book-interior">
+  <nav class="top-nav">
+    <label for="book-toggle" class="nav-btn nav-btn-close" onclick="document.getElementById('book-toggle').checked = false;">Close Cover</label>
+    <a href="#toc" class="nav-btn">Contents</a>
+    <a href="#intro" class="nav-btn">Introduction</a>
+    <a href="#ch1" class="nav-btn">Chapter I</a>
+    <a href="#ch2" class="nav-btn">Chapter II</a>
+    <a href="#ch3" class="nav-btn">Chapter III</a>
+    <a href="#ch4" class="nav-btn">Chapter IV</a>
+    <a href="#ch5" class="nav-btn">Chapter V</a>
+    <a href="#conclusion" class="nav-btn">Conclusion</a>
+    <button class="nav-btn" onclick="window.print()">Print / PDF</button>
+  </nav>
+
+  <div class="page-container">
+    <header class="header-banner">
+      <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <h1>The Essence</h1>
+      <div class="school">Bright Lights School Rhazi</div>
+    </header>
+
+    <!-- Dedication -->
+    <section class="section-card dedication-card">
+      <h2 class="chapter-title" style="border:none; margin-bottom:8px;">Dedication</h2>
+      <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <p style="text-align:center; margin-bottom:0;">
+        With the blessing and guidance of Allah (God); to Allah (God) Almighty we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a light that completes the comprehensive vision of humanity so that each person recognizes their true reality and stands upright in devotion to Him.
+      </p>
+    </section>
+
+    <!-- Table of Contents -->
+    <section id="toc" class="section-card toc-card">
+      <h2 class="chapter-title">Table of Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#intro">Introduction: The Completion of the Comprehensive Picture in “The Essence”</a></li>
+        <li><a href="#ch1">Chapter I: The Reality of the Human Essence and the Station of Honor</a></li>
+        <li><a href="#ch2">Chapter II: The Existence of the Essence in the Completion of Its Knowledge and Making Peace with It</a></li>
+        <li><a href="#ch3">Chapter III: Uniting the Apparent and the Hidden in the Upright Essence</a></li>
+        <li><a href="#ch4">Chapter IV: Gathering the Essence and Seeking the Door of Allah (God) Without Turning Away</a></li>
+        <li><a href="#ch5">Chapter V: The Completion of the Comprehensive Vision of the Four Pillars</a></li>
+        <li><a href="#conclusion">Conclusion: The Fulfillment of the Four Pillars</a></li>
+      </ul>
+    </section>
+
+    <!-- Introduction -->
+    <section id="intro" class="section-card">
+      <h2 class="chapter-title">Introduction: The Completion of the Comprehensive Picture in “The Essence”</h2>
+      <div class="quran-verse">
+        “And We have certainly honored the children of Adam and carried them on the land and sea and provided for them of the good things and preferred them over much of what We have created, with definite preference.”
+        <span class="quran-ref">[Surah Al-Isra: 70]</span>
+      </div>
+      <p>
+        All praise is due to Allah (God), Who created the human being in the best of forms and perfected upon humanity the blessing of guidance and clarity. May peace and blessings be upon His chosen Messenger ﷺ, whom Allah (God) sent as a mercy to all worlds to bring humanity out of the confusion of wandering and inner fragmentation into the dignity of servitude to Allah (God) and the truth of the Essence.
+      </p>
+      <p>
+        In this blessed series by <strong>Bright Lights School Rhazi</strong>, we have walked step by step to construct the comprehensive picture of the human being:
+      </p>
+      <ul>
+        <li><strong>In the First Pillar (The Blessed Reading):</strong> We rectified the instrument of perception and united physical sight and inner insight at the Point of Clarity.</li>
+        <li><strong>In the Second Pillar (The Soul):</strong> We understood our human nature, the boundaries of our capability and disciplined freedom, and purified the human vessel through the Noble Quran.</li>
+        <li><strong>In the Third Pillar (The Heart):</strong> We established the center of leadership and the abode of certainty within the sanctuary of intimate prayer to Allah (God).</li>
+        <li><strong>Today, we arrive at the Fourth and Encompassing Pillar (The Essence):</strong> Where all these pillars converge into one unified reality, so that the human being realizes <strong>who they truly are</strong>, what their station is, and how to live in this existence as an integrated whole without contradiction or fragmentation.</li>
+      </ul>
+
+      <h3 class="sub-title">Why Is “The Essence” the Fruit of the Previous Three Pillars?</h3>
+      <p>
+        Because many people mistakenly assume that knowing the self means isolating oneself in illusions or taking pride in the ego; whereas the <strong>true Essence</strong>, in the scale of pure Revelation, is only unveiled to a person after their reading becomes sound, their soul is purified, and their heart is illuminated. Only then do they see their Essence clearly: an honored creation, a pure servant of Allah (God), and a constructive force in life through truth, justice, and mercy.
+      </p>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="ch1" class="section-card">
+      <h2 class="chapter-title">Chapter I: The Reality of the Human Essence and the Station of Honor</h2>
+
+      <h3 class="sub-title">First: The Essence Is the Unifying Reality of the Human Being</h3>
+      <p>
+        <strong>The Essence</strong> is not a separate fragment detached from the body, the soul, or the heart; rather, it is the <strong>all-encompassing reality</strong> in which a person’s outer actions and inner state, intellect and heart, material striving and spiritual orientation merge harmoniously. When <strong>sound reading</strong> in the mind and insight, <strong>purification</strong> in the soul, and <strong>certainty</strong> in the heart come together, the <strong>upright Essence</strong> is born—knowing its Lord, recognizing its true measure, and fulfilling its purpose in life.
+      </p>
+      <div class="quran-verse">
+        “We have certainly created man in the best of stature.”
+        <span class="quran-ref">[Surah At-Tin: 4]</span>
+      </div>
+
+      <h3 class="sub-title">Second: The Secret of Divine Honor Bestowed upon the Human Essence</h3>
+      <p>Allah (God) did not create the human being aimlessly or as a marginal number in this vast universe; rather, He distinguished humanity with a profound divine honor:</p>
+      <ol>
+        <li><strong>The Honor of Creation and Proportion:</strong> He created humanity with His own Hands, breathed into the human form from His spirit, and fashioned it in the best of stature.</li>
+        <li><strong>The Honor of Knowledge and Clarity:</strong> He taught Adam all the names and granted humanity intellect, speech, and the pen to understand, express, and build.</li>
+        <li><strong>The Honor of Trust and Stewardship:</strong> He entrusted humanity with the responsibility of choice and moral accountability, appointing them as stewards upon the earth to cultivate it with justice and excellence.</li>
+      </ol>
+      <div class="quran-verse">
+        “And He taught Adam the names—all of them.”
+        <span class="quran-ref">[Surah Al-Baqarah: 31]</span>
+      </div>
+
+      <h3 class="sub-title">Third: The Fundamental Difference Between the “Honored Essence” and the “Illusory Ego”</h3>
+      <p>Among the greatest distinctions established by pure Revelation in human awareness is the difference between the <strong>true Essence</strong> and the <strong>arrogant ego</strong>:</p>
+      <ul>
+        <li><strong>The Illusory Ego:</strong> Feeds on pride and heedlessness, imagining that grace originates from itself. It grows constricted before the truth and contends with the Creator’s greatness, leading inevitably to anxiety and downfall.</li>
+        <li><strong>The True Honored Essence:</strong> Stands upon witnessing the truth; it recognizes that its dignity, existence, and knowledge are entirely from the grace of Allah (God). Thus, it draws its strength from belonging to Him and its humility from standing at His door.</li>
+      </ul>
+      <div class="quran-verse">
+        “And whoever holds firmly to Allah (God) has indeed been guided to a straight path.”
+        <span class="quran-ref">[Surah Ali 'Imran: 101]</span>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section id="ch2" class="section-card">
+      <h2 class="chapter-title">Chapter II: The Existence of the Essence in the Completion of Its Knowledge and Making Peace with It</h2>
+
+      <div class="wisdom-box">
+        “The existence of the Essence lies in the completion of its knowledge; therein lies peace, living harmoniously with it, and contentment with its Lord.”
+      </div>
+
+      <h3 class="sub-title">First: The True Existence of the Essence Begins with Complete Self-Knowledge</h3>
+      <p>
+        A person may pass their entire life physically alive, yet the <strong>true existence of their Essence</strong> remains absent or clouded so long as they remain ignorant of their reality, their boundaries, and their ultimate purpose. <strong>Ignorance of one’s Essence generates constant instability in human character</strong>, leaving a person estranged from themselves and tossed between blind imitation of others and the whispers of illusion.
+      </p>
+      <p>
+        Yet when <strong>a person’s knowledge of their Essence reaches completion</strong>—through the light of the Blessed Reading, the purification of the soul, and the certainty of the heart—their Essence is truly born into steadfastness; for sincere awareness gathers its scattered parts and brings an end to wandering and turmoil.
+      </p>
+      <div class="quran-verse">
+        “O you who have believed, upon you is responsibility for yourselves. Those who have gone astray will not harm you when you have been guided.”
+        <span class="quran-ref">[Surah Al-Ma'idah: 105]</span>
+      </div>
+
+      <h3 class="sub-title">Second: Inner Reconciliation and Living Peacefully with the Essence</h3>
+      <p>One of the greatest fruits of complete knowledge of the Essence is the establishment of <strong>peace between a person and their own Essence</strong>:</p>
+      <ul>
+        <li><strong>The End of Inner Conflict:</strong> No longer does one’s outward behavior contradict their inner conviction, nor does their tongue oppose their heart, nor do their deeds clash with their pure innate nature.</li>
+        <li><strong>Living with the Essence in Serenity and Companionship:</strong> Many people flee from solitude with themselves because chaos, anxiety, and remorse dwell within them; however, one who knows their Essence and rectifies it through pure Revelation finds comfort in living with it in calm equilibrium, for it is a tranquil, pure Essence that harbors no malice or contradiction.</li>
+      </ul>
+      <div class="quran-verse">
+        “It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their present faith.”
+        <span class="quran-ref">[Surah Al-Fath: 4]</span>
+      </div>
+
+      <h3 class="sub-title">Third: Contentment with Allah (God), Lord of the Worlds, Is the Fruit of Peace with the Essence</h3>
+      <p>
+        When a person makes peace with their Essence and realizes that it is an honored creation sustained by the grace of Allah (God), the door of <strong>contentment with their Lord</strong> opens wide before them. They are content with Him as Lord and Disposer of affairs, content with His religion and guidance, and content with His decree and allotment, remaining grateful for the blessing of existence in every circumstance:
+      </p>
+      <div class="quran-verse">
+        “Allah (God) is pleased with them, and they are pleased with Him. That is for whoever has feared his Lord.”
+        <span class="quran-ref">[Surah Al-Bayyinah: 8]</span>
+      </div>
+      <p>
+        Reconciliation with one’s Essence and contentment with the Lord are two faces of a single truth; for no one can be truly content with Allah (God) while resenting their own creation and destiny, nor can anyone remain unsettled within themselves when their heart is filled with contentment toward their Lord.
+      </p>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section id="ch3" class="section-card">
+      <h2 class="chapter-title">Chapter III: Uniting the Apparent and the Hidden in the Upright Essence</h2>
+
+      <h3 class="sub-title">First: Healing the Essence from the Illness of Philosophical Division</h3>
+      <p>
+        Deviant human philosophies fell into a grave impasse when they separated the <strong>apparent</strong> from the <strong>hidden</strong>—placing the visible material realm on one side and the unseen spiritual realm on an opposing side, which gave rise to existential anxiety and deep fragmentation within the human personality.
+      </p>
+      <p>In contrast, the <strong>upright Essence</strong> in <strong>Bright Lights School Rhazi</strong> restores complete unity and harmony to the human being:</p>
+      <ul>
+        <li><strong>The Hidden (Inner State):</strong> Illuminated by faith, certainty, and intimate prayer to Allah (God) in the sanctuary of the heart.</li>
+        <li><strong>The Apparent (Outer State):</strong> Upright through righteous deeds, noble character, and constructive contribution upon the earth.</li>
+      </ul>
+      <div class="quran-verse">
+        “Say, ‘Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah (God), Lord of the worlds. No partner has He. And this I have been commanded, and I am the first of the Muslims.’”
+        <span class="quran-ref">[Surah Al-An'am: 162 - 163]</span>
+      </div>
+
+      <h3 class="sub-title">Second: The Station of Pure Servitude Is the Perfection of the Essence</h3>
+      <p>The ignorant may imagine that freedom and perfection lie in rebelling against the commands of Allah (God); whereas the truth testified by Revelation and innate nature is that <strong>the perfection and dignity of the human Essence are realized exclusively through pure servitude to Allah (God) alone</strong>:</p>
+      <ol>
+        <li><strong>Liberation from Enslavement to Illusions and Creation:</strong> Whoever submits to Allah (God) alone rises above humiliation to desires, wealth, status, and human whims.</li>
+        <li><strong>Steadfastness of Direction and Purpose:</strong> The Essence is no longer scattered among competing idols of craving and fear, but turns with its entire being toward the One True Lord.</li>
+        <li><strong>Enduring Tranquility:</strong> Because the servant knows that their Master is All-Wise, Most Merciful, and All-Powerful, whoever takes refuge in Him is never lost, and whoever relies upon Him is never disappointed.</li>
+      </ol>
+      <div class="quran-verse">
+        “Is not Allah (God) sufficient for His servant?”
+        <span class="quran-ref">[Surah Az-Zumar: 36]</span>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section id="ch4" class="section-card">
+      <h2 class="chapter-title">Chapter IV: Gathering the Essence and Seeking the Door of Allah (God) Without Turning Away</h2>
+
+      <div class="wisdom-box">
+        “It gathered the wholeness of the Essence, united its resolve, sought the Door, and turned not toward any other than its Lord; thus, it came to know its Lord by gathering its wholeness.”
+      </div>
+
+      <h3 class="sub-title">First: Gathering the Wholeness of the Essence and Uniting Resolve</h3>
+      <p>
+        What exhausts a human being most in life is the <strong>dispersion of the Essence</strong>—when the mind wanders in one valley, the heart in another, and one’s resolve is divided among worldly cravings and fears of creation. When a person realizes the truth of their Essence through pure Revelation, they <strong>gather the wholeness of their Essence</strong>, bring together its scattered faculties, and <strong>unite their resolve</strong> toward a single noble purpose that never fragments.
+      </p>
+      <ul>
+        <li><strong>Gathering the Wholeness of the Essence:</strong> Aligning the intellect, heart, soul, and limbs in a single unified rank, so none pulls another backward.</li>
+        <li><strong>Uniting Resolve:</strong> Directing all human will and energy toward the supreme goal—drawing near to Allah (God) and rectifying life—rather than squandering one’s lifespan on trivialities and barren arguments.</li>
+      </ul>
+      <div class="quran-verse">
+        “So flee to Allah (God). Indeed, I am to you from Him a clear warner.”
+        <span class="quran-ref">[Surah Adh-Dhariyat: 50]</span>
+      </div>
+
+      <h3 class="sub-title">Second: Seeking the Door and Turning Not Toward Any Other Than Its Lord</h3>
+      <p>
+        When the Essence is gathered and resolve is unified, the Essence no longer stands perplexed at crossroads, nor does it knock on the doors of powerless creatures; rather, it <strong>seeks the Door of Allah (God) alone</strong>, remains steadfast at the threshold of His servitude, and <strong>turns not toward any other than its Lord</strong> regardless of how great the worldly means appear or how intense the trials become.
+      </p>
+      <p>
+        Refusing to turn toward anything other than Allah (God) is the secret of true dignity and freedom; whoever’s heart does not turn away from their Lord is never enslaved by greed for a creature, never broken by fear of a passing event, and never distracted by praise or blame from walking the straight path.
+      </p>
+
+      <h3 class="sub-title">Third: Knowing Its Lord by Gathering Its Wholeness</h3>
+      <p>
+        Here the supreme truth shines forth: <strong>“It came to know its Lord by gathering its wholeness.”</strong> Dispersion is a thick veil that prevents a person from witnessing the lights of Lordship; yet when the Essence is gathered together and purified from fragmentation and turning toward others, there is unveiled to it such knowledge of Allah (God), His majesty, His subtlety, and His wisdom as it could never perceive in days of dispersion. To the degree that your Essence is gathered upon Allah (God), His knowledge manifests to you in the horizons and within yourself, and your entire life becomes light, insight, and beneficial service to humanity.
+      </p>
+      <div class="quran-verse">
+        “And fear Allah (God). And Allah (God) teaches you. And Allah (God) is Knowing of all things.”
+        <span class="quran-ref">[Surah Al-Baqarah: 282]</span>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section id="ch5" class="section-card">
+      <h2 class="chapter-title">Chapter V: The Completion of the Comprehensive Vision of the Four Pillars</h2>
+
+      <h3 class="sub-title">First: The Holistic Vision of Humanity and Existence</h3>
+      <p>
+        With the completion of this book, the <strong>complete comprehensive vision</strong> that <strong>Bright Lights School Rhazi</strong> sought to present to humanity stands clear across its four interconnected pillars:
+      </p>
+      <ol>
+        <li><strong>The First Pillar — The Blessed Reading:</strong> We rectified the instrument of perception and united <strong>physical sight</strong> and <strong>inner insight</strong> at the <strong>Point of Clarity</strong>, reading existence, information, and destiny without confusion.</li>
+        <li><strong>The Second Pillar — The Soul:</strong> We understood our origin, the boundaries of our capability, and our disciplined freedom, ascending the path of purifying the human vessel through the Noble Quran.</li>
+        <li><strong>The Third Pillar — The Heart:</strong> We rectified the center of leadership and abode of certainty, where the heart sits in the sanctuary of servitude in intimate prayer to its Lord, witnessing that all grace belongs to Allah (God) and all creation stands before His door.</li>
+        <li><strong>The Fourth Pillar — The Essence:</strong> Knowledge of the Essence reached completion, bringing peace with it, harmonious living within it, and contentment with its Lord; it gathered its wholeness and resolve, sought the Door, and turned not toward any other than its Lord, thus knowing its Lord by gathering its wholeness.</li>
+      </ol>
+
+      <h3 class="sub-title">Second: The Upright Essence Stepping Forth to Serve Humanity</h3>
+      <p>
+        Whoever achieves this comprehensive vision across the four pillars does not withdraw from people; rather, they step forth into life as a <strong>balanced, upright human being who benefits humanity</strong>—carrying useful knowledge, building civilization with justice and mercy, and illuminating the path for the perplexed through good words and sincere example, drawing all of that from the bounty and guidance of Allah (God).
+      </p>
+      <div class="quran-verse">
+        “By time, indeed, mankind is in loss, except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.”
+        <span class="quran-ref">[Surah Al-'Asr: 1 - 3]</span>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="section-card">
+      <h2 class="chapter-title">Conclusion: The Fulfillment of the Four Pillars</h2>
+      <div class="quran-verse">
+        “Praise to Allah (God), who has guided us to this; and we would never have been guided if Allah (God) had not guided us.”
+        <span class="quran-ref">[Surah Al-A'raf: 43]</span>
+      </div>
+      <p>
+        With this Fourth Pillar—<strong>“The Essence”</strong>—the foundational structure of the four-part series by <strong>Bright Lights School Rhazi</strong> is complete, standing as a clear beacon for every seeker of truth and tranquility in the East and the West. When your reading is sound, your soul is purified, your heart is illuminated, and the wholeness of your Essence is gathered at the Door of your Lord, you have realized the secret of your existence and attained dignity in this world and success in the Hereafter.
+      </p>
+      <p>
+        We ask Allah (God), the All-Knowing, the All-Wise, to Whom belongs all knowledge and the pen, to accept this work with gracious acceptance, to benefit His servants through it everywhere, and to make it an ongoing charity and an enduring light until the Day of Judgment.
+      </p>
+      <div class="footer-blessing">
+        May the peace, blessings, and grace of Allah (God) be upon our master and Prophet Muhammad, and upon his family and companions all together. And all praise is due to Allah (God), Lord of the worlds.
+      </div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

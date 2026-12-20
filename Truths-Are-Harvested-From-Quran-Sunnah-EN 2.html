@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truths Are Harvested from the Quran & Sunnah — Bright Lights School Rhazi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #f8f5ee;
+    color: #1a1a1a;
+    line-height: 1.85;
+    font-size: 17px;
+  }
+  #cover-toggle { display: none; }
+  .cover-screen {
+    min-height: 100vh;
+    background-color: #06122b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: pointer;
+  }
+  .cover-card {
+    width: 100%;
+    max-width: 480px;
+    min-height: 520px;
+    background-color: #06122b;
+    border: 3px solid #d4af37;
+    outline: 1px solid #f7dc81;
+    outline-offset: -10px;
+    padding: 44px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+  .cover-title {
+    color: #f7dc81;
+    font-size: 31px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 36px;
+    text-shadow: 0 2px 10px rgba(212,175,55,0.3);
+  }
+  .cover-school {
+    color: #d4af37;
+    font-size: 19px;
+    font-weight: bold;
+    border-top: 1px solid rgba(212,175,55,0.45);
+    padding-top: 16px;
+    width: 85%;
+  }
+  .cover-hint {
+    color: rgba(247,220,129,0.75);
+    font-size: 13px;
+    margin-top: 18px;
+  }
+  .book-wrapper {
+    display: none;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 32px 60px;
+    background-color: #fffdf9;
+    box-shadow: 0 0 30px rgba(6,18,43,0.08);
+  }
+  #cover-toggle:checked ~ .cover-screen { display: none; }
+  #cover-toggle:checked ~ .book-wrapper { display: block; }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #06122b;
+    color: #f7dc81;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+    border: 1px solid #d4af37;
+    font-size: 15px;
+  }
+  .btn-gold {
+    background: transparent;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .btn-gold:hover { background-color: rgba(212,175,55,0.18); }
+  .bismillah-top {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    color: #06122b;
+    margin-bottom: 20px;
+  }
+  .dedication-box {
+    border: 1.5px solid #d4af37;
+    background-color: #fbf8f1;
+    padding: 20px 24px;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .dedication-title {
+    font-weight: bold;
+    color: #06122b;
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .toc {
+    background-color: #f4efe4;
+    border-left: 4px solid #06122b;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+    border-radius: 4px;
+  }
+  .toc h3 { color: #06122b; margin-bottom: 10px; font-size: 19px; }
+  .toc ul { list-style: none; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: #06122b; text-decoration: none; font-weight: bold; }
+  .toc a:hover { text-decoration: underline; color: #8c6d1f; }
+  h2 {
+    color: #06122b;
+    font-size: 22px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #d4af37;
+  }
+  p { margin-bottom: 14px; text-align: justify; }
+  .verse {
+    color: #06122b;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+    margin: 16px 0;
+    font-size: 17.5px;
+  }
+  .salawat {
+    text-align: center;
+    font-weight: bold;
+    color: #06122b;
+    margin-top: 22px;
+    font-size: 17.5px;
+  }
+  @media print {
+    .top-bar { display: none !important; }
+    .cover-screen { display: none !important; }
+    .book-wrapper { display: block !important; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<input type="checkbox" id="cover-toggle">
+<label for="cover-toggle" class="cover-screen">
+  <div class="cover-card">
+    <div class="cover-title">Truths Are Harvested from the Quran & Sunnah</div>
+    <div class="cover-school">Bright Lights School Rhazi</div>
+    <div class="cover-hint">Click to Open Book</div>
+  </div>
+</label>
+<div class="book-wrapper">
+  <div class="top-bar">
+    <label for="cover-toggle" class="btn-gold">Close Cover</label>
+    <span>Truths Are Harvested from the Quran & Sunnah</span>
+    <button onclick="window.print()" class="btn-gold">Print / PDF</button>
+  </div>
+  
+<div class="bismillah-top">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+
+<div class="dedication-box">
+  <div class="dedication-title">Dedication</div>
+  <p>In the Name of Allah (God), the Most Gracious, the Most Merciful<br>
+  With the blessing and guidance of Allah (God), we dedicate this blessed book to Him alone, asking Him by His mercy and grace to make it sincere for His noble Countenance, beneficial to His servants, and a key that returns thirsty hearts to the pure spring from which the drinker never thirsts again.</p>
+</div>
+
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <ul>
+    <li><a href="#intro">Introduction: The Spring from Which the Drinker Never Thirsts</a></li>
+    <li><a href="#ch1">Chapter I: The Quran — The Garden of Truths and Their Absolute Treasury</a></li>
+    <li><a href="#ch2">Chapter II: The Harvest of Paradise and the Tastes of Understanding</a></li>
+    <li><a href="#ch3">Chapter III: The Noble Sunnah — The Most Radiant Practical Fruit</a></li>
+    <li><a href="#ch4">Chapter IV: Steadfastness of the Harvest and the Eye of Scriptural Insight</a></li>
+    <li><a href="#ch5">Chapter V: The Great Treasure and the Fountain We Proclaim Today</a></li>
+    <li><a href="#ch6">Chapter VI: The Gate of Lights — The Quran, Book of Allah (God), Gatherer of All Lights</a></li>
+    <li><a href="#conclusion">Conclusion: The Completion of Blessing Through Holding Fast to Pure Revelation</a></li>
+  </ul>
+</div>
+
+<h2 id="intro">Introduction: The Spring from Which the Drinker Never Thirsts</h2>
+<p><strong>It is the Quran, the most complete Book from the Lord of the Worlds; it is the Criterion (Al-Furqan) and the Clear Exposition (Al-Bayan); it is the Spring from which the drinker never thirsts; it is the Revelation—the fountain of Prophet Muhammad, peace and blessings be upon him, and of all who follow in his footsteps.</strong></p>
+<p>All praise is due to Allah (God), who revealed the Book to His servant and placed no crookedness therein, making it a criterion, a clear exposition, a guidance, and a mercy for all worlds. May peace and blessings be upon our master and Prophet Muhammad, peace be upon him, whose character was the Quran, and upon his family, his companions, and all who follow in his footsteps and drink deeply from this pure spring.</p>
+<p><strong>Bright Lights School Rhazi</strong> presents this book—<strong><em>Truths Are Harvested from the Quran &amp; Sunnah</em></strong>—as a sincere call to return to the primary source and the purest fountain. In an age crowded with murky springs, where minds wander lost amid human opinions, fabricated philosophies, and innovated paths for which Allah (God) has sent down no authority, the human being chases mirages only to grow thirstier, more bewildered, and increasingly alienated from their true self.</p>
+<p>By contrast, whoever turns with sincerity and humility toward the <strong>Holy Quran</strong> turns toward the <strong>most complete Book from the Lord of the Worlds</strong>—a Book that unites the <strong>Criterion</strong>, which separates truth from falsehood without ambiguity, with the <strong>Clear Exposition</strong>, which unveils the realities of things exactly as they are. It is the sweet spring from which whoever drinks with a truthful heart will never thirst again, for it is the Revelation—the spring of Prophet Muhammad, peace and blessings be upon him, and those who follow his path, and the spring of the "People of the Quran," who are the "People of Vision and Exposition," seeing all things through the light of the Quran.</p>
+
+<h2 id="ch1">Chapter I: The Quran — The Garden of Truths and Their Absolute Treasury</h2>
+<p>When the servant graced with mercy gazes with the eye of inner insight upon the Book of Allah (God), they realize that the Quran is not merely words recited upon the tongue or a melody admired for the beauty of its sound by the general public. Rather, it is the <strong>"Garden of Truths"</strong> and the <strong>"Absolute Treasury of Realities,"</strong> wherein the knowledge of the Causer of all causes has descended, encompassing every atom and the storehouses of all things. While the masses chase the conjectures of philosophers and the jargon of pretentious thinkers imagining they are harvesting knowledge, the People of the Quran stand in the sanctuary of pure Revelation to behold the present, governing balance through which the servant perceives the realities of existence free from haze or illusion.</p>
+<p>From the garden of the Holy Quran, the servant harvests the foundational truths by which life stands upright: the <strong>truth of the grace of origination</strong>, which brought them out of non-existence into existence out of pure bounty and generosity; the <strong>truth of absolute gratitude</strong>, which fills the heart with contentment and praise in every breath; and the <strong>truth that power does not belong to them</strong>, for all might and strength belong to Allah (God) alone without partner. Once these truths settle firmly in the human breast, the veils of heedlessness fall away from the eyes, the falsehood of the sea of illusion is exposed, the fruits of innovated trees—superstitions, delusions, and mirages—wither and fall, and inner vision opens to witness the sole source of steadfast truths and just scales.</p>
+<p class="verse">"Indeed, this Quran guides to that which is most suitable and gives good tidings to the believers who do righteous deeds that they will have a great reward." [Quran 17:9]</p>
+
+<h2 id="ch2">Chapter II: The Harvest of Paradise and the Tastes of Understanding</h2>
+<p><strong>From the Quran, tidings of truths are harvested like fruits from the trees of Paradise.</strong></p>
+<p>How magnificent is this luminous portrayal of receiving the Book of Allah (God)! The trees of illusion and sterile disputation yield nothing but mirages and thirst that exhaust the soul and parch the heart, whereas the <strong>trees of the Quran</strong> yield the fruits of beneficial knowledge and the nectar of pure wisdom. The verses of the Holy Quran are <strong>fruits hanging low within easy reach, sweet to the taste, and refreshing to those who partake of them</strong>. Whenever the servant reflects upon a verse with a humble heart and an unbiased intellect, they pluck from it a fruit of certainty and steadfastness that fills their entire being with light and permeates every atom of their existence.</p>
+<p>This blessed Quranic harvest is the <strong>"hastened Paradise"</strong> in this world before the Hereafter, wherein the servant tastes the secrets of pure servitude to Allah (God) alone and enters the station of Islam and inner peace. When the heart—which is the leader and sovereign of the body—is quenched by the pure, noble fruits of Paradise, all the bodily limbs submit naturally to the obedience of Allah (God) without strain or artificiality; for outward uprightness and sound conduct are the natural fruit of an inward soul nourished by the spring of pure Revelation.</p>
+
+<h2 id="ch3">Chapter III: The Noble Sunnah — The Most Radiant Practical Fruit</h2>
+<p>As the seeker plucks the fruits of truth from the garden of the Holy Quran, they immediately behold the <strong>Noble Prophetic Sunnah</strong> as the <strong>most radiant practical fruit</strong> harvested from the trees of the Quran's gardens. The Noble Sunnah is neither distant nor separate from the Book of Allah (God); rather, it is the practical light emerging from the depths of its splendor, just as the Mother of the Believers, Aisha (may Allah be pleased with her), described our Prophet Muhammad, peace be upon him, when asked about his character: <strong>"His character was the Quran."</strong> (Reported by Muslim).</p>
+<p>The harmony between the Quran and the Sunnah preserves the religion pure and unadulterated just as it was revealed. The Quran commands pure monotheism, and the Sunnah safeguards monotheism through detailed practical clarification, closing the doors to polytheism and religious innovation. The Quran commands the remembrance and gratitude of Allah (God), and the Sunnah teaches us the reality of remembrance and worship in private, in public, and in every gathering. Therefore, whoever truly desires to taste the fruits of Paradise and drink from the spring from which Prophet Muhammad, peace be upon him, and his noble companions drank, has no passage except through the <strong>harvest of the Noble Sunnah</strong> and sincere emulation of the infallible Messenger, peace be upon him, who said: <strong>"I have left among you two matters by which you will never go astray so long as you hold fast to them: the Book of Allah (God) and the Sunnah of His Prophet."</strong></p>
+
+<h2 id="ch4">Chapter IV: Steadfastness of the Harvest and the Eye of Scriptural Insight</h2>
+<p>The People of the Quran are not those who merely repeat letters without understanding the intent of Allah (God); rather, they are the <strong>"People of Vision and Exposition"</strong> and the <strong>"People of Remembrance"</strong> who lift the veil of ignorance and heedlessness from inner sight. When the servant gazes through the Quran upon their own soul and upon the universe around them, they read the whole of existence in the Name of their Lord who created; they see in every atom an eloquent sign testifying to perfection, and in every blessing a clear proof of the generosity of the Bestower, glorified be He.</p>
+<p>Through this pure scriptural unveiling, the human being is liberated from the humiliation of attachment to created beings and becomes truly rich through complete poverty before Allah (God) alone. They walk through the marketplaces and interact with people through justice, mercy, and noble conduct, while their heart remains in silent retreat with its Lord, glorifying Him across the dominion of the heavens and the earth. Their intellect and heart unite at the <strong>Point of Exposition</strong>, so they are neither shaken by the vicissitudes of days nor deceived by the fleeting ornaments of this world.</p>
+
+<h2 id="ch5">Chapter V: The Great Treasure and the Fountain We Proclaim Today</h2>
+<p>This is the great treasure and pure fountain that <strong>Bright Lights School Rhazi</strong> proclaims to humanity today in clear, accessible language that opens hearts and minds without affectation or obscurity: that the door of truths stands wide open to everyone who turns toward the Book of Allah (God) and the Sunnah of His Messenger, peace be upon him, with sincerity and objectivity.</p>
+<p>The seeker of tranquility has no need to wander in the labyrinths of contradictory human philosophies, nor to cling to the illusions of innovated paths. In the Quran and the Sunnah lies complete sufficiency, total healing, and manifest light that quenches the thirst of minds, revives lifeless hearts, and establishes the human being firmly upon the straight path of Allah (God).</p>
+
+<h2 id="ch6">Chapter VI: The Gate of Lights — The Quran, Book of Allah (God), Gatherer of All Lights</h2>
+<p>When the servant dives deeply into the Book of Allah (God) and walks through its sanctuaries with a loving, humble heart, the greatest and widest gate of guidance opens before them: <strong>The Gate of Lights</strong>. For the <strong>Holy Quran is the Book of Allah (God), the gatherer of all lights</strong>. Within it shines the light of pure monotheism that dispels the darkness of polytheism and bewilderment; within it shines the light of knowledge that erases the darkness of ignorance and illusion; and within it shines the light of inner insight that reveals the path of salvation in this world and the Hereafter. There is no darkness that falls upon a human heart, no confusion that storms an intellect, and no constriction that weighs upon a chest, except that in the Book of Allah (God) there is a radiant light that dispels it and transforms its loneliness into intimacy and tranquility, as our Lord, Majestic is His Majesty, has declared: <strong>"There has come to you from Allah (God) a light and a clear Book, by which Allah (God) guides those who pursue His pleasure to the ways of peace and brings them out from darknesses into the light, by His permission, and guides them to a straight path."</strong> [Quran 5:15–16].</p>
+<p>Loving the Quran and being attached to it is not a fleeting emotion; it is life itself flowing through the spirit. For how could the servant not love the Speech of their Lord, who brought them into being from nothingness, bestowed upon them the blessing of existence, and sent down this clear Book out of mercy and guidance for them? Every verse in the Quran is a message of light from the Creator to His creation, and every chapter is a garden overflowing with life and serenity. Whoever loves the Quran sincerely and turns to it in recitation, reflection, and action, Allah (God) grants them a light by which they walk among people, a light in their heart, a light upon their face, a light in their grave, and a light running before them on the Day of Resurrection.</p>
+<p>As we record these words with the truest love and purest exposition, we guide all people toward this immense treasure placed right in their hands. We call upon them to <strong>hold fast to the Book of Allah (God) and cling to His firm rope</strong>, never trading the Speech of the Lord of the Worlds for the words of mortals or the illusions of the pretentious. Hold fast to the Quran, O seeker of truth, and make it the companion of your journey, the solace of your solitude, and the scale of your judgment; for it is the rope of Allah (God) extended from heaven to earth—whoever holds fast to it is saved, and whoever is guided by its lights will neither go astray in this world nor suffer misery in the Hereafter, confirming the words of our Prophet Muhammad, peace be upon him: <strong>"Rejoice! For one end of this Quran is in the Hand of Allah (God) and the other end is in your hands; so hold fast to it, for you will never go astray nor perish after it ever."</strong> (Reported by Al-Tabarani and authenticated by Al-Albani).</p>
+<p><strong>O Allah (God), make us among the People of the Quran—the people of Allah (God) and His chosen ones—and our descendants until the Day of Judgment. Ameen.</strong></p>
+
+<h2 id="conclusion">Conclusion: The Completion of Blessing Through Holding Fast to Pure Revelation</h2>
+<p class="verse">"This day I have perfected for you your religion and completed My favor upon you and have approved for you Islam as religion." [Quran 5:3]</p>
+<p>At the conclusion of this blessed book, the supreme truth shines forth in its clearest splendor: that the <strong>Holy Quran is the most complete Book from the Lord of the Worlds</strong>, that it is the Criterion, the Clear Exposition, and the Spring from which the drinker never thirsts, and that all truths are harvested from its sanctuary and from the guidance of the Noble Prophetic Sunnah like wholesome fruits from the trees of Paradise.</p>
+<p>We ask Allah (God), the All-Knowing, the All-Wise, who sent down this manifest light, to make us and our descendants among the People of the Quran who are the people of Allah (God) and His chosen ones, to grant us truthful reflection and upright action, and to make this book a beneficial light for His servants, sincere for His noble Countenance.</p>
+<p class="salawat">May Allah (God) send peace, blessings, and grace upon our master and Prophet Muhammad, upon his family, his companions, and all who follow in his footsteps, and all praise is due to Allah (God), Lord of the Worlds.</p>
+
+</div>
+</body>
+</html>

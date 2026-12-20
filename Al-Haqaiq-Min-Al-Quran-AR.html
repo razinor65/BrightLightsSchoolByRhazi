@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحقائق من القرآن والسُّنَّة تُقطف — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Amiri', Georgia, serif;
+    background-color: #f4f1ea;
+    color: #1a2234;
+    line-height: 2.05;
+    font-size: 20px;
+  }
+
+  #cover-toggle {
+    display: none;
+  }
+
+  .cover-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #0c214a 0%, #06122b 75%, #030a18 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  #cover-toggle:checked ~ .cover-overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 480px;
+    min-height: 530px;
+    background-color: #06122b;
+    border: 3px solid #d4af37;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 8px #06122b, inset 0 0 0 10px #f7dc81;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.35s ease;
+  }
+
+  .book-cover:hover {
+    transform: translateY(-4px);
+  }
+
+  .cover-basmala {
+    font-size: 23px;
+    color: #f7dc81;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 12px auto;
+  }
+
+  .cover-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #f7dc81;
+    line-height: 1.45;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    margin: 15px 0;
+  }
+
+  .cover-school {
+    font-size: 22px;
+    font-weight: 700;
+    color: #d4af37;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-hint {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    color: rgba(247, 220, 129, 0.72);
+    margin-top: 14px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    background-color: #06122b;
+    border-bottom: 2px solid #d4af37;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+
+  .top-bar-title {
+    color: #f7dc81;
+    font-weight: 700;
+    font-size: 19px;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-royal {
+    font-family: 'Tajawal', sans-serif;
+    background: transparent;
+    color: #f7dc81;
+    border: 1.5px solid #d4af37;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .btn-royal:hover {
+    background-color: #d4af37;
+    color: #06122b;
+    font-weight: 700;
+  }
+
+  .book-container {
+    max-width: 820px;
+    margin: 40px auto 70px;
+    background-color: #fdfbf7;
+    padding: 55px 65px;
+    border: 1px solid #e2d9c5;
+    box-shadow: 0 10px 35px rgba(6, 18, 43, 0.08);
+  }
+
+  .inner-basmala {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #06122b;
+    margin-bottom: 30px;
+  }
+
+  .dedication-section {
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #dfd5c0;
+  }
+
+  .dedication-section h2 {
+    font-size: 25px;
+    color: #06122b;
+    margin-bottom: 10px;
+  }
+
+  .toc-section {
+    background-color: #f7f3e9;
+    border-right: 4px solid #d4af37;
+    padding: 22px 28px;
+    margin-bottom: 38px;
+  }
+
+  .toc-section h3 {
+    font-size: 22px;
+    color: #06122b;
+    margin-bottom: 12px;
+  }
+
+  .toc-list {
+    list-style: none;
+  }
+
+  .toc-list li {
+    margin-bottom: 6px;
+  }
+
+  .toc-list a {
+    color: #06122b;
+    text-decoration: none;
+    font-size: 19px;
+    transition: color 0.2s;
+  }
+
+  .toc-list a:hover {
+    color: #9e7b18;
+    text-decoration: underline;
+  }
+
+  .chapter-section {
+    margin-bottom: 32px;
+  }
+
+  .chapter-section h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #06122b;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #e5dcc8;
+  }
+
+  p {
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .opening-statement {
+    font-size: 22px;
+    font-weight: 700;
+    color: #06122b;
+    margin-bottom: 20px;
+    line-height: 2.0;
+  }
+
+  .verse-inline {
+    color: #0b2559;
+    font-weight: 700;
+  }
+
+  .signature-footer {
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 2px solid #d4af37;
+    text-align: center;
+    font-weight: 700;
+    color: #06122b;
+    font-size: 21px;
+  }
+
+  @media (max-width: 768px) {
+    .book-container {
+      padding: 32px 24px;
+      margin: 20px 12px 50px;
+    }
+    .cover-title {
+      font-size: 30px;
+    }
+  }
+
+  @media print {
+    .cover-overlay, .top-bar {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+    }
+    .book-container {
+      box-shadow: none;
+      border: none;
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="cover-toggle">
+
+<div class="cover-overlay">
+  <label for="cover-toggle" class="book-cover" title="اضغط لفتح الكتاب">
+    <div>
+      <div class="cover-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="cover-divider"></div>
+    </div>
+
+    <div>
+      <h1 class="cover-title">الحقائق من القرآن والسُّنَّة تُقطف</h1>
+    </div>
+
+    <div>
+      <div class="cover-divider"></div>
+      <div class="cover-school">مدرسة الأنوار المشرقة غازي</div>
+      <div class="cover-hint">اضغط على الغلاف لفتح الكتاب</div>
+    </div>
+  </label>
+</div>
+
+<header class="top-bar">
+  <div class="top-bar-title">الحقائق من القرآن والسُّنَّة تُقطف</div>
+  <div class="top-actions">
+    <button class="btn-royal" onclick="window.print()">طباعة / PDF</button>
+    <label for="cover-toggle" class="btn-royal">إغلاق الغلاف</label>
+  </div>
+</header>
+
+<main class="book-container">
+  <div class="inner-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+  <section class="dedication-section" id="dedication">
+    <h2>إهداء</h2>
+    <p style="text-align: center;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+    على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب المبارك، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، ومفتاحاً يردّ القلوب العطشى إلى المشرب الصافي الذي لا يظمأ شاربه أبداً.</p>
+  </section>
+
+  <nav class="toc-section">
+    <h3>فهرس المحتويات</h3>
+    <ul class="toc-list">
+      <li><a href="#intro">المقدمة: المشرب الذي لا يظمأ شاربه أبداً</a></li>
+      <li><a href="#ch1">الباب الأول: القرآن بستان الحقائق وخزانتها المطلقة</a></li>
+      <li><a href="#ch2">الباب الثاني: قطاف الجنان وأذواق الأفهام</a></li>
+      <li><a href="#ch3">الباب الثالث: السُّنَّة الشريفة هي الثمرة العملية الأبهى</a></li>
+      <li><a href="#ch4">الباب الرابع: ثبوت القطاف وعين الكشف الشرعي</a></li>
+      <li><a href="#ch5">الباب الخامس: الكنز الجليل والمصبّ الذي نُخبر به العباد اليوم</a></li>
+      <li><a href="#conclusion">الخاتمة: تمام الارتواء من مشرب الوحي الصافي</a></li>
+    </ul>
+  </nav>
+
+  <section class="chapter-section" id="intro">
+    <h2>المقدمة: المشرب الذي لا يظمأ شاربه أبداً</h2>
+    <p class="opening-statement">إنّه القرآن أكمل كتابٍ من رب العالمين؛ إنّه الفرقان والبيان؛ إنّه المشرب شاربه لا يظمأ؛ إنّه الوحي مشرب النبي محمد عليه الصلاة والسلام ومن خطا خطوه.</p>
+    <p>الحمد لله الذي أنزل على عبده الكتاب ولم يجعل له عوجاً، وجعله فرقاناً وبياناً وهدىً ورحمةً للعالمين، والصلاة والسلام على سيدنا ونبينا محمد ﷺ، الذي كان خلقه القرآن، وعلى آله وصحبه ومن خطا خطوه فارتوى من هذا المشرب الصافي.</p>
+    <p>تُقدّم <strong>مدرسة الأنوار المشرقة غازي</strong> هذا الكتاب ليكون دعوةً صافيةً للعودة إلى النبع الأول والمشرب الأصفى. ففي زمنٍ كثرت فيه المشارب الكدرة، وتاهت فيه العقول بين أخبار البشر، وفلسفات الإحداث، وبدع الطرق التي ما أنزل الله بها من سلطان، يظل الإنسان يلهث خلف السراب فلا يزداد إلا عطشاً وحيرةً وانفصالاً عن ذاته.</p>
+    <p>أما من أقبل بصدقٍ وافتقارٍ على <strong>القرآن الكريم</strong>، فقد أقبل على <strong>أكمل كتابٍ من رب العالمين</strong>؛ كتابٌ يجمع بين <strong>الفرقان</strong> الذي يفصل بين الحق والباطل بلا التباس، وبين <strong>البيان</strong> الذي يكشف حقائق الأمور عاريةً كما هي. إنه المشرب العذب الذي من شرب منه بقلبٍ صادقٍ لم يظمأ بعده أبداً؛ لأنه الوحي مشرب النبي محمد عليه الصلاة والسلام ومن خطا خطوه، ومشرب <strong>«أهل القرآن»</strong> الذين هم <strong>«أهل النظرة والبيان»</strong> بالقرآن ينظرون.</p>
+  </section>
+
+  <section class="chapter-section" id="ch1">
+    <h2>الباب الأول: القرآن بستان الحقائق وخزانتها المطلقة</h2>
+    <p>إذا نظر العبد المرحوم بعين البصيرة إلى كتاب الله، أدرك أن القرآن ليس مجرد ألفاظٍ تُتلى باللسان أو كلامٍ يُعجب العوامّ حسن صوته، بل هو <strong>«بستان الحقائق»</strong> و<strong>«خزانة الحقائق المطلقة»</strong> التي نزل فيها علم مسبّب الأسباب محيطاً بالذرة وخزائن كل شيء. فبينما يركض العوامّ خلف ظنون الفلاسفة ومصطلحات المتكلفين يظنون أنهم يقطفون منها علماً، يقف أهل القرآن في رحاب الوحي الصافي ليروا الميزان الحاضر الحاكم الذي يُبصر به العبد حقائق الوجود بلا غبشٍ ولا وهم.</p>
+    <p>ومن بستان القرآن الكريم يقطف العبد أمهات الحقائق الكبرى التي تستقيم بها حياته؛ فيقطف <strong>حقيقة فضل الإيجاد</strong> الذي أخرجه من العدم إلى الوجود محض منّةٍ وكرم، ويقطف <strong>حقيقة الشكر المطلق</strong> الذي يملأ القلب بالرضا والحمد في كل نفس، ويقطف <strong>حقيقة أن القدرة ليست له</strong>، وأن الحول والقوة لله وحده لا شريك له. فإذا استقرت هذه الحقائق في صدر الإنسان، سقطت عن عينيه حُجب الغفلة، وتبيّن له زيف بحر الشبيه، وسقطت ثمار أشجار البدع من خرافات الأوهام والسراب، وانفتحت بصيرته لتشهد المنبع الوحيد للحقائق الثابتة والموازين العادلة، مصداقاً لقوله تعالى: <span class="verse-inline">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ وَيُبَشِّرُ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا كَبِيرًا﴾</span> [سورة الإسراء: 9].</p>
+  </section>
+
+  <section class="chapter-section" id="ch2">
+    <h2>الباب الثاني: قطاف الجنان وأذواق الأفهام</h2>
+    <p><strong>مِنَ القُرْآنِ أَخْبَارُ الحَقَائِقِ تُقْطَفُ كَالثِّمَارِ مِنْ أَشْجَارِ الجِنَانِ.</strong> ما أبدع هذا التصوير النوراني لتلقي كتاب الله! فأشجار الأوهام والجدل العقيم لا تُثمر إلا سراباً وظمأً يُتعب الروح ويُجفف القلب؛ أما <strong>أشجار القرآن</strong> فتُثمر فواكه العلم النافع وعصير الحكمة الصافية. إن آيات القرآن الكريم هي <strong>ثمارٌ دانيةٌ قطوفها، حلوةُ المذاق، سائغةٌ للشاربين</strong>؛ فكلما تدبر العبد آيةً بقلبٍ خاشعٍ وعقلٍ متجرد، قطف منها فاكهة يقينٍ وثبوتٍ تملأ ذاته بالأنوار وتعمّ كل ذرةٍ في كيانه.</p>
+    <p>وهذا القطاف القرآني المبارك هو <strong>«الجنة المعجّلة»</strong> في الدنيا قبل الآخرة؛ حيث يتذوق العبد فيه أسرار العبودية الخالصة لله وحده، ويدخل في مقام الإسلام والسلام الداخلي. وعندما يرتوي القلب — وهو إمام الجسد وملكه — من ثمار الجنان الشريفة الطاهرة، تخضع الجوارح كلها تلقائياً لطاعة الله دون تكلفٍ ولا تصنع؛ لأن صلاح الظاهر واستقامة السلوك إنما هما ثمرةٌ طبيعيةٌ لارتواء الباطن من مشرب الوحي الصافي.</p>
+  </section>
+
+  <section class="chapter-section" id="ch3">
+    <h2>الباب الثالث: السُّنَّة الشريفة هي الثمرة العملية الأبهى</h2>
+    <p>وحين يقطف السالك ثمار الحقائق من بستان القرآن الكريم، يجد أمامه مباشرةً <strong>السُّنَّة النبوية الشريفة</strong> بوصفها <strong>الثمرة العملية الأبهى</strong> التي قُطفت من أشجار جنان القرآن. فالسُّنَّة الشريفة ليست شيئاً بعيداً أو منفصلاً عن كتاب الله، بل هي النور العملي الخارج من عمق بديعه، كما وصفت أم المؤمنين عائشة رضي الله عنها نبيّنا محمداً ﷺ حين سُئلت عن خلقه فقالت: <strong>«كَانَ خُلُقُهُ الْقُرْآنَ»</strong> (رواه مسلم).</p>
+    <p>إن التكامل بين القرآن والسُّنَّة هو الذي يحفظ الدين نقياً صافياً كما أُنزل؛ فالقرآن يأمر بالتوحيد الخالص، والسُّنَّة تحمي جناب التوحيد بالتفصيل والبيان العملي وتُغلق أبواب الشرك والبدع؛ والقرآن يأمر بذكر الله وشكره، والسُّنَّة تُعلّمنا حقيقة الذكر والعبادة في السرّ والعلن وفي كل مجمع. ولذلك، فإن من أراد أن يتذوق فواكه الجنان حقاً، وأن يشرب من المشرب الذي شرب منه النبي محمد ﷺ وصحبه الكرام ومن خطا خطوه، فلا ممرّ له إلا عبر <strong>قطاف السُّنَّة الشريفة</strong> والاقتداء الصادق بهدي المعصوم ﷺ، الذي قال: <strong>«تَرَكْتُ فِيكُمْ أَمْرَيْنِ لَنْ تَضِلُّوا مَا تَمَسَّكْتُمْ بِهِمَا: كِتَابَ اللَّهِ وَسُنَّةَ نَبِيِّهِ»</strong>.</p>
+  </section>
+
+  <section class="chapter-section" id="ch4">
+    <h2>الباب الرابع: ثبوت القطاف وعين الكشف الشرعي</h2>
+    <p>ومن أعظم بركات الإقبال الصادق على القرآن والسُّنَّة أن الله يرفع عن بصيرة العبد حجاب الجهل والوهم، فيغدو من <strong>«أهل النظرة والبيان»</strong> و<strong>«أهل الذكر»</strong> الذين يقرأون الوجود كله باسم ربهم الذي خلق. فهؤلاء لا ينفصل عندهم ظاهر الكون عن باطنه، بل يرون كل ذرةٍ في السماوات والأرض آيةً ناطقةً بكمال المبدع سبحانه، فيستقيم نظرهم وتثبت خطواتهم في نقطة البيان.</p>
+    <p>وبهذا الكشف الشرعي الصافي، يصبح العبد غنياً بالافتقار إلى الله وحده؛ فلا يتعلّق قلبه بمخلوق، ولا يُرهقه التكالب على المظاهر الفانية. بل تراه يمشي في الأسواق وبين الناس بخلوته الصامتة وقلبه المعلّق بربه، يُسبّح في الملكوت وهو قائمٌ بواجباته في الحياة، قد أشرق نور الوحي في صدره فأبدل حيرته يقيناً وقلقه سكينةً وطمأنينة، مصداقاً لقوله تعالى: <span class="verse-inline">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</span> [سورة الرعد: 28].</p>
+  </section>
+
+  <section class="chapter-section" id="ch5">
+    <h2>الباب الخامس: الكنز الجليل والمصبّ الذي نُخبر به العباد اليوم</h2>
+    <p>إن خلاصة هذه الرحلة المباركة هي الكنز الجليل والمصبّ الذي نُخبر به العباد اليوم بلسانٍ عربيٍّ مبينٍ لا التواء فيه: أن النجاة والارتواء والسلام الداخلي كلها مجموعه في العودة الصادقة إلى <strong>مشرب الوحي الصافي (القرآن والسُّنَّة)</strong>. فكل طريقٍ لا يبدأ من كتاب الله وسنّة رسوله ﷺ فهو طريقٌ مسدود، وكل علمٍ لا يستضيء بنورهما فهو ظلمةٌ وتيه.</p>
+    <p>فيا من تبحث عن الحقيقة وسط ضجيج الآراء وتناقض الفلسفات، أقبل على كتاب ربك بقلبٍ مفتقرٍ متواضع، واقطف من أشجار جنانه ثمار التوحيد والشكر واليقين، واتبع خطى النبي محمد عليه الصلاة والسلام وصحبه الكرام؛ فإنك ستجد هناك المشرب الذي لا يظمأ شاربه أبداً، وستشهد بعين بصيرتك كيف تُقطف الحقائق صافيةً عذبةً من القرآن والسُّنَّة.</p>
+  </section>
+
+  <section class="chapter-section" id="conclusion">
+    <h2>الخاتمة: تمام الارتواء من مشرب الوحي الصافي</h2>
+    <p>في ختام هذا الكتاب المبارك، تتجلى الحقيقة في أبهى صورها: <strong>إنّه القرآن أكمل كتابٍ من رب العالمين؛ إنّه الفرقان والبيان؛ إنّه المشرب شاربه لا يظمأ؛ إنّه الوحي مشرب النبي محمد عليه الصلاة والسلام ومن خطا خطوه.</strong> ومنه ومن سنّة نبيه ﷺ تُقطف الحقائق كما تُقطف الثمار الدانية من أشجار الجنان، فتُحيي القلوب، وتُزكي النفوس، وتقود الإنسان إلى برّ الأمان والرضا عن الله رب العالمين.</p>
+    <p>نسأل الله العليم الحكيم، الذي أنزل القرآن نوراً وهدىً وفرقاناً، أن يرزقنا حسن تلاوته وتدبره والعمل به، وأن يجعل هذا الكتاب خالصاً لوجهه الكريم، نافعاً لعباده في كل مكان.</p>
+    <p><strong>وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه ومن خطا خطوه إلى يوم الدين، والحمد لله رب العالمين.</strong></p>
+  </section>
+
+  <footer class="signature-footer">
+    مدرسة الأنوار المشرقة غازي
+  </footer>
+</main>
+
+</body>
+</html>

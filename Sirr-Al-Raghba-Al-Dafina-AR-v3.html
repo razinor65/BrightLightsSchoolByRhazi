@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سرّ الرغبة الدفينة وحتمية القدر — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap');
+
+  :root {
+    --navy-deep: #06122b;
+    --navy-rich: #0a1b3f;
+    --gold-main: #d4af37;
+    --gold-light: #f7dc81;
+    --gold-dark: #a67c00;
+    --parchment: #fdfaf2;
+    --ink-main: #1b2432;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Amiri', Georgia, serif;
+    background-color: #040c1d;
+    color: var(--ink-main);
+    line-height: 2;
+    font-size: 19px;
+  }
+
+  /* Toggle mechanism */
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover View - Compact & Elegant */
+  .cover-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    background: radial-gradient(circle at center, #0d2149 0%, #040c1d 100%);
+  }
+
+  #book-toggle:checked ~ .cover-container {
+    display: none;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 480px;
+    min-height: 560px;
+    background-color: var(--navy-deep);
+    background-image: linear-gradient(160deg, #091a3e 0%, #06122b 60%, #030a18 100%);
+    border-radius: 6px 16px 16px 6px;
+    box-shadow: -12px 18px 40px rgba(0, 0, 0, 0.75), inset 6px 0 14px rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: -15px 24px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.25);
+  }
+
+  .cover-outer-border {
+    border: 2px solid var(--gold-main);
+    padding: 6px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px 12px 12px 4px;
+  }
+
+  .cover-inner-border {
+    border: 1px solid rgba(247, 220, 129, 0.55);
+    padding: 28px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .bismillah-cover {
+    color: var(--gold-light);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .cover-divider {
+    width: 140px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    margin: 12px auto;
+  }
+
+  .title-block {
+    margin: auto 0;
+    padding: 15px 0;
+  }
+
+  .book-title {
+    color: var(--gold-light);
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 10px;
+  }
+
+  .school-footer {
+    margin-top: 10px;
+  }
+
+  .school-name {
+    color: var(--gold-main);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .open-hint {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: rgba(247, 220, 129, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 3px 14px;
+    border-radius: 20px;
+  }
+
+  /* Interior Reader View */
+  .book-interior {
+    display: none;
+    background-color: var(--parchment);
+    min-height: 100vh;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--navy-deep);
+    border-bottom: 2px solid var(--gold-main);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .top-bar-title {
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-royal {
+    background-color: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold-main);
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-royal:hover {
+    background-color: var(--gold-main);
+    color: var(--navy-deep);
+    font-weight: 700;
+  }
+
+  .page-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 28px 70px;
+    background-color: #ffffff;
+    box-shadow: 0 0 30px rgba(6, 18, 43, 0.06);
+  }
+
+  .interior-bismillah {
+    text-align: center;
+    color: var(--navy-deep);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .dedication-section {
+    text-align: center;
+    padding: 22px 26px;
+    margin-bottom: 30px;
+    background-color: #faf6eb;
+    border-right: 3px solid var(--gold-main);
+    border-left: 3px solid var(--gold-main);
+    border-radius: 4px;
+  }
+
+  .dedication-section h2 {
+    color: var(--navy-deep);
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+
+  .toc-section {
+    margin-bottom: 35px;
+    padding: 18px 24px;
+    background-color: #f8f9fc;
+    border-top: 2px solid var(--navy-deep);
+    border-bottom: 2px solid var(--navy-deep);
+  }
+
+  .toc-section h2 {
+    color: var(--navy-deep);
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .toc-list a {
+    color: var(--navy-rich);
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 8px;
+    border-bottom: 1px dashed rgba(6, 18, 43, 0.15);
+  }
+
+  .toc-list a:hover {
+    color: var(--gold-dark);
+    background-color: rgba(212, 175, 55, 0.08);
+  }
+
+  /* Flowing Continuous Chapters - No Boxes, Tight Seamless Spacing */
+  .chapter-flow {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  .chapter-flow:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .chapter-title {
+    color: var(--navy-deep);
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-right: 12px;
+    border-right: 4px solid var(--gold-main);
+  }
+
+  p {
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+
+  .opening-wisdom {
+    background-color: #faf6eb;
+    border-right: 4px solid var(--gold-main);
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-weight: 700;
+    color: var(--navy-deep);
+    font-size: 1.15rem;
+  }
+
+  .quran-verse {
+    text-align: center;
+    color: var(--navy-deep);
+    font-weight: 700;
+    font-size: 1.12rem;
+    margin: 16px 0;
+    padding: 8px 14px;
+    background-color: rgba(212, 175, 55, 0.08);
+    border-radius: 4px;
+  }
+
+  .salawat-end {
+    text-align: center;
+    font-weight: 700;
+    color: var(--navy-deep);
+    font-size: 1.2rem;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212, 175, 55, 0.45);
+  }
+
+  @media print {
+    .top-bar, .open-hint {
+      display: none !important;
+    }
+    .cover-container {
+      display: flex !important;
+      page-break-after: always;
+      min-height: auto;
+      background: none;
+      padding: 0;
+    }
+    .book-cover {
+      max-width: 100%;
+      min-height: 92vh;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .book-interior {
+      display: block !important;
+      background: #fff;
+    }
+    .page-wrapper {
+      box-shadow: none;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Cover View -->
+<div class="cover-container">
+  <label for="book-toggle" class="book-cover" title="اضغط لفتح الكتاب">
+    <div class="cover-outer-border">
+      <div class="cover-inner-border">
+        <div>
+          <div class="bismillah-cover">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="cover-divider"></div>
+        </div>
+
+        <div class="title-block">
+          <h1 class="book-title">سرّ الرغبة الدفينة وحتمية القدر</h1>
+        </div>
+
+        <div class="school-footer">
+          <div class="cover-divider"></div>
+          <div class="school-name">مدرسة الأنوار المشرقة غازي</div>
+          <div class="open-hint">اضغط لفتح الكتاب</div>
+        </div>
+      </div>
+    </div>
+  </label>
+</div>
+
+<!-- Interior Book View -->
+<div class="book-interior">
+  <div class="top-bar">
+    <div class="top-bar-title">سرّ الرغبة الدفينة وحتمية القدر — مدرسة الأنوار المشرقة غازي</div>
+    <div class="top-bar-actions">
+      <button class="btn-royal" onclick="window.print()">طباعة / حفظ PDF</button>
+      <label for="book-toggle" class="btn-royal">إغلاق الغلاف</label>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="interior-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+    <section class="dedication-section" id="dedication">
+      <h2>إهداء</h2>
+      <p style="text-align: center; margin-bottom: 0;">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+        على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب المبارك، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، ونوراً يكشف سرّ السريرة وحكمة القدر لكل قلبٍ يطلب الحق واليقين.
+      </p>
+    </section>
+
+    <nav class="toc-section">
+      <h2>فهرس المحتويات</h2>
+      <ul class="toc-list">
+        <li><a href="#intro"><span>المقدمة: الغوص تحت سطح البحر</span><span>✦</span></a></li>
+        <li><a href="#ch1"><span>الباب الأول: السريرة والمغناطيس الباطني (سر الرغبة الدفينة)</span><span>✦</span></a></li>
+        <li><a href="#ch2"><span>الباب الثاني: القدر الحاتم وتدبير الحكيم الرحيم</span><span>✦</span></a></li>
+        <li><a href="#ch3"><span>الباب الثالث: التمازج الدقيق بين السريرة والقدر</span><span>✦</span></a></li>
+        <li><a href="#ch4"><span>الباب الرابع: تزكية السريرة والوقوف في نقطة البيان</span><span>✦</span></a></li>
+        <li><a href="#ch5"><span>الباب الخامس: ثمرات هذا الفهم — سكينة الثبوت وخدمة الأسباب</span><span>✦</span></a></li>
+        <li><a href="#conclusion"><span>الخاتمة: سلام السريرة ورضا القدر</span><span>✦</span></a></li>
+      </ul>
+    </nav>
+
+    <article class="chapter-flow" id="intro">
+      <h2 class="chapter-title">المقدمة: الغوص تحت سطح البحر</h2>
+      <div class="opening-wisdom">
+        «لكل إنسانٍ رغبةٌ باطنيةٌ تُحرّكه وتوجّهه؛ ذلك هو سرّ الرغبة الدفينة. فكلٌّ يسير وفق سريرته، والقدرُ حاتمٌ نافذٌ لا محالة؛ وهو سرٌّ دقيقٌ يستغربه معظم العوامّ.»
+      </div>
+      <p>الحمد لله الذي يعلم السرّ وأخفى، ويدبّر الأمر بحكمته البالغة، ويسوق مقاديره بلطفٍ وعدلٍ ورحمة، والصلاة والسلام على رسوله المصطفى ﷺ، الذي علّم الأمة أن مدار القبول والنجاة على صلاح النية والسريرة، وأن ما أصاب العبد لم يكن ليخطئه وما أخطأه لم يكن ليصيبه.</p>
+      <p>تُقدّم <strong>مدرسة الأنوار المشرقة غازي</strong> هذا الكتاب — <strong>«سرّ الرغبة الدفينة وحتمية القدر»</strong> — ليأخذ القارئ في رحلةٍ تأمليةٍ هادئة تحت سطح الحياة اليومية. فمعظم الناس يعيشون على <strong>سطح البحر</strong>؛ يراقبون الأمواج الظاهرة، وينشغلون بالأسباب المادية وحدها، فيظنون أن الحياة مجرد صراعٍ بين رغبات البشر وتقلبات الحظوظ. ولذلك، حين يسمعون حديثاً عن <strong>سرّ الرغبة الدفينة</strong> وعن <strong>حتمية القدر</strong> في آنٍ واحد، يستغربون ذلك ويظنونه لغزاً متناقضاً يصعب الجمع بين طرفيه.</p>
+      <p>فمن الناس من يظن أنه يملك زمام نفسه بالكامل، فيركض في الدنيا بقلقٍ وتوتر وكأن الكون كله معلقٌ بتدبيره الشخصي؛ حتى إذا خالفت النتائج توقعاته أصابه اليأس والانكسار. وعلى النقيض منه، يقف من يظن أن حتمية القدر تعني إكراه الإنسان وسلبه إرادته، فيستسلم للكسل أو الاعتراض. غير أن الغوص الهادئ إلى قاع الحقيقة يكشف لنا مشهداً آخر في غاية الجمال والاتزان؛ مشهداً يتعانق فيه صدق <strong>السريرة</strong> مع عدل ولطف <strong>القدر الحاتم</strong> دون أدنى تناقض.</p>
+    </article>
+
+    <article class="chapter-flow" id="ch1">
+      <h2 class="chapter-title">الباب الأول: السريرة والمغناطيس الباطني (سر الرغبة الدفينة)</h2>
+      <p>إذا تأملت في حركة البشر في هذه الحياة، وجدت أن لكل إنسانٍ ظاهراً يراه الناس، وباطناً خفياً لا يطلع عليه إلا الله. هذا الباطن هو <strong>السريرة</strong>، وهو <strong>سرّ الرغبة الدفينة</strong> التي تسكن أعماق النفس وتوجّه بوصلة الإنسان في كل خطوةٍ يخطوها. قد يُجيد الإنسان تزيين كلامه أمام الناس، وقد يُحسن ترتيب مظهره وأعماله في العلن، ولكن المحرك الحقيقي الذي يقوده في الخفاء هو تلك الرغبة الدفينة المستقرة في قرارة قلبه؛ فهي معدنه العاري وحقيقته التي لا تقبل التزييف.</p>
+      <p>إن السريرة تعمل في حياة الإنسان عمل <strong>المغناطيس الباطني</strong>؛ فهي تجذب إليه من الأفكار والمواقف والأشخاص ما يُشاكلها ويوافق طبيعتها. ولذلك لخّص النبي ﷺ ميزان الأعمال والمصائر كله في قاعدةٍ جامعةٍ فقال: <strong>«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»</strong>. فالنية والسريرة ليستا مجرد فكرةٍ عابرةٍ تخطر بالبال، بل هما الأساس الذي يُبنى عليه سير الإنسان ومآله في الدنيا والآخرة.</p>
+      <p>ومن تأمل في أحوال الناس رأى كيف تصنع السريرة الفارق العظيم بين مصيرٍ ومصير. فالإنسان الذي انطوت سريرته على <strong>طلب الحق والصفاء والقرب من الله</strong>، تجد رغبته الدفينة تقوده بلطفٍ وعنايةٍ إلهيةٍ إلى <strong>«العسل المصفّى»</strong> من الفهم الصحيح، والهداية، والسكينة؛ حتى لو كان قليل الحيلة أو واجهته عقبات الطريق، فإن صدق سريرته يفتح له من أبواب التوفيق ما لم يكن في حسبانه. وفي المقابل، فإن من كانت سريرته مائلةً إلى الكِبْر أو الهوى أو حبّ الدنيا المجرد، فإن مغناطيسه الباطني يصرفه عن نور الحق مهما كثرت أمامه الآيات والمواعظ، ويجذبه إلى الحُجب والأوهام التي توافق ما أسرّه في نفسه.</p>
+      <p>وإذا أراد الإنسان أن يكتشف حقيقة سريرته الدفينة دون خداعٍ للنفس، فليراقب قلبه في ثلاث لحظاتٍ كاشفة: في <strong>لحظة الخلوة</strong> حين تغيب أعين الناس، أين يستقر فكره وإلى أي شيءٍ يحنّ؟ وفي <strong>لحظة العاصفة</strong> حين تشتد الكروب وتسقط القشور الخارجية، عمّاذا يبحث قلبه وبمن يستغيث؟ وعند <strong>سماع الحق الواضح</strong>، هل ينشرح صدره للتسليم له أم يبحث عن ذريعةٍ للالتفاف عليه؟ في هذه اللحظات تتجلى السريرة على حقيقتها، ويعرف الإنسان الاتجاه الذي يُحرّكه من الداخل.</p>
+    </article>
+
+    <article class="chapter-flow" id="ch2">
+      <h2 class="chapter-title">الباب الثاني: القدر الحاتم وتدبير الحكيم الرحيم</h2>
+      <p>حين يغوص الإنسان أعمق بعد اكتشاف سريرته، يجد نفسه وجهاً لوجه أمام الحقيقة الكبرى في هذا الوجود، وهي <strong>هيمنة القدر الحاتم</strong>؛ فالقدرُ نافذٌ لا محالة، سبق به علم الله الأزلي، وجرى به القلم، وأحاط بكل ذرةٍ في السماوات والأرض. فلا تتحرك ورقةٌ في شجرة، ولا تخطر خالجةٌ في صدر، ولا يقع عطاءٌ أو منعٌ إلا بتقديرٍ محكمٍ من الله رب العالمين.</p>
+      <div class="quran-verse">﴿إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾ [سورة القمر: 49]<br>﴿مَا أَصَابَ مِن مُّصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنفُسِكُمْ إِلَّا فِي كِتَابٍ مِّن قَبْلِ أَن نَّبْرَأَهَا ۚ إِنَّ ذَٰلِكَ عَلَى اللَّهِ يَسِيرٌ﴾ [سورة الحديد: 22]</div>
+      <p>غير أن جمال الإيمان وصفاء البصيرة يقتضيان ألا ننظر إلى حتمية القدر كقانونٍ جامدٍ صامت، بل نراها في نور أسماء الله الحسنى: <strong>القدر الحاتم وتدبير الحكيم الرحيم</strong>. فالله الذي قدّر المقادير هو <strong>الحكيم</strong> الذي يضع كل شيءٍ في موضعه الدقيق دون عبثٍ أو عشوائية، وهو <strong>الرحيم</strong> الذي يسوق الأقدار لعباده بلطفٍ خفيٍّ يحمل في طياته التربية والرحمة وإن خفيت حكمته في البداية عن أنظار البشر.</p>
+      <p>وهنا تتكشف لنا واحدةٌ من أبدع سنن الله في خلقه: وهي أن <strong>القدر الحاتم يسوق الإنسان بلطفٍ من خلال رغبته وسريرته</strong>. فالله سبحانه لا يُكره العبد إكراهاً قسرياً يُناقض عدله، بل يُيسّر كل إنسانٍ لما خُلق له <strong>بناءً على ما علمه في سريرته ورغبته الدفينة</strong>. وهذه الحقيقة هي التي قررها القرآن الكريم في أوضح بيانٍ حين قال سبحانه:</p>
+      <div class="quran-verse">﴿فَأَمَّا مَنْ أَعْطَىٰ وَاتَّقَىٰ ۝ وَصَدَّقَ بِالْحُسْنَىٰ ۝ فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ ۝ وَأَمَّا مَن بَخِلَ وَاسْتَغْنَىٰ ۝ وَكَذَّبَ بِالْحُسْنَىٰ ۝ فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ﴾ [سورة الليل: 5 - 10]</div>
+      <p>فتيسير القدر للعبد إلى اليسرى أو إلى العسرى إنما هو ثمرةٌ عادلةٌ لما اختارته سريرته وأضمرته نفسه.</p>
+    </article>
+
+    <article class="chapter-flow" id="ch3">
+      <h2 class="chapter-title">الباب الثالث: التمازج الدقيق بين السريرة والقدر</h2>
+      <p>في هذا الموضع ينحلّ اللغز الذي طالما استغربه العوامّ وحارت فيه العقول السطحية؛ إذ كيف يكون للإنسان إرادةٌ باطنيةٌ يُحاسب عليها، وفي الوقت نفسه يكون القدر حاتماً سابقاً لا يتبدل؟ إن النظر بعين البصيرة يكشف لنا <strong>التمازج الدقيق</strong> بين السريرة والقدر، حيث لا يطغى أحدهما على الآخر ولا ينفيه، بل يتكاملان في نظامٍ ربانيٍّ بديع.</p>
+      <p>فالله سبحانه، بعلمه الأزلي المحيط الذي لا يغيب عنه مثقال ذرة، علم قبل أن يخلق الخلق ما ستختاره كل نفسٍ في سريرتها لو خُيّرت، وعلم صدق الصادقين وإعراض المعرضين. فكتب سبحانه في اللوح المحفوظ قدراً حاتماً يتطابق تمام التطابق بعدلٍ مطلقٍ مع ما ستختاره سريرة كل إنسان. وبذلك، حين يسير الإنسان في حياته وفق رغبته الباطنية، فإنه يمشي بملء اختياره الباطني، وفي اللحظة ذاتها يُنفّذ القدر الذي سبق به علم الله الحكيم الرحيم.</p>
+      <div class="quran-verse">﴿إِن يَعْلَمِ اللَّهُ فِي قُلُوبِكُمْ خَيْرًا يُؤْتِكُمْ خَيْرًا﴾ [سورة الأنفال: 70]</div>
+      <p>فانظر إلى هذا الترتيب الرباني اللطيف: البداية تكون من قلبك وسريرتك بأن تزرع فيها الخير والصدق والإقبال على الله؛ فإذا علم الله في سريرتك هذا الخير، تكفّل قدرُه الحاتم بتيسير الأسباب، وفتح الأبواب المغلقة، وسوق الخير إليك من حيث لا تحتسب، حتى يوصلك إلى <strong>«العسل المصفّى»</strong> من الفهم واليقين والطمأنينة.</p>
+    </article>
+
+    <article class="chapter-flow" id="ch4">
+      <h2 class="chapter-title">الباب الرابع: تزكية السريرة والوقوف في نقطة البيان</h2>
+      <p>إذا أيقن الإنسان أن سريرته هي المغناطيس الذي يجذب إليه أقداره، وأن القدر الحاتم إنما يسوقه بلطفٍ وعدلٍ بناءً على ما استقرّ في باطنه، أدرك حينها أن أعظم عملٍ يستطيع القيام به في هذه الحياة هو <strong>تزكية سريرته وتطهير رغبته الدفينة</strong>. فبدلاً من أن يُنفق المرء عمره كله في تجميل ظاهره أمام الناس أو محاولة التحكم في مجريات الأحداث الخارجية، يلتفت بصدقٍ إلى قرارة نفسه ليُصلح البذرة التي ينبت منها كل شيء.</p>
+      <p>وتبدأ تزكية السريرة حين يُراجع الإنسان رغباته الدفينة ويُسائل قلبه بهدوءٍ وصراحة: ما الذي أريده حقاً من وراء سعيي وكلامي وعلمي؟ فكل رغبةٍ تتعلق بالمخلوقين أو بالمظاهر الفانية تظل قاصرةً مُتعِبةً لصاحبها؛ أما حين يُطهّر العبد سريرته ليجعل <strong>رغبته الدفينة هي الله وحده</strong>، ورضاه، ومعرفته، والوقوف بصدقٍ على بابه، فإن بوصلة حياته تستقيم استقامةً تامة. عند تلك اللحظة تتبدل وجهة المغناطيس الباطني، فيبدأ القلب بالانجذاب نحو النور والحق والسكينة أينما كان.</p>
+      <p>وهنا يبلغ العبد مقاماً رفيعاً تُسمّيه <strong>مدرسة الأنوار المشرقة غازي</strong>: <strong>الوقوف في نقطة البيان</strong>. وهي النقطة التي يلتقي فيها صفاء العقل المدرك مع طمأنينة القلب المؤمن، فيرى الإنسان المشهد الوجودي كله في وحدةٍ متكاملةٍ لا انفصال فيها بين ظاهرٍ وباطن. في هذه النقطة المباركة، يجمع العبد بين أمرين يظنهما الغافل متناقضين: فهو يبذل غاية وسعه في <strong>تطهير سريرته والأخذ بالأسباب المشروعة</strong> بكل جدٍّ وإتقان، وفي اللحظة ذاتها <strong>يُسلّم قياده مستكيناً منكسراً للقدر الحاتم</strong>، معلناً بلسان حاله ومقاله: <em>«يا رب، القدرة ليست لي، والحول والقوة لك وحدك»</em>.</p>
+      <p>إن هذا الانكسار الصادق أمام باب الله ليس ضعفاً ولا عجزاً، بل هو قمة القوة والحرية؛ لأنه يُحرّر الإنسان من وهم ادّعاء الألوهية والتدبير المستقل، ويضعه في مقامه الصحيح كعبدٍ مفتقرٍ يرعاه <strong>الحكيم الرحيم</strong>. فإذا اجتمعت في الإنسان سريرةٌ طاهرةٌ تطلب وجه الله، ونفسٌ منكسرةٌ تُفوّض الأمر إلى قدره، فقد نزل في حصن الأمان الذي لا تقتحمه رياح القلق ولا عواصف الحيرة.</p>
+    </article>
+
+    <article class="chapter-flow" id="ch5">
+      <h2 class="chapter-title">الباب الخامس: ثمرات هذا الفهم — سكينة الثبوت وخدمة الأسباب</h2>
+      <p>حين يستقر هذا العلم في قلب الإنسان ويمتزج بوجدانه، تتحول حياته اليومية تحولاً جذرياً، وتُثمر في نفسه ثمراتٍ يانعةً يلمس أثرها في كل نفسٍ يتنفسه. وأولى هذه الثمرات هي <strong>انقطاع داء القلق والتكالب على الدنيا</strong>؛ ذلك الداء الذي يُمزّق قلوب العوامّ لأنهم يظنون أن أرزاقهم ومصائرهم معلّقةٌ بمكرهم أو بصراعهم مع الخلق. أما من عرف سرّ الرغبة الدفينة وحتمية القدر، فإنه يعمل في الدنيا بهدوءٍ واتزان، عالماً أن ما قُدّر له سيأتيه على ضعفه، وما لم يُقدّر له لن يناله بقوته، وأن الله يُؤتي كل سريرةٍ ما يليق بصدقها.</p>
+      <p>ومن ثمرات هذا اليقين أيضاً أن <strong>أسباب العصر ونعمه تتحول إلى خادمٍ مطيعٍ للعبد المطمئن</strong> بدلاً من أن تكون سيدةً تستعبده وتُشتت قلبه. فالإنسان المتصل بربه في نقطة البيان ينظر إلى كل ما سخّره الله في الأرض من علومٍ وتقنياتٍ وأرزاقٍ نظرةَ البصيرة والشكر؛ فيستعملها لعمارة الأرض ونفع الناس وتيسير سبل الخير، بينما قلبه معلقٌ بمُسبّب الأسباب سبحانه. وهكذا يسير في هذه الحياة بخطىً واثقةٍ هادئة، تخدمه الأسباب في الظاهر، ويقوده قدر <strong>الحكيم الرحيم</strong> بلطفٍ خفيٍّ في الباطن نحو المنتهى الأجمل.</p>
+      <p>وبهذا الفهم العميق يتغير تعامل الإنسان مع الخلق أجمعين؛ فلا يحقد على أحدٍ لنعمةٍ آتاه الله إياها، ولا ييأس من هداية إنسانٍ ما دام باب تطهير السريرة مفتوحاً، بل يعامل الناس بالرحمة والعدل والنصيحة الصادقة، تاركاً الحساب وتقدير المصائر للذي يعلم السرّ وأخفى. فتغدو حياته كلها سلسلةً متصلةً من السكينة، والرضا، والشكر المطلق على نعمة الوجود والهداية.</p>
+    </article>
+
+    <article class="chapter-flow" id="conclusion">
+      <h2 class="chapter-title">الخاتمة: سلام السريرة ورضا القدر</h2>
+      <div class="quran-verse">﴿يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾ [سورة الشعراء: 88 - 89]</div>
+      <p>في ختام هذه الرحلة الغائصة تحت سطح البحر، تتجلى أمامنا الحقيقة الجامعة التي ينبني عليها هذا الكتاب كله: إن مفتاح السعادة والنجاة في الدنيا والآخرة يكمن في التقاء أمرين عظيمين: <strong>سريرةٌ صافيةٌ تطلب الحق ووجه الله</strong>، و<strong>تسليمٌ مطمئنٌّ للقدر الحاتم وتدبير الحكيم الرحيم</strong>.</p>
+      <p>فما غاب هذا السرّ عن معظم العوامّ إلا لأنهم اكتفوا بالنظر إلى السطح، فغفلوا عن إصلاح سرائرهم، ونازعوا الأقدار بقلقهم واعتراضهم. أما أنت، وقد وقفت في <strong>نقطة البيان</strong>، فقد عرفت أن سريرتك هي بوصلتك، وأن رغبتك الدفينة هي الرسالة الصامتة التي ترفعها كل لحظةٍ إلى ربك؛ فإذا طهّرتها وصدقت فيها، تكفّل قدر الله الحاتم بتيسيرك لليسرى، وساقك بلطفه إلى «العسل المصفّى» من العلم المبارك، والسكينة الدائمة، والرضا عن الله رب العالمين.</p>
+      <p>نسأل الله العليم الحكيم، الذي يعلم خائنة الأعين وما تُخفي الصدور، أن يُطهر سرائرنا، ويُصلح نوايانا، ويرزقنا حسن التسليم لقدره، وأن يجعل هذا الكتاب نوراً نافعاً لعباده، وخالصاً لوجهه الكريم.</p>
+      <div class="salawat-end">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</div>
+    </article>
+  </div>
+</div>
+
+</body>
+</html>

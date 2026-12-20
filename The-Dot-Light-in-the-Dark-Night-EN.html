@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dot Light in the Dark Night — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --blue-deep: #06122b;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Times, serif;
+    background: #06122b;
+    color: var(--text-ink);
+    line-height: 1.82;
+    min-height: 100vh;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px; background: #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .book-cover {
+    width: 100%; max-width: 440px; min-height: 560px;
+    background: #06122b;
+    border: 3px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.8), inset 0 0 28px rgba(212,175,55,0.2);
+    cursor: pointer; text-align: center; user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+  .cover-inner {
+    border: 1.5px solid rgba(212,175,55,0.75);
+    border-radius: 11px;
+    padding: 28px 20px;
+    min-height: 524px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover-basmala { color: var(--gold-bright); font-size: 1.05rem; font-weight: bold; line-height: 1.45; }
+  .dot-ornament {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, var(--gold-bright) 45%, var(--gold-primary) 100%);
+    box-shadow: 0 0 18px 6px rgba(247,220,129,0.55);
+    margin: 14px auto;
+  }
+  .gold-line {
+    width: 72%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 12px auto;
+  }
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 2.15rem;
+    font-weight: bold;
+    line-height: 1.3;
+    margin: 10px 0;
+  }
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  .open-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #06122b;
+    font-weight: bold;
+    font-size: 1.02rem;
+    padding: 9px 24px;
+    border-radius: 25px;
+    margin-top: 18px;
+  }
+  .book-content { display: none; background-color: var(--ivory-paper); min-height: 100vh; }
+  #book-toggle:checked ~ .book-content { display: block; }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #06122b; border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  }
+  .bar-btn {
+    color: var(--gold-bright); text-decoration: none; font-size: 0.88rem;
+    padding: 5px 11px; border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .bar-btn:hover { background: var(--gold-primary); color: #06122b; font-weight: bold; }
+  .bar-btn-cover { background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #06122b; font-weight: bold; }
+  .reader-body { max-width: 840px; margin: 0 auto; padding: 32px 22px 70px; }
+  .book-banner {
+    text-align: center; padding: 26px 20px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-bottom: 28px;
+  }
+  .book-banner .basmala { font-size: 1.2rem; margin-bottom: 8px; }
+  .book-banner h1 { font-size: 2.25rem; margin: 6px 0; }
+  .book-banner .school { font-size: 1.2rem; color: var(--gold-primary); }
+  .card {
+    background: #ffffff; border: 1px solid #e5dcc5;
+    border-left: 5px solid #06122b; border-radius: 10px;
+    padding: 26px 24px; margin-bottom: 26px;
+  }
+  .dedication-box { background: var(--ivory-card); border: 1.5px solid var(--gold-primary); text-align: center; }
+  .dedication-basmala { font-size: 1.2rem; font-weight: bold; color: #06122b; margin-bottom: 10px; }
+  .toc-box { background: var(--ivory-card); border-left: 5px solid var(--gold-primary); }
+  .toc-list { list-style: none; margin-top: 12px; margin-left: 0; }
+  .toc-list li { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #d5cab0; }
+  .toc-list a { color: #06122b; text-decoration: none; font-size: 1.08rem; font-weight: bold; }
+  h2.sec-title { color: #06122b; font-size: 1.55rem; border-bottom: 2px solid var(--gold-primary); padding-bottom: 8px; margin-bottom: 18px; }
+  h3.sub-title { color: #14336b; font-size: 1.25rem; margin-top: 20px; margin-bottom: 8px; }
+  p { font-size: 1.12rem; margin-bottom: 14px; text-align: justify; }
+  ul { margin: 10px 0 16px 26px; font-size: 1.1rem; }
+  li { margin-bottom: 8px; }
+  .ayah {
+    background: #f9f5e8; border-left: 4px solid var(--gold-primary);
+    border-right: 1px solid #eadfb9; border-top: 1px solid #eadfb9; border-bottom: 1px solid #eadfb9;
+    padding: 15px 18px; margin: 18px 0; border-radius: 8px;
+    font-size: 1.16rem; color: #06122b; font-weight: bold; text-align: center; font-style: italic;
+  }
+  .ayah-ref { display: block; font-size: 0.94rem; color: var(--gold-dark); margin-top: 5px; font-weight: normal; font-style: normal; }
+  .wisdom {
+    background: #06122b; color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary); border-radius: 10px;
+    padding: 16px 20px; margin: 20px 0; text-align: center;
+    font-size: 1.18rem; font-weight: bold;
+  }
+  .salawat-footer {
+    text-align: center; padding: 22px 18px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-top: 30px; font-size: 1.15rem; font-weight: bold;
+  }
+  @media print {
+    .cover-wrapper, .sticky-bar { display: none !important; }
+    .book-content { display: block !important; }
+    body { background: #ffffff; }
+  }
+</style>
+<script>
+  function toggleBook(open) {
+    document.getElementById('book-toggle').checked = open;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" onclick="toggleBook(true)">
+    <div class="cover-inner">
+      <div>
+        <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+        <div class="dot-ornament"></div>
+        <div class="gold-line"></div>
+      </div>
+      <div>
+        <h1 class="cover-title">The Dot Light in the Dark Night</h1>
+        <div class="gold-line"></div>
+        <div class="cover-school">Bright Lights School Rhazi</div>
+      </div>
+      <div>
+        <span class="open-pill">Click on the Book to Open</span>
+      </div>
+    </div>
+  </label>
+</div>
+
+<div class="book-content">
+  <nav class="sticky-bar">
+    <label for="book-toggle" class="bar-btn bar-btn-cover" onclick="toggleBook(false)">Back to Cover</label>
+    <a href="#toc" class="bar-btn">Contents</a>
+    <a href="#sec-0" class="bar-btn">Introduction</a>
+<a href="#sec-1" class="bar-btn">Chapter I</a>
+<a href="#sec-2" class="bar-btn">Chapter II</a>
+<a href="#sec-3" class="bar-btn">Chapter III</a>
+<a href="#sec-4" class="bar-btn">Chapter IV</a>
+<a href="#sec-5" class="bar-btn">Chapter V</a>
+<a href="#sec-6" class="bar-btn">Conclusion</a>
+
+    <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+  </nav>
+
+  <div class="reader-body">
+    <div class="book-banner">
+      <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <h1>The Dot Light in the Dark Night</h1>
+      <div class="school">Bright Lights School Rhazi</div>
+    </div>
+
+    <section class="card dedication-box">
+      <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+      <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a dot of light by which He guides every bewildered soul amid the darkness of this age unto His straight path.</p>
+    </section>
+
+    <section id="toc" class="card toc-box">
+      <h2 class="sec-title">Table of Contents</h2>
+      <ul class="toc-list"><li><a href="#sec-0">Introduction: When Darkness Thickens, a Single Dot of Light Suffices</a></li>
+<li><a href="#sec-1">Chapter I: Anatomy of the Dark Night in Human Reality</a></li>
+<li><a href="#sec-2">Chapter II: The Reality of the Dot Light and Its Divine Source</a></li>
+<li><a href="#sec-3">Chapter III: Focusing Inner Insight Upon the Dot Light to Dispel Bewilderment</a></li>
+<li><a href="#sec-4">Chapter IV: Walking Through the Night of Life by the Guidance of the Dot Light</a></li>
+<li><a href="#sec-5">Chapter V: From the Dot Light to the Dawn of Certainty and Service to Humanity</a></li>
+<li><a href="#sec-6">Conclusion: The Secret of the Title and Essence of the Message</a></li>
+</ul>
+    </section>
+
+    <section id="sec-0" class="card"><h2 class="sec-title">Introduction: When Darkness Thickens, a Single Dot of Light Suffices</h2>
+    <div class="ayah">“Allah (God) is the Light of the heavens and the earth. The example of His light is like a niche within which is a lamp.”<span class="ayah-ref">[Surah An-Nur: 35]</span></div>
+    <p>All praise is due to Allah (God), who brings whom He wills of His servants out from darknesses into the light, and made pure revelation a guidance and clear insight for all worlds; and may peace and blessings be upon His Chosen Messenger ﷺ, the illuminating lamp whom Allah (God) sent as a mercy to humanity to dispel the darknesses of ignorance, illusion, and wandering.</p>
+    <p>Having established in the Four Pillars of <strong>Bright Lights School Rhazi</strong> the holistic structure of the human being—<strong>The Blessed Reading</strong>, <strong>The Soul</strong>, <strong>The Heart</strong>, and <strong>The Essence</strong>—we now step forward into a new phase of guidance, addressing the human being directly amid the trials and realities of life through: <strong>“The Dot Light in the Dark Night.”</strong></p>
+    <h3 class="sub-title">Why “A Dot of Light” in “A Dark Night”?</h3>
+    <p>Because no matter how dense and overwhelming darkness becomes, it is never an independent substance in itself—it is merely the <strong>absence of light</strong>. Therefore, to banish the gloom of a fleeting night, a traveler does not need a blinding blaze all at once; rather, a <strong>single, pure, truthful dot of light</strong> suffices to reveal the ground beneath one’s feet, point toward the true direction, and confirm with certainty that dawn is inevitably approaching.</p>
+    </section>
+<section id="sec-1" class="card"><h2 class="sec-title">Chapter I: Anatomy of the Dark Night in Human Reality</h2>
+    <h3 class="sub-title">First: What Is the Dark Night Many People Live Within?</h3>
+    <p>The dark night spoken of here is not merely the setting of the sun below the horizon; it is the <strong>darkness of consciousness and spirit</strong> that envelops a person whenever they are severed from the light of pure revelation. In our modern age, this night wears several faces:</p>
+    <ul>
+      <li><strong>The Darkness of Dispersion and Information Overload:</strong> When the mind drowns in an ocean of conflicting news, noise, and opinions—seeing everything yet comprehending nothing, stripped of its compass.</li>
+      <li><strong>The Darkness of Fragmented Philosophies:</strong> Systems of thought that severed the apparent from the hidden and confined humanity either to lifeless materialism or baseless illusions, leaving the soul prey to existential anxiety.</li>
+      <li><strong>The Darkness of Heedlessness and Whim:</strong> When the heart grows heedless of its Creator and surrenders to fleeting desires and blind imitation without insight.</li>
+    </ul>
+    <div class="ayah">“And is one who was dead and We gave him life and made for him light by which to walk among the people like one who is in darkness, never to emerge therefrom?”<span class="ayah-ref">[Surah Al-An‘am: 122]</span></div>
+    <h3 class="sub-title">Second: The Real Danger Is Not the Existence of Night, but Surrendering to Its Darkness</h3>
+    <p>The alternation of night and day in creation is a divine law ordained for profound wisdom; likewise, passing through moments of trial, confusion, or hardship is part of earthly life. True ruin occurs only when a person grows accustomed to the dark, or imagines the night to be eternal with no dawn beyond it—closing their eyes to the <strong>dot of light</strong> that Allah (God) placed within their innate nature (<em>Fitrah</em>) and sent down in His Book.</p>
+    </section>
+<section id="sec-2" class="card"><h2 class="sec-title">Chapter II: The Reality of the Dot Light and Its Divine Source</h2>
+    <div class="wisdom">“All knowledge of creation is a single dot of light, and the ink for every pen.”</div>
+    <h3 class="sub-title">First: All Knowledge of Creation Is a Dot of Light and Ink for Every Pen</h3>
+    <p>When a person contemplates the vastness of sciences and knowledge discovered by humanity across the centuries, the heedless mind may imagine human knowledge to be a boundless ocean, falling into arrogance or awe of creatures. Yet the truth unveiled by pure revelation is that <strong>all knowledge of creation—from the beginning of creation to its end—is nothing more than a single dot of light poured forth by Allah (God) from His absolute knowledge, and the ink from which all pens draw their writing and expression</strong>.</p>
+    <div class="ayah">“And mankind have not been given of knowledge except a little.”<span class="ayah-ref">[Surah Al-Isra: 85]</span></div>
+    <div class="ayah">“Say: If the sea were ink for the words of my Lord, the sea would be exhausted before the words of my Lord were exhausted, even if We brought the like of it as a supplement.”<span class="ayah-ref">[Surah Al-Kahf: 109]</span></div>
+    <p>Realizing this truth places everything in its rightful scale: the arrogance of scholars and thinkers dissolves because whatever a pen writes is merely a drop from the grace and guidance of Allah (God), and the soul finds rest amid the night of bewilderment because the dot of light placed by Allah (God) in revelation and innate nature suffices to guide humanity.</p>
+    <h3 class="sub-title">Second: The Fountainhead of the Dot Light — Pure Revelation and Sound Innate Nature</h3>
+    <p>The dot of light is not drawn from fantasies of imagination or contradictory philosophies; rather, it shines forth from the <strong>meeting of the light of pure revelation (the Noble Qur’an) with the light of sound innate nature (<em>Fitrah</em>)</strong> inside the believing heart:</p>
+    <div class="ayah">“Light upon light. Allah (God) guides to His light whom He wills.”<span class="ayah-ref">[Surah An-Nur: 35]</span></div>
+    </section>
+<section id="sec-3" class="card"><h2 class="sec-title">Chapter III: Focusing Inner Insight Upon the Dot Light to Dispel Bewilderment</h2>
+    <h3 class="sub-title">First: The Secret of Fixing the Gaze Upon the Single Point</h3>
+    <p>In a dark night, if a traveler scatters their gaze in every direction, they lose their way in the gloom and stumble; whereas if they <strong>fix their physical sight and inner insight upon the single dot of light</strong> ahead, their path straightens and its landmarks unfold step by step.</p>
+    <ul>
+      <li><strong>Scattering one’s gaze across the doors of creatures:</strong> Breeds anxiety, confusion, and inner division, since all creation stands impoverished before the door of Allah (God).</li>
+      <li><strong>Focusing inner insight upon the dot of light (the Oneness of Allah (God) and holding fast to His Book):</strong> Gathers the scattered essence, calms the agitation of the heart, and turns the surrounding darkness into a mere backdrop that makes the point of light shine even brighter.</li>
+    </ul>
+    <h3 class="sub-title">Second: How to Keep the Dot Light Burning Within Your Heart</h3>
+    <p>The dot of light remains radiant through the night of life by three firm principles:</p>
+    <ol style="margin: 10px 0 16px 26px; font-size: 1.12rem;">
+      <li><strong>Purifying intention solely for Allah (God):</strong> For ostentation and self-interest are dust that dims the point’s radiance.</li>
+      <li><strong>Constant connection with the Noble Qur’an in recitation and reflection:</strong> For it is the inexhaustible ink that nourishes the light of the heart every day.</li>
+      <li><strong>Absolute gratitude for the blessings of guidance and existence:</strong> Whoever thanks Allah (God) for a small spark of light is granted greater light and insight until reaching the fullness of dawn.</li>
+    </ol>
+    <div class="ayah">“O you who have believed, fear Allah (God) and believe in His Messenger; He will grant you a double portion of His mercy and make for you a light by which you will walk.”<span class="ayah-ref">[Surah Al-Hadid: 28]</span></div>
+    </section>
+<section id="sec-4" class="card"><h2 class="sec-title">Chapter IV: Walking Through the Night of Life by the Guidance of the Dot Light</h2>
+    <h3 class="sub-title">First: True Knowledge Is Safety From the Terror of Darkness</h3>
+    <p>When a person walks through the night of life without knowledge or inner insight, the <strong>terror of darkness</strong> overwhelms them—fearing the unknown, shaken by shifting decrees, and frightened by illusions and conjectures. Yet when one possesses the <strong>dot of light</strong>—beneficial knowledge drawn from pure revelation and sound innate nature—that light banishes terror from the heart, because they behold the true path and know that all things belong to a Wise, Governing Creator with whom none who seeks refuge is ever lost.</p>
+    <div class="ayah">“Then is one who walks fallen on his face better guided or one who walks erect on a straight path?”<span class="ayah-ref">[Surah Al-Mulk: 22]</span></div>
+    <h3 class="sub-title">Second: Principles of Tranquil Walking Through the Night of Life</h3>
+    <ul>
+      <li><strong>Distinguishing truth from illusion:</strong> Neither deceived by fleeting worldly glitter nor despairing when trials intensify, for the dot of light reveals the true outcomes of affairs.</li>
+      <li><strong>Acting through lawful means with complete reliance upon Allah (God):</strong> Striving in life with knowledge and excellence while the heart rests assured that all results belong to Allah (God) alone.</li>
+      <li><strong>Preserving inner serenity amid storms:</strong> No matter how dark external events grow, the dot of light remains steady in the sanctuary of the heart, granting safety and contentment.</li>
+    </ul>
+    </section>
+<section id="sec-5" class="card"><h2 class="sec-title">Chapter V: From the Dot Light to the Dawn of Certainty and Service to Humanity</h2>
+    <h3 class="sub-title">First: Expansion of Light Within the Sound Heart</h3>
+    <p>The dot of light does not remain small or static inside the heart of one who nurtures it with the Qur’an and righteous deeds; rather, it expands step by step until it fills the chest, transforming from a spark illuminating one’s foothold into a <strong>dawn of certainty</strong> that lights up one’s comprehensive vision of all existence—harmonizing the Four Pillars within: <strong>The Blessed Reading, The Purified Soul, The Sound Heart, and The Unified Essence</strong>.</p>
+    <div class="ayah">“Its oil would almost glow even if untouched by fire. Light upon light.”<span class="ayah-ref">[Surah An-Nur: 35]</span></div>
+    <h3 class="sub-title">Second: Carrying the Light to Guide the Bewildered in Life</h3>
+    <p>Whoever beholds the dot of light shining within their heart and emerges from the terror of darkness into the tranquility of knowledge and faith becomes in turn a <strong>beneficial lamp for humanity</strong>—extending a helping hand to every wanderer in the night of confusion, spreading beneficial knowledge and wholesome words, certain that all they offer comes solely from the grace and ink of Allah (God).</p>
+    </section>
+<section id="sec-6" class="card"><h2 class="sec-title">Conclusion: The Secret of the Title and Essence of the Message</h2>
+    <div class="ayah">“Allah (God) is the ally of those who believe. He brings them out from darknesses into the light.”<span class="ayah-ref">[Surah Al-Baqarah: 257]</span></div>
+    <div class="ayah">“And on the Day He will gather them, it will be as though they had not remained in the world except an hour of the day.”<span class="ayah-ref">[Surah Yunus: 45]</span></div>
+    <div class="wisdom">“The dark night is life itself—and all of life, however long its span, is like a single night; the dot of light is true knowledge, the tranquil exit from the terror of darkness; and tranquility resides in the light, never in the dark.”</div>
+    <p>At the conclusion of this book, the <strong>secret of its title</strong> shines forth clearly, uniting the entire wisdom of the journey:</p>
+    <ul>
+      <li><strong>The dark night is life itself:</strong> <strong>And all of life, however long its span, is like a single fleeting night</strong>, filled with tests, trials, shifting conditions, and illusions surrounding the human being on every side if left to whim and ignorance.</li>
+      <li><strong>The dot of light is true knowledge:</strong> Authentic knowledge drawn from pure revelation and sound innate nature—a single drop from the grace of Allah (God) and the ink for every pen.</li>
+      <li><strong>It is the tranquil exit from the terror of darkness:</strong> Because <strong>tranquility resides in the light, never in the dark</strong>; knowledge united with faith and certainty is what rescues humanity from the desolation of bewilderment and fear of the unknown, leading them out from the terror of darkness onto the shore of safety, serenity, and contentment with Allah (God), Lord of the worlds.</li>
+    </ul>
+    <p>We ask Allah (God), the All-Knowing, the All-Wise—to whom belongs all knowledge and the pen—to make this book a sincere dot of light in the life of every reader, to benefit His servants everywhere through it, and to accept it purely for His Noble Face.</p>
+    <div class="salawat-footer">May Allah (God) send peace, blessings, and grace upon our Master and Prophet Muhammad, and upon his family and all his companions; and all praise is due to Allah (God), Lord of the worlds.</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://razinor65.github.io/bright-lights-school/sitemap.xml

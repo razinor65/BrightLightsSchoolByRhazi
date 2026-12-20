@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity After the Storm — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --blue-deep: #06122b;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Times, serif;
+    background: #06122b;
+    color: var(--text-ink);
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px; background: #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .book-cover {
+    width: 100%; max-width: 440px; min-height: 560px;
+    background: #06122b;
+    border: 3px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.8), inset 0 0 28px rgba(212,175,55,0.2);
+    cursor: pointer; text-align: center; user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+  .cover-inner {
+    border: 1.5px solid rgba(212,175,55,0.75);
+    border-radius: 11px;
+    padding: 36px 20px;
+    min-height: 524px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .cover-basmala {
+    color: var(--gold-bright);
+    font-size: 1.08rem;
+    font-weight: bold;
+    margin-bottom: 24px;
+  }
+  .gold-line {
+    width: 72%; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 24px auto;
+  }
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 2.65rem;
+    font-weight: bold;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.38rem;
+    font-weight: bold;
+    margin: 0;
+  }
+  .open-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #06122b;
+    font-weight: bold;
+    font-size: 1.02rem;
+    padding: 9px 25px;
+    border-radius: 25px;
+    margin-top: 42px;
+  }
+  .book-content { display: none; background-color: var(--ivory-paper); min-height: 100vh; }
+  #book-toggle:checked ~ .book-content { display: block; }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #06122b; border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  }
+  .bar-btn {
+    color: var(--gold-bright); text-decoration: none; font-size: 0.9rem;
+    padding: 5px 11px; border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .bar-btn:hover { background: var(--gold-primary); color: #06122b; font-weight: bold; }
+  .bar-btn-cover { background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #06122b; font-weight: bold; }
+  .reader-body { max-width: 840px; margin: 0 auto; padding: 32px 22px 70px; }
+  .book-banner {
+    text-align: center; padding: 26px 20px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-bottom: 28px;
+  }
+  .book-banner .basmala { font-size: 1.08rem; margin-bottom: 6px; }
+  .book-banner h1 { font-size: 2.35rem; margin: 6px 0; }
+  .book-banner .school { font-size: 1.22rem; color: var(--gold-primary); }
+  .card {
+    background: #ffffff; border: 1px solid #e5dcc5;
+    border-left: 5px solid #06122b; border-radius: 10px;
+    padding: 26px 24px; margin-bottom: 26px;
+  }
+  .dedication-box { background: var(--ivory-card); border: 1.5px solid var(--gold-primary); text-align: center; }
+  .dedication-basmala { font-size: 1.15rem; font-weight: bold; color: #06122b; margin-bottom: 10px; }
+  .toc-box { background: var(--ivory-card); border-left: 5px solid var(--gold-primary); }
+  .toc-list { list-style: none; margin-top: 12px; margin-left: 0; }
+  .toc-list li { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #d5cab0; }
+  .toc-list a { color: #06122b; text-decoration: none; font-size: 1.1rem; font-weight: bold; }
+  h2.sec-title { color: #06122b; font-size: 1.6rem; border-bottom: 2px solid var(--gold-primary); padding-bottom: 8px; margin-bottom: 18px; }
+  h3.sub-title { color: #14336b; font-size: 1.28rem; margin-top: 20px; margin-bottom: 8px; }
+  p { font-size: 1.15rem; margin-bottom: 14px; text-align: justify; }
+  ul, ol { margin: 10px 0 16px 26px; font-size: 1.13rem; }
+  li { margin-bottom: 8px; }
+  .verse {
+    background: var(--ivory-card); border-left: 4px solid var(--gold-primary);
+    padding: 14px 18px; margin: 16px 0; border-radius: 6px;
+    font-size: 1.16rem; font-weight: bold; color: #06122b; text-align: center;
+  }
+  .verse span { font-size: 0.95rem; color: #5c4b23; font-weight: normal; display: block; margin-top: 4px; }
+  .wisdom {
+    background: #06122b; color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary); border-radius: 10px;
+    padding: 18px 20px; margin: 20px 0; text-align: center;
+    font-size: 1.18rem; font-weight: bold;
+  }
+  @media print {
+    .cover-wrapper, .sticky-bar { display: none !important; }
+    .book-content { display: block !important; }
+    body { background: #ffffff; }
+  }
+</style>
+<script>
+  function toggleBook(open) {
+    document.getElementById('book-toggle').checked = open;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" onclick="toggleBook(true)">
+    <div class="cover-inner">
+      <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <h1 class="cover-title">Serenity After the Storm</h1>
+      <div class="gold-line"></div>
+      <div class="cover-school">Bright Lights School Rhazi</div>
+      <span class="open-pill">Click on the Book to Open</span>
+    </div>
+  </label>
+</div>
+
+<div class="book-content">
+  <nav class="sticky-bar">
+    <label for="book-toggle" class="bar-btn bar-btn-cover" onclick="toggleBook(false)">Back to Cover</label>
+    <a href="#toc" class="bar-btn">Contents</a>
+    <a href="#sec-0" class="bar-btn">Introduction</a>
+<a href="#sec-1" class="bar-btn">Chapter I</a>
+<a href="#sec-2" class="bar-btn">Chapter II</a>
+<a href="#sec-3" class="bar-btn">Chapter III</a>
+<a href="#sec-4" class="bar-btn">Chapter IV</a>
+<a href="#sec-5" class="bar-btn">Chapter V</a>
+<a href="#sec-6" class="bar-btn">Conclusion</a>
+
+    <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+  </nav>
+
+  <div class="reader-body">
+    <div class="book-banner">
+      <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <h1>Serenity After the Storm</h1>
+      <div class="school">Bright Lights School Rhazi</div>
+    </div>
+
+    <section class="card dedication-box">
+      <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+      <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and coolness and peace upon every heart through which life’s storms have passed—until it tastes the sweetness of serenity and contentment with Allah (God), Lord of all worlds.</p>
+    </section>
+
+    <section id="toc" class="card toc-box">
+      <h2 class="sec-title">Table of Contents</h2>
+      <ul class="toc-list"><li><a href="#sec-0">Introduction: Serenity Is Known After the Storms</a></li>
+<li><a href="#sec-1">Chapter I: A Season of Time Necessary for One’s True Mettle to Be Known</a></li>
+<li><a href="#sec-2">Chapter II: The Refuge of the Heart Amid the Storm</a></li>
+<li><a href="#sec-3">Chapter III: Serenity Is a Blessing Known After the Storms</a></li>
+<li><a href="#sec-4">Chapter IV: The Awakening of Innate Nature in Storms and the Birth of Awareness</a></li>
+<li><a href="#sec-5">Chapter V: Preserving the Blessing of Serenity in Daily Life</a></li>
+<li><a href="#sec-6">Conclusion: The Dawn of Serenity and Contentment</a></li>
+</ul>
+    </section>
+
+    <section id="sec-0" class="card"><h2 class="sec-title">Introduction: Serenity Is Known After the Storms</h2>
+    <div class="verse">“It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their faith.” <span>[Surah Al-Fath: 4]</span></div>
+    <p>All praise is due to Allah (God), who alternates night and day, turns the seasons of life among people in His wisdom and mercy, and sends down serenity into the hearts of His patient servants after every storm; and may peace and blessings be upon His Chosen Messenger ﷺ, who taught humanity how the heart stands firm when winds intensify and rests assured in the promise of Allah (God).</p>
+    <p><strong>Bright Lights School Rhazi</strong> presents this book—<strong><em>Serenity After the Storm</em></strong>—to speak directly to every human being in the reality of daily life; for storms are not a strange exception in human existence, but rather <strong>an essential season of time necessary for one’s true mettle to be known</strong>.</p>
+    <h3 class="sub-title">Why Is Serenity Truly Known Only After the Storm?</h3>
+    <p>Whoever has lived their entire life in a shallow calm without trial may imagine that quietness to be true serenity—until the very first wind exposes the fragility of the structure. True <strong>serenity</strong>, however, is that deep, unshakable tranquility born <strong>after the storms</strong>; when a person witnesses the helplessness of worldly causes, turns sincerely to their Lord, and Allah (God) sends down into their heart a stillness that no earthly wind can ever uproot.</p>
+    </section>
+<section id="sec-1" class="card"><h2 class="sec-title">Chapter I: A Season of Time Necessary for One’s True Mettle to Be Known</h2>
+    <h3 class="sub-title">First: Storms Are a Universal Law and a Season of Time</h3>
+    <p>Just as Allah (God) established four seasons upon the Earth without whose alternation plants would never grow strong nor fruits ripen, so too did He ordain within human time <strong>seasons of ease and hardship, calm and storm</strong>. A storm is neither random chaos nor injustice; rather, it is <strong>a season of time necessary for the soul</strong>:</p>
+    <ul>
+      <li><strong>It awakens the heedless:</strong> Lifting the human being out of the routine of habit and slumber of negligence into alert awareness and clear insight.</li>
+      <li><strong>It reorders priorities:</strong> In a single instant, trivial concerns that once occupied the mind fall away, leaving inside the heart only what truly deserves to remain.</li>
+      <li><strong>It prepares the earth for rain:</strong> In the divine laws of Allah (God), no storm ever precedes except that behind it follows clarity of sky, descent of mercy, and renewal of life.</li>
+    </ul>
+    <div class="verse">“For indeed, with hardship comes ease. Indeed, with hardship comes ease.” <span>[Surah Ash-Sharh: 5–6]</span></div>
+    <h3 class="sub-title">Second: The Storm Is the Touchstone by Which True Mettle Is Known</h3>
+    <p>In days of comfort, people appear alike on the surface, and precious metals lie mixed with dust; yet when the storm blows and winds intensify, realities are unveiled and true mettle is known:</p>
+    <ul>
+      <li><strong>Masks and illusions fall away:</strong> Whatever was built upon pride or attachment to creatures is scattered by the wind.</li>
+      <li><strong>Pure gold remains:</strong> The believing heart connected to its Lord—the more trials refine it, the brighter, purer, and firmer it becomes, knowing its true measure and the reality of its reliance upon Allah (God).</li>
+    </ul>
+    <div class="verse">“Do the people think that they will be left to say, ‘We believe’ and they will not be tested? But We have certainly tested those before them, and Allah (God) will surely make evident those who are truthful, and He will surely make evident the liars.” <span>[Surah Al-‘Ankabut: 2–3]</span></div>
+    <h3 class="sub-title">Third: The Blessed Reading of the Storm Through Inner Insight</h3>
+    <p>When a person looks at a storm with <strong>physical sight</strong> alone, they see nothing but dust, darkness, and turmoil; yet when they look at it through <strong>inner insight</strong> at the <strong>Point of Clarity</strong>, they perceive the hand of divine wisdom arranging the affair behind the clouds—meeting the storm with patience and awareness rather than panic and collapse.</p>
+    </section>
+<section id="sec-2" class="card"><h2 class="sec-title">Chapter II: The Refuge of the Heart Amid the Storm</h2>
+    <h3 class="sub-title">First: When Worldly Causes Fail, the Single Door Unveils Itself</h3>
+    <p>In the heart of the storm, as waves crash and winds rage, a person discovers a truth often forgotten in days of ease: that <strong>material causes alone cannot grant safety</strong>, and all creation stands powerless before the door of Allah (God). At that moment, the believing heart turns to its one true refuge: <strong>the door of Allah (God), the One and Only</strong>.</p>
+    <div class="verse">“Is He not best who responds to the desperate one when he calls upon Him and removes evil?” <span>[Surah An-Naml: 62]</span></div>
+    <ul>
+      <li><strong>Standing at the door of Allah (God) in humility and sincerity:</strong> Amid the storm, pride collapses, intention purifies, and the heart sits in the sanctuary of servitude intimately calling upon its Lord without intermediary or pretense.</li>
+      <li><strong>True reliance and surrender to Divine Will:</strong> The believer strives with all lawful means within reach, then entrusts the outcome completely to their Creator, certain that whatever Allah (God) wills comes to pass and whatever He does not will never occurs.</li>
+    </ul>
+    <h3 class="sub-title">Second: Three Pillars That Protect the Heart While Winds Rage</h3>
+    <ol>
+      <li><strong>Certainty in the wisdom of the All-Disposing Lord:</strong> Knowing that no storm blows save by the permission of Allah (God) and in an exact measure—never exceeding its limit nor lasting beyond its appointed time.</li>
+      <li><strong>Self-restraint and guarding the tongue:</strong> Allowing neither panic nor resentment to overtake the heart, for contentment at the first impact is the key to near relief.</li>
+      <li><strong>Holding fast to pure revelation (the Noble Qur’an):</strong> Reciting and reflecting upon the verses of Allah (God) amid trials anchors the heart just as an anchor steadies a ship in a raging sea.</li>
+    </ol>
+    <div class="verse">“Those who have believed and whose hearts are assured by the remembrance of Allah (God). Unquestionably, by the remembrance of Allah (God) hearts are assured.” <span>[Surah Ar-Ra‘d: 28]</span></div>
+    </section>
+<section id="sec-3" class="card"><h2 class="sec-title">Chapter III: Serenity Is a Blessing Known After the Storms</h2>
+    <h3 class="sub-title">First: The Reality of Serenity as a Pure Divine Blessing</h3>
+    <p><strong>Serenity is a blessing known after the storms</strong>; it is neither a human invention bought with wealth nor a fleeting physical comfort, but rather <strong>a light and tranquility sent down by Allah (God) directly from Himself into the believing heart</strong>—calming its fear, gathering its scattered thoughts, and transforming anxiety into safety and confusion into certainty.</p>
+    <div class="verse">“So Allah (God) sent down His tranquility upon him and supported him with soldiers you did not see.” <span>[Surah At-Tawbah: 40]</span></div>
+    <h3 class="sub-title">Second: Why Does a Person Taste the True Value of This Blessing Only After the Storm?</h3>
+    <p>Just as cool water is never appreciated at its true worth except after intense thirst, and just as the radiance of dawn is never fully felt except after a long night, so too is <strong>serenity a blessing known after the storms</strong>:</p>
+    <ul>
+      <li><strong>Because the storm empties the heart of impurities:</strong> It strips away attachment to anything other than Allah (God), preparing the heart as a clean vessel ready to receive the blessing of serenity.</li>
+      <li><strong>Because contrast reveals the majesty of the gift:</strong> When the heart tastes the bitterness of agitation and fear during the storm, and is then enveloped by the coolness of serenity afterward, it knows with certainty that this peace came neither from its own power nor its own cunning, but as <strong>pure grace and a blessing from Allah (God)</strong> worthy of absolute gratitude.</li>
+    </ul>
+    <h3 class="sub-title">Third: Signs That the Blessing of Serenity Has Descended Upon the Heart</h3>
+    <p>When Allah (God) sends down the blessing of serenity upon a servant’s heart after the storm, three noble signs appear:</p>
+    <ol>
+      <li><strong>Expansion and ease of the chest:</strong> Neither growing narrow with people nor resentful toward divine decrees.</li>
+      <li><strong>Steadfastness of heart and clarity of thought:</strong> Restoring the pure insight that perceives wisdom in everything that passed.</li>
+      <li><strong>Overflowing gratitude and contentment with Allah (God):</strong> Tongue and heart unite in praise, knowing every storm that crossed their path came only to elevate their rank and acquaint them with the blessing of serenity.</li>
+    </ol>
+    </section>
+<section id="sec-4" class="card"><h2 class="sec-title">Chapter IV: The Awakening of Innate Nature in Storms and the Birth of Awareness</h2>
+    <div class="wisdom">“And during storms, innate nature (*Fitrah*) emerges and the outer shell is lifted; it cries out to its Creator knowing His mercy—and that there is no savior besides Him—speaking without its owner’s permission: a living sign.”</div>
+    <h3 class="sub-title">First: During Storms, Innate Nature Emerges and the Outer Shell Is Lifted</h3>
+    <p>In days of calm and heedlessness, a thick outer shell of illusions, fruitless arguments, preoccupation with secondary causes, and artificiality may accumulate over the human soul; yet when <strong>the storm</strong> strikes and distress intensifies, an astonishing natural transformation occurs: <strong>the false outer shell is lifted in an instant, and pure innate nature (*Fitrah*) emerges in its original clarity</strong>.</p>
+    <ul>
+      <li><strong>It cries out to its Creator knowing His mercy:</strong> Because innate nature is fashioned upon recognizing its Lord, it turns to Him in sincerity and urgency, knowing His mercy is vaster than every trial.</li>
+      <li><strong>It knows with certainty there is no savior besides Him:</strong> In the heart of the storm, every illusion that tied the heart to creatures collapses, leaving nothing on the horizon save Allah (God), the One Savior.</li>
+      <li><strong>It speaks without its owner’s permission—a living sign:</strong> Even a tongue that long remained heedless or argumentative, or a heart that long hesitated, cries out when the storm intensifies with pure monotheistic supplication and return to Allah (God) <strong>without its owner’s permission</strong>—turning that very moment into <strong>an eloquent sign</strong> proving that faith in the Creator is deeply rooted in the human depths and can never be erased by heedlessness.</li>
+    </ul>
+    <div class="verse">“And when adversity touches you at sea, lost are all those you invoke except for Him.” <span>[Surah Al-Isra: 67]</span></div>
+    <h3 class="sub-title">Second: After the Storm — The Birth of Lasting Awareness and Maturity</h3>
+    <p>When the storm subsides and serenity descends, a person does not return as they were before; rather, a new awareness and enduring maturity are born within them:</p>
+    <ol>
+      <li><strong>Preserving the covenant of innate nature after the clouds clear:</strong> The wise believer never forgets their cry to their Lord once brought safely to shore, making that living sign spoken by their innate nature a permanent covenant of devotion and gratitude.</li>
+      <li><strong>Clarity of insight and balanced judgment:</strong> Having witnessed with their own eyes the reality of worldly life and the complete dependence of all creation upon Allah (God).</li>
+      <li><strong>Mercy toward people and compassion for the afflicted:</strong> Whoever has tasted the bitterness of the storm and then the coolness of serenity gains a gentler, more merciful heart toward every human being passing through hardship.</li>
+    </ol>
+    <div class="verse">“But when He delivers you to the land, you turn away from Him. And ever is man ungrateful.” <span>[Surah Al-Isra: 67]</span></div>
+    </section>
+<section id="sec-5" class="card"><h2 class="sec-title">Chapter V: Preserving the Blessing of Serenity in Daily Life</h2>
+    <h3 class="sub-title">First: How to Safeguard Serenity After the Storm Lays Down Its Burdens</h3>
+    <p>Because <strong>serenity is a blessing known after the storms</strong>, thanking Allah (God) for it and safeguarding it ensures its light remains alive in the heart during days of ease just as in days of hardship, through three practical principles:</p>
+    <ul>
+      <li><strong>Remembering the sign of innate nature every day:</strong> Reminding oneself in days of well-being of the complete dependence upon one’s Lord that shone so clearly during the storm.</li>
+      <li><strong>Contentment and surrender to the seasons of time:</strong> Approaching changing days as alternating seasons ordained by the wisdom of Allah (God)—neither growing arrogant in the spring of ease nor despairing in the winter of hardship.</li>
+      <li><strong>Constant remembrance and gratitude for existence and well-being:</strong> For gratitude binds existing blessings and attracts blessings yet unseen.</li>
+    </ul>
+    <div class="verse">“If you are grateful, I will surely increase you in favor.” <span>[Surah Ibrahim: 7]</span></div>
+    </section>
+<section id="sec-6" class="card"><h2 class="sec-title">Conclusion: The Dawn of Serenity and Contentment</h2>
+    <div class="verse">“It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their faith. And to Allah (God) belong the soldiers of the heavens and the earth, and ever is Allah (God) Knowing and Wise.” <span>[Surah Al-Fath: 4]</span></div>
+    <p>At the close of this book, the luminous picture of the wisdom behind storms and serenity stands complete:</p>
+    <ul>
+      <li>Storms are <strong>a season of time necessary for one’s true mettle to be known</strong>.</li>
+      <li>During storms, <strong>innate nature (*Fitrah*) emerges and the outer shell is lifted; it cries out to its Creator knowing His mercy—and that there is no savior besides Him—speaking without its owner’s permission: a living sign</strong>.</li>
+      <li>And once the winds clear, <strong>serenity shines forth as a blessing known after the storms</strong>, filling the heart with the coolness of certainty, the tranquility of faith, and contentment with Allah (God), Lord of all worlds.</li>
+    </ul>
+    <div class="wisdom">“We ask Allah (God), the All-Knowing, the All-Wise, who sends down serenity into the hearts of the believers, to pour patience, tranquility, and certainty upon our hearts, and to make this book a beneficial light for His servants, sincerely for His Noble Face.<br><br>And may peace and blessings be upon our Master and Prophet Muhammad, and upon his family and all his companions, and all praise is due to Allah (God), Lord of all worlds.”</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

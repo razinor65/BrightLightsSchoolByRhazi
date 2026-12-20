@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Blessed Reading: Key to Existential Knowledge — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --mysterious-blue-dark: #030a18;
+    --mysterious-blue-mid: #081836;
+    --mysterious-blue-light: #0f2854;
+    --royal-gold: #d4af37;
+    --royal-gold-bright: #f7dc79;
+    --royal-gold-deep: #9e7614;
+    --ivory-paper: #fdfaf2;
+    --cream-parchment: #f6efe0;
+    --ink-dark: #162030;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+    background: radial-gradient(circle at top center, #0c1f42 0%, #02060f 100%);
+    color: var(--ink-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    line-height: 1.85;
+  }
+
+  #book-toggle {
+    display: none;
+  }
+
+  .cover-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  #book-toggle:checked ~ .cover-wrapper {
+    display: none;
+  }
+
+  #book-toggle:checked ~ .reader-wrapper {
+    display: block;
+    animation: openReveal 0.45s ease forwards;
+  }
+
+  @keyframes openReveal {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .book-cover-label {
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.35s ease;
+  }
+
+  .book-cover-label:hover {
+    transform: translateY(-4px);
+  }
+
+  .book-cover {
+    background: radial-gradient(circle at 55% 38%, var(--mysterious-blue-light) 0%, var(--mysterious-blue-mid) 52%, var(--mysterious-blue-dark) 100%);
+    border: 3.5px solid var(--royal-gold);
+    border-radius: 5px 16px 16px 5px;
+    box-shadow:
+      10px 16px 36px rgba(0, 0, 0, 0.85),
+      inset 0 0 38px rgba(212, 175, 55, 0.18),
+      inset -16px 0 22px rgba(0, 0, 0, 0.75);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: var(--royal-gold-bright);
+  }
+
+  /* Left Spine for LTR English Book */
+  .book-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0.12), rgba(0,0,0,0.65), rgba(212,175,55,0.32));
+    border-right: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .cover-frame {
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 20px 20px 22px;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 72%);
+  }
+
+  .cover-frame::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(247, 220, 121, 0.38);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+
+  .bismillah-gold {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--royal-gold-bright);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+
+  .gold-line {
+    height: 1.5px;
+    width: 65%;
+    margin: 8px auto 12px;
+    background: linear-gradient(to right, transparent, var(--royal-gold-bright), transparent);
+  }
+
+  .school-name-gold {
+    display: inline-block;
+    padding: 4px 18px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 25px;
+    background: rgba(3, 10, 24, 0.72);
+    color: var(--royal-gold-bright);
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .royal-emblem {
+    width: 50px;
+    height: 50px;
+    margin: 4px auto 12px;
+    border: 2px solid var(--royal-gold);
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 24, 54, 0.85);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+  }
+
+  .royal-emblem span {
+    transform: rotate(-45deg);
+    font-size: 1.3rem;
+    color: var(--royal-gold-bright);
+  }
+
+  .title-gold {
+    font-size: 2.15rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--royal-gold-bright);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.35);
+    margin-bottom: 6px;
+  }
+
+  .subtitle-gold {
+    font-size: 1.18rem;
+    color: #f3d87c;
+    font-style: italic;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .edition-note {
+    font-size: 0.88rem;
+    color: #e6c667;
+    margin-bottom: 16px;
+  }
+
+  .open-action-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #fbe28a 0%, #d4af37 55%, #a87e16 100%);
+    color: #030a18;
+    font-size: 1.02rem;
+    font-weight: 700;
+    padding: 10px 26px;
+    border-radius: 40px;
+    box-shadow: 0 5px 18px rgba(212, 175, 55, 0.45);
+    border: 1px solid #fff0b3;
+  }
+
+  .reader-wrapper {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    background: var(--ivory-paper);
+    border: 3px solid var(--royal-gold);
+    border-radius: 14px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    margin: 10px auto 30px;
+  }
+
+  .reader-header {
+    background: linear-gradient(90deg, var(--mysterious-blue-dark) 0%, var(--mysterious-blue-light) 50%, var(--mysterious-blue-dark) 100%);
+    color: var(--royal-gold-bright);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid var(--royal-gold);
+  }
+
+  .reader-header-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .control-btn {
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--royal-gold-bright);
+    border: 1px solid var(--royal-gold);
+    padding: 5px 14px;
+    border-radius: 22px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .control-btn:hover {
+    background: var(--royal-gold);
+    color: var(--mysterious-blue-dark);
+  }
+
+  .chapters-bar {
+    background: var(--cream-parchment);
+    padding: 10px 16px;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .chap-link {
+    background: #ffffff;
+    color: var(--mysterious-blue-mid);
+    border: 1px solid var(--royal-gold);
+    border-radius: 18px;
+    padding: 3px 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .chap-link:hover {
+    background: var(--mysterious-blue-mid);
+    color: var(--royal-gold-bright);
+  }
+
+  .book-content {
+    padding: 34px 40px;
+  }
+
+  .opening-bismillah {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--mysterious-blue-mid);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .dedication-box {
+    background: linear-gradient(135deg, #fbf6e8 0%, #f5ecd4 100%);
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px 26px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .dedication-box h2 {
+    color: var(--mysterious-blue-mid);
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+  }
+
+  .dedication-bismillah {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--royal-gold-deep);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .dedication-box p.dedication-text {
+    font-size: 1.12rem;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .toc-box {
+    background: #ffffff;
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 38px;
+  }
+
+  .toc-box h2 {
+    text-align: center;
+    color: var(--mysterious-blue-mid);
+    font-size: 1.55rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .toc-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 15px;
+    background: var(--cream-parchment);
+    color: var(--mysterious-blue-mid);
+    border-left: 4px solid var(--royal-gold);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+
+  .toc-list li a:hover {
+    background: var(--mysterious-blue-mid);
+    color: var(--royal-gold-bright);
+  }
+
+  .chapter {
+    margin-bottom: 44px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .chapter-banner {
+    background: linear-gradient(135deg, var(--mysterious-blue-dark) 0%, var(--mysterious-blue-light) 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 18px 22px;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--royal-gold-bright);
+    border: 1px solid var(--royal-gold);
+    border-radius: 18px;
+    padding: 2px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .chapter-banner h2 {
+    color: var(--royal-gold-bright);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  h3 {
+    font-size: 1.28rem;
+    color: var(--mysterious-blue-mid);
+    margin: 22px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--royal-gold);
+  }
+
+  p {
+    font-size: 1.08rem;
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+
+  strong {
+    color: var(--mysterious-blue-mid);
+  }
+
+  .quran-card {
+    background: linear-gradient(to right, #fbf7eb, #f5ecd4);
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    border-left: 5px solid var(--royal-gold-deep);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 18px 0;
+    text-align: center;
+  }
+
+  .quran-verse {
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 700;
+    color: #081836;
+    text-align: center;
+    line-height: 1.85;
+    margin-bottom: 4px;
+  }
+
+  .quran-src {
+    font-size: 0.9rem;
+    color: var(--royal-gold-deep);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .aphorism-box {
+    background: var(--mysterious-blue-dark);
+    color: var(--royal-gold-bright);
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 18px 0;
+    text-align: center;
+    font-size: 1.22rem;
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  ul.book-list, ol.book-list {
+    margin: 12px 8px 18px 24px;
+    font-size: 1.06rem;
+  }
+
+  ul.book-list li, ol.book-list li {
+    margin-bottom: 10px;
+  }
+
+  .footer-salawat {
+    background: linear-gradient(135deg, var(--mysterious-blue-dark) 0%, var(--mysterious-blue-light) 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px 20px;
+    text-align: center;
+    color: var(--royal-gold-bright);
+    margin-top: 24px;
+  }
+
+  .footer-salawat p {
+    text-align: center;
+    color: var(--royal-gold-bright);
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .footer-salawat .sub-footer {
+    font-size: 0.92rem;
+    color: #e6c667;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 600px) {
+    .title-gold { font-size: 1.8rem; }
+    .subtitle-gold { font-size: 1.05rem; }
+    .book-content { padding: 22px 18px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .cover-wrapper { display: block !important; page-break-after: always; margin-bottom: 20px; }
+    .reader-wrapper { display: block !important; box-shadow: none; border: none; max-width: 100%; }
+    .reader-header, .chapters-bar, .open-action-badge { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <input type="checkbox" id="book-toggle" />
+
+  <!-- Royal Mysterious Blue & Gold Cover -->
+  <div class="cover-wrapper">
+    <label for="book-toggle" class="book-cover-label" onclick="document.getElementById('book-toggle').checked = true;">
+      <div class="book-cover">
+        <div class="cover-frame">
+          <div class="bismillah-gold">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+          <div class="gold-line"></div>
+          <div class="school-name-gold">Bright Lights School Rhazi</div>
+
+          <div class="royal-emblem"><span>۞</span></div>
+
+          <h1 class="title-gold">The Blessed Reading</h1>
+          <div class="subtitle-gold">Key to Existential Knowledge</div>
+          <div class="edition-note">Complete English Edition • Introduction, Five Chapters &amp; Conclusion</div>
+
+          <div class="open-action-badge">Click on the Book to Open 📖</div>
+        </div>
+      </div>
+    </label>
+  </div>
+
+  <!-- Full Open Book Reader -->
+  <main class="reader-wrapper" id="reader-top">
+    <div class="reader-header">
+      <div class="reader-header-title">The Blessed Reading • Bright Lights School Rhazi</div>
+      <div class="header-controls">
+        <a href="#toc" class="control-btn">Contents</a>
+        <button type="button" class="control-btn" onclick="window.print()">Print / PDF</button>
+        <label for="book-toggle" class="control-btn" onclick="document.getElementById('book-toggle').checked = false;">← Back to Cover</label>
+      </div>
+    </div>
+
+    <div class="chapters-bar">
+      <a href="#intro" class="chap-link">Introduction</a>
+      <a href="#ch1" class="chap-link">Chapter I</a>
+      <a href="#ch2" class="chap-link">Chapter II</a>
+      <a href="#ch3" class="chap-link">Chapter III</a>
+      <a href="#ch4" class="chap-link">Chapter IV</a>
+      <a href="#ch5" class="chap-link">Chapter V</a>
+      <a href="#conclusion" class="chap-link">Conclusion</a>
+    </div>
+
+    <div class="book-content">
+      <div class="opening-bismillah">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+
+      <!-- Dedication -->
+      <section class="dedication-box">
+        <h2>Dedication</h2>
+        <div class="dedication-bismillah">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+        <p class="dedication-text">“With the blessing and guidance of Allah (God); to Allah (God) Almighty we dedicate this book, asking that by His mercy and grace it be purely and sincerely for the sake of Allah (God), the Most Generous.”</p>
+      </section>
+
+      <!-- Table of Contents -->
+      <nav id="toc" class="toc-box">
+        <h2>Table of Contents</h2>
+        <ul class="toc-list">
+          <li><a href="#intro"><span>Introduction: The Covenant of the First Reading (Purifying Intention and Purpose)</span><span>◈</span></a></li>
+          <li><a href="#ch1"><span>Chapter I: The Blessed Reading (Foundations of Sound Nature and Contemporary Awareness)</span><span>◈</span></a></li>
+          <li><a href="#ch2"><span>Chapter II: The Convergence of Both Eyes at the Point of Clarity</span><span>◈</span></a></li>
+          <li><a href="#ch3"><span>Chapter III: The Wisdom Behind the Scene of Existence and the Supreme Purpose</span><span>◈</span></a></li>
+          <li><a href="#ch4"><span>Chapter IV: The Station of Witnessing and Steadfastness of Heart Amid Changing Conditions</span><span>◈</span></a></li>
+          <li><a href="#ch5"><span>Chapter V: The Decreed Destiny and the Reality of Arrival</span><span>◈</span></a></li>
+          <li><a href="#conclusion"><span>Conclusion: The Essence of the Blessed Reading</span><span>◈</span></a></li>
+        </ul>
+      </nav>
+
+      <!-- Introduction -->
+      <article id="intro" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Introduction</span>
+          <h2>The Covenant of the First Reading (Purifying Intention and Purpose)</h2>
+        </div>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Read in the Name of your Lord Who created—created man from a clinging clot. Read! And your Lord is the Most Generous, Who taught by the pen—taught man what he knew not.”</p>
+          <p class="quran-src">[Surah Al-‘Alaq: 1–5]</p>
+        </div>
+
+        <p>All praise belongs to Allah (God), Who taught by the pen, taught humanity what it knew not, and placed clear signs throughout the universe for anyone who possesses a receptive heart or lends an attentive ear while bearing witness.</p>
+
+        <p>The human journey in existence begins with the quest for truth. Yet the greatest crisis facing the human mind is neither a scarcity of information nor an absence of evidence, but rather <strong>the method of reading</strong> through which a person approaches the scene of life. Many read the cosmos, events, and texts, yet few emerge from their reading with certainty that brings tranquility to the heart and stability to the soul.</p>
+
+        <h3>The Problem of Misguided Intention and Confusing Good Will with Truth</h3>
+        <p>Among the gravest intellectual pitfalls that prevent the mind from perceiving reality is the assumption that good intentions alone suffice to correct one’s path, or that sincerity of motive excuses corrupted beliefs and poor judgment. Sincere intention is a condition for the acceptance of righteous deeds, yet it does not turn falsehood into truth, nor does it transform a distorted reading into beneficial knowledge. When a person enters the existential scene burdened by preconceptions or driven by a desire for argument and self-vindication, insight becomes veiled, and self-evident truths turn into bewildering riddles that breed anxiety and confusion.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Say: Shall We inform you of the greatest losers as to their deeds? Those whose effort is lost in worldly life, while they think that they are doing well in work.”</p>
+          <p class="quran-src">[Surah Al-Kahf: 103–104]</p>
+        </div>
+
+        <h3>The Concept of the Blessed Reading</h3>
+        <p><strong>The Blessed Reading</strong> is a methodology of perception and reception founded upon purifying intention solely for Allah (God), freeing the intellect from caprice and blind imitation, and establishing a sound connection between the apparent form of things and their inner reality. It is a reading that neither halts at rigid materialism nor drifts into baseless illusions, but transforms every piece of acquired knowledge and every passing event into a <strong>sign</strong> pointing toward wisdom and drawing one closer to the truth. To the extent that one’s reading is blessed in its starting point and method, its fruit is serenity in the soul and clarity of vision.</p>
+      </article>
+
+      <!-- Chapter I -->
+      <article id="ch1" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Chapter I</span>
+          <h2>The Blessed Reading (Foundations of Sound Nature and Contemporary Awareness)</h2>
+        </div>
+
+        <h3>First: The Origin of Sound Nature (Fitrah) and the Beginning of Knowledge</h3>
+        <p>Humanity was neither created in this universe in vain nor left adrift without a guiding compass. Allah (God) fashioned the human being in the best of stature, instilled within the depths of the soul the innate disposition of pure monotheism and comprehensive servitude, and made self-knowledge the primary gateway to all authentic knowledge. Whoever remains ignorant of their true self, their place in existence, and the purpose for which they were created will remain lost regardless of how many worldly sciences and arts they accumulate.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“So direct your face toward the religion, inclining to truth—the innate nature (Fitrah) of Allah (God) upon which He has created all people. No change should there be in the creation of Allah (God). That is the upright religion, but most people do not know.”</p>
+          <p class="quran-src">[Surah Ar-Rum: 30]</p>
+        </div>
+
+        <p>The sound beginning of any existential reading starts from within the human being: from recognizing that one is a created, nurtured servant, and that the intellect is an instrument for reflection and discernment rather than rebellion or self-deification. When innate nature stands upright upon this foundation, the entire universe becomes an open book whose symbols are easily deciphered and whose lines are read with ease and peace.</p>
+
+        <h3>Second: Information Between Blessing and Affliction</h3>
+        <p>In every era, a flood of knowledge and data pours over humanity, placing every individual before two unmistakable possibilities:</p>
+        <ul class="book-list">
+          <li><strong>Information is a blessing when truly understood:</strong> When a person possesses sound awareness, every piece of information is placed in its rightful position within the holistic framework of knowledge. Information then becomes a light illuminating the path, deepening reverence and certainty in the heart, and granting balanced judgment and wise conduct. Awareness of information and the existential scene is an established truth and a clear sign for those who read well.</li>
+          <li><strong>Information becomes an affliction when misunderstood or misused:</strong> When the compass of faith and innate nature is absent, an abundance of data turns into a heavy burden that scatters the mind, sows doubt and anxiety, and drives one toward arrogance or disorientation. The problem has never been the existence of information itself, but the reader’s ignorance of its proper purpose and boundaries.</li>
+        </ul>
+
+        <div class="quran-card">
+          <p class="quran-verse">“He gives wisdom to whom He wills, and whoever has been given wisdom has certainly been given much good. And none will remember except those of understanding.”</p>
+          <p class="quran-src">[Surah Al-Baqarah: 269]</p>
+        </div>
+
+        <h3>Third: There Is No Problem in What the Modern Age Has Produced</h3>
+        <p>Some people grow bewildered by the rapid technological and scientific advancements of our modern era, imagining that these emerging instruments pose a threat to human nature or an obstacle to spiritual purity. The truth affirmed by <strong>The Blessed Reading</strong> is that <strong>there is no problem whatsoever in what the modern age has produced</strong>—whether sciences, technologies, communication tools, or artificial intelligence.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“And He has subjected to you whatever is in the heavens and whatever is on the earth—all from Him. Indeed in that are signs for a people who give thought.”</p>
+          <p class="quran-src">[Surah Al-Jathiyah: 13]</p>
+        </div>
+
+        <ol class="book-list">
+          <li><strong>Subservient instruments:</strong> They assist the disciplined mind in swift research, organizing ideas, expanding clarity of expression, and transcending constraints of time and space.</li>
+          <li><strong>Servants to the higher reference:</strong> No matter how precise technology becomes, it remains an instrument of execution and analysis, while the morally accountable human being remains the bearer of vision, the scale of values, and the steward responsible for directing these tools toward what benefits and builds.</li>
+        </ol>
+      </article>
+
+      <!-- Chapter II -->
+      <article id="ch2" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Chapter II</span>
+          <h2>The Convergence of Both Eyes at the Point of Clarity</h2>
+        </div>
+
+        <h3>First: Unity of Vision and the Secret of Convergence</h3>
+        <p>On the journey of perceiving truth, the human being was not given a single faculty of observation; rather, Allah (God) placed within humanity two eyes whose union is essential for complete reading: <strong>the eye of physical sight</strong>, which observes the apparent material world and engages with tangible reality and its laws, and <strong>the eye of inner insight</strong>, which penetrates to the meaning behind the form and grasps wisdom and purpose.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“We will show them Our signs in the horizons and within themselves until it becomes clear to them that it is the truth.”</p>
+          <p class="quran-src">[Surah Fussilat: 53]</p>
+        </div>
+
+        <p>When these two pathways converge at a single focal point, <strong>the Point of Clarity</strong> is born. The Point of Clarity is that intellectual and spiritual moment in which what the physical eye observes in reality aligns seamlessly with what the heart affirms through innate nature and revelation. At that point, contradiction vanishes, and truth shines forth unmistakably.</p>
+
+        <h3>Second: The Root of Disorientation and the Confusion of Philosophical Systems</h3>
+        <p>The root of the error and confusion into which numerous human philosophies fell—most notably ancient Greek philosophy and the intellectual schools branching from it—lies in <strong>the arbitrary separation between these two eyes</strong>. Those methodologies attempted to read existence with a single eye: either immersing themselves in pure materialism and denying everything beyond physical sensation, or unleashing an unanchored intellect to drift in abstract mental speculations detached from both lived reality and revelation.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“So have they not traveled through the earth and had hearts by which to reason and ears by which to hear? For indeed, it is not eyes that are blinded, but blinded are the hearts which are within the breasts.”</p>
+          <p class="quran-src">[Surah Al-Hajj: 46]</p>
+        </div>
+
+        <h3>Third: Reading the Scene Well and Manifest Clarity</h3>
+        <p><strong>Reading the scene well</strong> is the direct fruit of uniting both eyes at the Point of Clarity and freeing the mind from obscure jargon and imported verbal complexities that steal mental lucidity:</p>
+        <ul class="book-list">
+          <li><strong>The outward eye observes</strong> the precision of creation, the interconnection of causes, and the operating laws of the cosmos.</li>
+          <li><strong>Inner insight perceives</strong> the hand of Divine governance, the wisdom behind trials, and the ultimate purpose of existence.</li>
+          <li><strong>Their convergence yields</strong> unshakable certainty that transforms ordinary daily scenes into eloquent signs of truth.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter III -->
+      <article id="ch3" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Chapter III</span>
+          <h2>The Wisdom Behind the Scene of Existence and the Supreme Purpose</h2>
+        </div>
+
+        <h3>First: Existence as an Open Book Free of Futility</h3>
+        <p>When perception stands upright through the union of physical sight and inner insight, it becomes evident that this vast existence—with all its planets and orbits, events and fluctuations, provisions and trials—is neither a stage for blind chance nor an arena of futility. All of existence is an open book inscribed by the hand of Divine power with profound wisdom and immutable laws. Good and hardship, giving and withholding, ease and difficulty are all expressions in the language of Divine governance.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Then did you think that We created you uselessly and that to Us you would not be returned?”</p>
+          <p class="quran-src">[Surah Al-Mu’minun: 115]</p>
+        </div>
+
+        <h3>Second: The Supreme Purpose and Liberation of the Soul</h3>
+        <p>Recognizing the wisdom behind the scene of existence leads the intellect directly to <strong>the Supreme Purpose</strong> for which humanity was created: liberation from enslavement to desires, material attachments, and human illusions, and devoting servitude exclusively to Allah (God) in every breath and movement, so that one’s prayer, devotion, living, and dying belong purely to Allah (God).</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Say: Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah (God), Lord of the worlds. No partner has He. And this I have been commanded, and I am the first of the Muslims.”</p>
+          <p class="quran-src">[Surah Al-An‘am: 162–163]</p>
+        </div>
+
+        <h3>Third: The Blessing of Existence and the Spirit of Knowledge</h3>
+        <p>The greatest blessing bestowed upon the human being is <strong>the blessing of existence</strong> itself—that Allah (God) brought humanity out of non-existence into the light of life and granted hearing, sight, and hearts to witness His signs and know Him truly.</p>
+
+        <div class="aphorism-box">“Faith is the spirit of knowledge, and certainty is the spirit of faith.”</div>
+
+        <div class="quran-card">
+          <p class="quran-verse">“And Allah (God) has extracted you from the wombs of your mothers not knowing a thing, and He made for you hearing and vision and hearts that perhaps you would be grateful.”</p>
+          <p class="quran-src">[Surah An-Nahl: 78]</p>
+        </div>
+
+        <p>Knowledge stripped of faith remains a body without a soul; it fills the head with data while leaving the heart barren. When beneficial knowledge unites with sincere faith and firm certainty, the human being’s existential vision reaches completeness.</p>
+      </article>
+
+      <!-- Chapter IV -->
+      <article id="ch4" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Chapter IV</span>
+          <h2>The Station of Witnessing and Steadfastness of Heart Amid Changing Conditions</h2>
+        </div>
+
+        <h3>First: Changing Conditions as an Inescapable Cosmic Law</h3>
+        <p>Among the firm truths unveiled by <strong>The Blessed Reading</strong> is that this world was never created to be an abode of permanence or stasis, but was fashioned upon constant change and fluctuation. Night follows day, health is visited by illness, and wealth may alternate with poverty. This continuous alternation is a <strong>wise Divine law</strong> designed to awaken hearts from the heedlessness of relying solely upon secondary causes.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“And these days [of varying conditions] We alternate among the people so that Allah (God) may make evident those who believe and [may] take to Himself from among you martyrs.”</p>
+          <p class="quran-src">[Surah Ali ‘Imran: 140]</p>
+        </div>
+
+        <h3>Second: Ascending to the Station of Witnessing</h3>
+        <p>While many stop at the boundary of immediate material causes, the person of insight ascends to <strong>the Station of Witnessing</strong>—a state of heartfelt wakefulness in which the servant perceives the governing hand of Allah (God) behind the veil of causes, recognizes hidden kindness within the heart of adversity, breaks free from fear of creation, and turns every event into a lesson that elevates one’s rank.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Indeed in that is a reminder for whoever has a heart or who listens while he is present [in mind and witness].”</p>
+          <p class="quran-src">[Surah Qaf: 37]</p>
+        </div>
+
+        <h3>Third: Steadfastness of Heart and the Tranquility of Certainty</h3>
+        <p>The supreme fruit of the Station of Witnessing is <strong>Steadfastness of Heart</strong>. A steadfast heart stands firm like a towering mountain: the winds of trial pass over its exterior yet never shake its certainty. Once the heart is anchored in certainty and settled upon the knowledge of Allah (God), the limbs submit to it in uprightness and balance, and within it blossoms an oasis of serenity and peace.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Those who have believed and whose hearts are assured by the remembrance of Allah (God). Unquestionably, by the remembrance of Allah (God) hearts are assured.”</p>
+          <p class="quran-src">[Surah Ar-Ra‘d: 28]</p>
+        </div>
+      </article>
+
+      <!-- Chapter V -->
+      <article id="ch5" class="chapter">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Chapter V</span>
+          <h2>The Decreed Destiny and the Reality of Arrival</h2>
+        </div>
+
+        <h3>First: Human Freedom and the Absolute Will of Allah (God)</h3>
+        <p>Existential vision reaches perfection when the mind grasps the precise balance between limited human will and the absolute Will of Allah (God). The human being is called upon to strive, adopt lawful means, and purify intention, while overarching decrees unfold according to the eternal knowledge and profound wisdom of Allah (God).</p>
+
+        <div class="aphorism-box">“Yours is to will what you will, yet nothing comes to be except what Allah (God) wills.”</div>
+
+        <div class="quran-card">
+          <p class="quran-verse">“And you do not will except that Allah (God) wills—Lord of the worlds.”</p>
+          <p class="quran-src">[Surah At-Takwir: 29]</p>
+        </div>
+
+        <h3>Second: Decreed Destiny Between Contentment and Surrender</h3>
+        <p>Decreed destiny is not a shackle that paralyzes human resolve; rather, it is a <strong>sanctuary of security and mercy</strong> surrounding the believer. Conscious surrender means striving with diligence and excellence in the realm of causes while the heart remains attached to the Originator of all causes, content with whatever Allah (God) decrees in the realm of outcomes.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Say: Never will we be struck except by what Allah (God) has decreed for us; He is our protector. And upon Allah (God) let the believers rely.”</p>
+          <p class="quran-src">[Surah At-Tawbah: 51]</p>
+        </div>
+
+        <h3>Third: The Reality of Arrival</h3>
+        <p><strong>Arrival</strong> is neither withdrawal from life nor claiming mystical stations; rather, it is the very essence of uprightness, clarity, and inner peace:</p>
+        <ol class="book-list">
+          <li><strong>Clarity of vision:</strong> The convergence of physical sight and inner insight at the Point of Clarity.</li>
+          <li><strong>Uprightness upon the path:</strong> Submission of the limbs to the heart and devotion of servitude solely to Allah (God).</li>
+          <li><strong>Tranquility of certainty:</strong> Severing fear of what is to come and grief over what has passed, as the servant’s desire harmonizes with what Allah (God) decrees in His creation.</li>
+        </ol>
+
+        <div class="quran-card">
+          <p class="quran-verse">“Unquestionably, [for] the allies of Allah (God) there will be no fear concerning them, nor will they grieve—those who believed and were fearing Allah (God).”</p>
+          <p class="quran-src">[Surah Yunus: 62–63]</p>
+        </div>
+      </article>
+
+      <!-- Conclusion -->
+      <article id="conclusion" class="chapter" style="border-bottom: none; margin-bottom: 10px; padding-bottom: 10px;">
+        <div class="chapter-banner">
+          <span class="chapter-tag">Conclusion</span>
+          <h2>The Essence of the Blessed Reading</h2>
+        </div>
+
+        <p>Thus the links of <strong>The Blessed Reading</strong> come together: a journey beginning with purifying intention and correcting purpose, setting forth from innate nature and self-knowledge, and utilizing all sciences and tools that Allah (God) has subjected in the modern era without dazzlement or isolation. It then unites physical sight and inner insight at <strong>the Point of Clarity</strong>, reading existence as an open book that speaks of wisdom and points toward the Supreme Purpose.</p>
+
+        <p>When this reading settles firmly within the heart, its bearer ascends to <strong>the Station of Witnessing</strong>, remains steadfast amid shifting circumstances, and surrenders to decreed destiny with certainty and contentment—attaining thereby <strong>the Reality of Arrival</strong>, where neither fear troubles the soul nor grief clouds its serenity, walking among people with light and a heart alive with the remembrance and gratitude of Allah (God) in private and in public.</p>
+
+        <div class="quran-card">
+          <p class="quran-verse">“The Day when there will not benefit [anyone] wealth or children—but only one who comes to Allah (God) with a sound heart.”</p>
+          <p class="quran-src">[Surah Ash-Shu‘ara: 88–89]</p>
+        </div>
+
+        <p style="text-align: center; font-weight: 700; font-size: 1.15rem; color: var(--mysterious-blue-mid); margin-top: 20px;">And all praise is due to Allah (God), Lord of the worlds, by Whose grace all righteous works are completed.</p>
+      </article>
+
+      <!-- Closing Salawat -->
+      <footer class="footer-salawat">
+        <p>May the peace, blessings, and grace of Allah (God) be upon our Master and Prophet Muhammad, his family, and all his companions ﷺ</p>
+        <p class="sub-footer">Bright Lights School Rhazi • The Blessed Reading: Key to Existential Knowledge</p>
+      </footer>
+    </div>
+  </main>
+
+</body>
+</html>

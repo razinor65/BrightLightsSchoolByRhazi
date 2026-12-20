@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نقطة نور في ليلة مظلمة — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  :root {
+    --blue-deep: #06122b;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Amiri", "Traditional Arabic", "Geeza Pro", Georgia, serif;
+    background: #06122b;
+    color: var(--text-ink);
+    line-height: 1.95;
+    min-height: 100vh;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px; background: #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .book-cover {
+    width: 100%; max-width: 440px; min-height: 560px;
+    background: #06122b;
+    border: 3px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.8), inset 0 0 28px rgba(212,175,55,0.2);
+    cursor: pointer; text-align: center; user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+  .cover-inner {
+    border: 1.5px solid rgba(212,175,55,0.75);
+    border-radius: 11px;
+    padding: 28px 20px;
+    min-height: 524px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover-basmala { color: var(--gold-bright); font-size: 1.35rem; font-weight: bold; }
+  .dot-ornament {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, var(--gold-bright) 45%, var(--gold-primary) 100%);
+    box-shadow: 0 0 18px 6px rgba(247,220,129,0.55);
+    margin: 14px auto;
+  }
+  .gold-line {
+    width: 72%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 12px auto;
+  }
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 2.35rem;
+    font-weight: bold;
+    line-height: 1.35;
+    margin: 10px 0;
+  }
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  .open-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #06122b;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 9px 26px;
+    border-radius: 25px;
+    margin-top: 18px;
+  }
+  .book-content { display: none; background-color: var(--ivory-paper); min-height: 100vh; }
+  #book-toggle:checked ~ .book-content { display: block; }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #06122b; border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  }
+  .bar-btn {
+    color: var(--gold-bright); text-decoration: none; font-size: 0.92rem;
+    padding: 5px 11px; border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .bar-btn:hover { background: var(--gold-primary); color: #06122b; font-weight: bold; }
+  .bar-btn-cover { background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #06122b; font-weight: bold; }
+  .reader-body { max-width: 820px; margin: 0 auto; padding: 32px 22px 70px; }
+  .book-banner {
+    text-align: center; padding: 26px 20px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-bottom: 28px;
+  }
+  .book-banner .basmala { font-size: 1.4rem; margin-bottom: 8px; }
+  .book-banner h1 { font-size: 2.35rem; margin: 6px 0; }
+  .book-banner .school { font-size: 1.25rem; color: var(--gold-primary); }
+  .card {
+    background: #ffffff; border: 1px solid #e5dcc5;
+    border-right: 5px solid #06122b; border-radius: 10px;
+    padding: 26px 24px; margin-bottom: 26px;
+  }
+  .dedication-box { background: var(--ivory-card); border: 1.5px solid var(--gold-primary); text-align: center; }
+  .dedication-basmala { font-size: 1.4rem; font-weight: bold; color: #06122b; margin-bottom: 10px; }
+  .toc-box { background: var(--ivory-card); border-right: 5px solid var(--gold-primary); }
+  .toc-list { list-style: none; margin-top: 12px; }
+  .toc-list li { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #d5cab0; }
+  .toc-list a { color: #06122b; text-decoration: none; font-size: 1.18rem; font-weight: bold; }
+  h2.sec-title { color: #06122b; font-size: 1.8rem; border-bottom: 2px solid var(--gold-primary); padding-bottom: 8px; margin-bottom: 18px; }
+  h3.sub-title { color: #14336b; font-size: 1.38rem; margin-top: 20px; margin-bottom: 8px; }
+  p { font-size: 1.22rem; margin-bottom: 14px; text-align: justify; }
+  ul { margin: 10px 26px 16px 0; font-size: 1.2rem; }
+  li { margin-bottom: 8px; }
+  .ayah {
+    background: #f9f5e8; border-right: 4px solid var(--gold-primary);
+    border-left: 1px solid #eadfb9; border-top: 1px solid #eadfb9; border-bottom: 1px solid #eadfb9;
+    padding: 15px 18px; margin: 18px 0; border-radius: 8px;
+    font-size: 1.32rem; color: #06122b; font-weight: bold; text-align: center;
+  }
+  .ayah-ref { display: block; font-size: 0.98rem; color: var(--gold-dark); margin-top: 5px; font-weight: normal; }
+  .wisdom {
+    background: #06122b; color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary); border-radius: 10px;
+    padding: 16px 20px; margin: 20px 0; text-align: center;
+    font-size: 1.28rem; font-weight: bold;
+  }
+  .salawat-footer {
+    text-align: center; padding: 22px 18px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-top: 30px; font-size: 1.25rem; font-weight: bold;
+  }
+  @media print {
+    .cover-wrapper, .sticky-bar { display: none !important; }
+    .book-content { display: block !important; }
+    body { background: #ffffff; }
+  }
+</style>
+<script>
+  function toggleBook(open) {
+    document.getElementById('book-toggle').checked = open;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" onclick="toggleBook(true)">
+    <div class="cover-inner">
+      <div>
+        <div class="cover-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="dot-ornament"></div>
+        <div class="gold-line"></div>
+      </div>
+      <div>
+        <h1 class="cover-title">نقطة نور في ليلة مظلمة</h1>
+        <div class="gold-line"></div>
+        <div class="cover-school">مدرسة الأنوار المشرقة غازي</div>
+      </div>
+      <div>
+        <span class="open-pill">اضغط على الكتاب لكي يفتح</span>
+      </div>
+    </div>
+  </label>
+</div>
+
+<div class="book-content">
+  <nav class="sticky-bar">
+    <label for="book-toggle" class="bar-btn bar-btn-cover" onclick="toggleBook(false)">العودة للغلاف</label>
+    <a href="#toc" class="bar-btn">الفهرس</a>
+    <a href="#sec-0" class="bar-btn">المقدمة</a>
+<a href="#sec-1" class="bar-btn">الباب الأول</a>
+<a href="#sec-2" class="bar-btn">الباب الثاني</a>
+<a href="#sec-3" class="bar-btn">الباب الثالث</a>
+<a href="#sec-4" class="bar-btn">الباب الرابع</a>
+<a href="#sec-5" class="bar-btn">الباب الخامس</a>
+<a href="#sec-6" class="bar-btn">الخاتمة</a>
+
+    <button class="bar-btn" onclick="window.print()">طباعة / PDF</button>
+  </nav>
+
+  <div class="reader-body">
+    <div class="book-banner">
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>نقطة نور في ليلة مظلمة</h1>
+      <div class="school">مدرسة الأنوار المشرقة غازي</div>
+    </div>
+
+    <section class="card dedication-box">
+      <h2 class="sec-title" style="border:none; margin-bottom:6px;">إهداء</h2>
+      <div class="dedication-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p style="text-align:center; margin-bottom:0;">على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، ونقطةَ نورٍ يهدي بها كلَّ حائرٍ في ظلمات هذا العصر إلى صراطه المستقيم.</p>
+    </section>
+
+    <section id="toc" class="card toc-box">
+      <h2 class="sec-title">فهرس المحتويات</h2>
+      <ul class="toc-list"><li><a href="#sec-0">المقدمة: حين يشتدّ الظلام، تكفي نقطةُ نور</a></li>
+<li><a href="#sec-1">الباب الأول: تشريح الليلة المظلمة في واقع الإنسان</a></li>
+<li><a href="#sec-2">الباب الثاني: حقيقة نقطة النور ومصدرها الرباني</a></li>
+<li><a href="#sec-3">الباب الثالث: تركيز البصيرة على نقطة النور لتبديد الحيرة</a></li>
+<li><a href="#sec-4">الباب الرابع: السير في ليلة الحياة بهدي نقطة النور</a></li>
+<li><a href="#sec-5">الباب الخامس: من نقطة النور إلى فجر اليقين وخدمة الإنسانية</a></li>
+<li><a href="#sec-6">الخاتمة: سرّ العنوان وجوهر الرسالة</a></li>
+</ul>
+    </section>
+
+    <section id="sec-0" class="card"><h2 class="sec-title">المقدمة: حين يشتدّ الظلام، تكفي نقطةُ نور</h2>
+    <div class="ayah">﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ۚ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ﴾<span class="ayah-ref">[سورة النور: 35]</span></div>
+    <p>الحمد لله الذي أخرج من شاء من عباده من الظلمات إلى النور، وجعل في الوحي الصافي هدايةً وبصيرةً للعالمين، والصلاة والسلام على رسوله المصطفى ﷺ، السراج المنير الذي أرسله الله رحمةً للبشرية ليبدد به ظلمات الجهل والوهم والتيه.</p>
+    <p>بعد أن أرسينا في السلسلة الرباعية لـ <strong>مدرسة الأنوار المشرقة غازي</strong> أركان البناء الشمولي للإنسان — <strong>القراءة المباركة</strong>، و<strong>النَّفْس</strong>، و<strong>القَلْب</strong>، و<strong>الذَّات</strong> — نخطو اليوم نحو مرحلةٍ جديدةٍ من البناء، نخاطب فيها الإنسان وهو يواجه واقع الحياة وتحدياتها في كتاب: <strong>«نقطة نور في ليلة مظلمة»</strong>.</p>
+    <h3 class="sub-title">لماذا «نقطة نور» في «ليلة مظلمة»؟</h3>
+    <p>لأن الظلام مهما اشتدّ وكثُف، فإنه ليس قوةً قائمةً بذاتها، بل هو مجرد <strong>غياب النور</strong>؛ ولذلك لا يحتاج الإنسان لطرد ظلمة ليلةٍ عابرة إلى شمسٍ تحرق عينيه دفعةً واحدة، بل تكفيه <strong>نقطةُ نورٍ صادقةٍ صافية</strong> تريه موضع قدميه، وتدلّه على الوجهة الصحيحة، وتمنحه اليقين بأن الفجر آتٍ لا محالة.</p>
+    </section>
+<section id="sec-1" class="card"><h2 class="sec-title">الباب الأول: تشريح الليلة المظلمة في واقع الإنسان</h2>
+    <h3 class="sub-title">أولاً: ما هي الليلة المظلمة التي يعيشها كثير من الناس؟</h3>
+    <p>ليست الليلة المظلمة هنا مجرد غياب الشمس عن الأفق، بل هي <strong>ظلمة الوعي والروح</strong> التي تلفّ الإنسان حين ينقطع عن نور الوحي الصافي، وتتعدد وجوه هذه الليلة في عصرنا الحديث:</p>
+    <ul>
+      <li><strong>ظلمة التشتت وطوفان المعلومات:</strong> حين يغرق العقل في بحرٍ من الأخبار والآراء المتناقضة، فيرى كل شيءٍ ولا يفهم شيئاً، وتضيع منه البوصلة.</li>
+      <li><strong>ظلمة الفلسفات المجزّأة:</strong> التي فصلت الظاهر عن الباطن، وحصرت الإنسان في المادة الصماء أو في الأوهام، فتركته فريسةً للقلق الوجودي والحيرة.</li>
+      <li><strong>ظلمة الغفلة واتباع الهوى:</strong> حين يغفل القلب عن خالقه، ويستسلم لنداء الرغبات العاجلة وتقليد الخلق دون بصيرة.</li>
+    </ul>
+    <div class="ayah">﴿أَوَمَن كَانَ مَيْتًا فَأَحْيَيْنَاهُ وَجَعَلْنَا لَهُ نُورًا يَمْشِي بِهِ فِي النَّاسِ كَمَن مَّثَلُهُ فِي الظُّلُمَاتِ لَيْسَ بِخَارِجٍ مِّنْهَا﴾<span class="ayah-ref">[سورة الأنعام: 122]</span></div>
+    <h3 class="sub-title">ثانياً: الخطر الحقيقي ليس في وجود الليلة، بل في الاستسلام لظلامها</h3>
+    <p>إن تعاقب الليل والنهار في الكون سنةٌ إلهيةٌ لحكمةٍ بالغة؛ وكذلك مرور الإنسان بلحظات الحيرة أو الشدة أو الابتلاء جزءٌ من طبيعة الحياة الدنيا. وإنما يقع الهلاك حين يعتاد الإنسان الظلام، أو يظن أن الليلة أبديةٌ لا فجر بعدها، فيُغمض عينيه عن <strong>نقطة النور</strong> التي أودعها الله في فطرته وأنزلها في كتابه.</p>
+    </section>
+<section id="sec-2" class="card"><h2 class="sec-title">الباب الثاني: حقيقة نقطة النور ومصدرها الرباني</h2>
+    <div class="wisdom">«وعلم الخلق كله نقطةُ نورٍ، ومِدادٌ للأقلام كلهم»</div>
+    <h3 class="sub-title">أولاً: علم الخلق كله نقطةُ نورٍ ومِدادٌ للأقلام كلهم</h3>
+    <p>حين يتأمل الإنسان في اتساع العلوم والمعارف التي أدركها البشر عبر القرون، قد يظن الجاهل أن علم الخلق بحرٌ لا ساحل له، فيُصاب بالغرور أو ينبهر بالمخلوقين؛ غير أن الحقيقة التي يكشفها الوحي الصافي هي أن <strong>علم الخلق كله—من أول الخليقة إلى آخرها—ليس إلا نقطةَ نورٍ واحدةٍ أفاضها الله من علمه المطلق، ومِداداً تستمد منه الأقلام كلُّها كتابتها وبيانها</strong>.</p>
+    <div class="ayah">﴿وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا﴾<span class="ayah-ref">[سورة الإسراء: 85]</span></div>
+    <div class="ayah">﴿قُل لَّوْ كَانَ الْبَحْرُ مِدَادًا لِّكَلِمَاتِ رَبِّي لَنَفِدَ الْبَحْرُ قَبْلَ أَن تَنفَدَ كَلِمَاتُ رَبِّي وَلَوْ جِئْنَا بِمِثْلِهِ مَدَدًا﴾<span class="ayah-ref">[سورة الكهف: 109]</span></div>
+    <p>إن إدراك هذه الحقيقة يضع كل شيء في موضعه الصحيح: يزول غرور العلماء والمفكرين لأن كل ما يكتبه قلمٌ إنما هو قطرةٌ من فيض الله وتوفيقه، وتطمئن النفس في ليلة الحيرة لأن نقطة النور التي أودعها الله في الوحي والفطرة كافيةٌ لهداية الإنسان.</p>
+    <h3 class="sub-title">ثانياً: منبع نقطة النور — الوحي الصافي والفطرة السوية</h3>
+    <p>لا تُستمد نقطة النور من أوهام الخيال ولا من الفلسفات المتناقضة، بل تنبثق من <strong>التقاء نور الوحي الصافي (القرآن الكريم) بنور الفطرة السوية</strong> في القلب المؤمن:</p>
+    <div class="ayah">﴿نُورٌ عَلَىٰ نُورٍ ۗ يَهْدِي اللَّهُ لِنُورِهِ مَن يَشَاءُ﴾<span class="ayah-ref">[سورة النور: 35]</span></div>
+    </section>
+<section id="sec-3" class="card"><h2 class="sec-title">الباب الثالث: تركيز البصيرة على نقطة النور لتبديد الحيرة</h2>
+    <h3 class="sub-title">أولاً: سرّ التركيز على النقطة الواحدة</h3>
+    <p>في الليلة المظلمة، إذا تشتت نظر السائر في كل اتجاه، تاه في الظلام وتعثرت خطواته؛ أما إذا <strong>ثبّت بصره وبصيرته على نقطة النور الواحدة</strong> أمامه، استقام سيره وانكشفت له معالم الطريق شيئاً فشيئاً.</p>
+    <ul>
+      <li><strong>تشتت النظر بين أبواب الخلق:</strong> يُورث القلق والحيرة والتمزق، لأن الخلق كلهم فقراء واقفون أمام باب الله.</li>
+      <li><strong>تركيز البصيرة على نقطة النور (توحيد الله والتمسك بكتابه):</strong> يجمع شمل الذات، ويُسكّن اضطراب القلب، ويحوّل الظلام المحيط إلى مجرد خلفيةٍ تزيد النقطة وضوحاً وإشراقاً.</li>
+    </ul>
+    <h3 class="sub-title">ثانياً: كيف تحفظ نقطة النور في قلبك من الانطفاء؟</h3>
+    <p>تظل نقطة النور متقدةً في ليلة الحياة بثلاثة أصولٍ ثابتة:</p>
+    <ol style="margin: 10px 26px 16px 0; font-size: 1.2rem;">
+      <li><strong>تجريد النية لله وحده:</strong> لأن الرياء وطلب حظ النفس غبارٌ يحجب ضوء النقطة.</li>
+      <li><strong>دوام الصلة بالقرآن الكريم تلاوةً وتدبراً:</strong> فهو المِداد الذي لا ينفد والذي يغذي نور القلب كل يوم.</li>
+      <li><strong>الشكر المطلق على نعمة الهداية والوجود:</strong> فمن شكر الله على قليل النور زاده الله نوراً وبصيرةً حتى يبلغ تمام الفجر.</li>
+    </ol>
+    <div class="ayah">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَآمِنُوا بِرَسُولِهِ يُؤْتِكُمْ كِفْلَيْنِ مِن رَّحْمَتِهِ وَيَجْعَل لَّكُمْ نُورًا تَمْشُونَ بِهِ﴾<span class="ayah-ref">[سورة الحديد: 28]</span></div>
+    </section>
+<section id="sec-4" class="card"><h2 class="sec-title">الباب الرابع: السير في ليلة الحياة بهدي نقطة النور</h2>
+    <h3 class="sub-title">أولاً: العلم الصادق أمانٌ من فزع الظلام</h3>
+    <p>حين يمشي الإنسان في ليلة الحياة بغير علمٍ ولا بصيرة، يتملكه <strong>فزع الظلام</strong>؛ فيخاف من المجهول، ويضطرب أمام تقلبات الأقدار، وتُرهبه الأوهام والظنون. أما حين يمتلك <strong>نقطة النور</strong> — وهي العلم النافع المستمد من الوحي الصافي والفطرة السوية — فإن هذا النور يبدد الفزع من قلبه؛ لأنه يبصر حقيقة الطريق، ويعلم أن لكل شيءٍ خالقاً حكيماً مدبراً لا يضيع عنده من لجأ إليه.</p>
+    <div class="ayah">﴿أَفَمَن يَمْشِي مُكِبًّا عَلَىٰ وَجْهِهِ أَهْدَىٰ أَمَّن يَمْشِي سَوِيًّا عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ﴾<span class="ayah-ref">[سورة الملك: 22]</span></div>
+    <h3 class="sub-title">ثانياً: قواعد السير المطمئن في ليلة الحياة</h3>
+    <ul>
+      <li><strong>التمييز بين الحقيقة والوهم:</strong> فلا ينخدع ببريق الدنيا الزائف ولا ييأس عند اشتداد الابتلاء، لأن نقطة النور تكشف له مآلات الأمور.</li>
+      <li><strong>العمل بالأسباب مع التوكل الكامل:</strong> يسعى في الحياة بعلمٍ وإتقان، وقلبه مطمئنٌ أن النتائج كلها بيد الله وحده.</li>
+      <li><strong>حفظ السكينة الداخلية أمام العواصف:</strong> مهما اشتدّت ظلمة الأحداث من حوله، تبقى نقطة النور مستقرةً في محراب قلبه تمنحه الأمان والرضا.</li>
+    </ul>
+    </section>
+<section id="sec-5" class="card"><h2 class="sec-title">الباب الخامس: من نقطة النور إلى فجر اليقين وخدمة الإنسانية</h2>
+    <h3 class="sub-title">أولاً: اتساع النور في القلب السليم</h3>
+    <p>لا تبقى نقطة النور صغيرةً جامدةً في قلب من رعاها بالقرآن والعمل الصالح؛ بل تتسع شيئاً فشيئاً حتى يمتلئ بها الصدر، وتتحول من ومضةٍ تهدي موضع القدم إلى <strong>فجرٍ من اليقين</strong> يُضيء للإنسان رؤيته الشمولية للوجود كله، فتتآلف في داخله الأركان الأربعة: <strong>القراءة المباركة، والنفس المزكّاة، والقلب السليم، والذات المجتمعة الشمل</strong>.</p>
+    <div class="ayah">﴿يَكَادُ زَيْتُهَا يُضِيءُ وَلَوْ لَمْ تَمْسَسْهُ نَارٌ ۚ نُّورٌ عَلَىٰ نُورٍ﴾<span class="ayah-ref">[سورة النور: 35]</span></div>
+    <h3 class="sub-title">ثانياً: حمل النور لإرشاد الحائرين في الحياة</h3>
+    <p>إن من أشرقت في قلبه نقطة النور وخرج من فزع الظلام إلى طمأنينة العلم والإيمان، يغدو بدوره <strong>مصباحاً نافعاً للإنسانية</strong>؛ يمدّ يد العون لكل تائهٍ في ليلة الحيرة، وينشر العلم النافع والكلمة الطيبة، مستيقناً أن كل ما يقدمه إنما هو من فضل الله ومداده.</p>
+    </section>
+<section id="sec-6" class="card"><h2 class="sec-title">الخاتمة: سرّ العنوان وجوهر الرسالة</h2>
+    <div class="ayah">﴿اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا يُخْرِجُهُم مِّنَ الظُّلُمَاتِ إِلَى النُّورِ﴾<span class="ayah-ref">[سورة البقرة: 257]</span></div>
+    <div class="ayah">﴿وَيَوْمَ يَحْشُرُهُمْ كَأَن لَّمْ يَلْبَثُوا إِلَّا سَاعَةً مِّنَ النَّهَارِ﴾<span class="ayah-ref">[سورة يونس: 45]</span></div>
+    <div class="wisdom">«الليلة الظلماء هي الحياة، والحياة كلها مهما طال زمنها كليلة؛ ونقطة النور هي العلم، والمخرج المطمئن من فزع الظلام؛ والطمأنينة في النور تكون لا في الظلمة»</div>
+    <p>في ختام هذا الكتاب يتجلى للقارئ <strong>سرّ العنوان</strong> الذي اجتمعت فيه حكمة الرحلة كلها:</p>
+    <ul>
+      <li><strong>فالليلة الظلماء هي الحياة:</strong> <strong>والحياة كلها مهما طال زمنها كليلة</strong> عابرة، بما فيها من اختباراتٍ وفتنٍ وتقلباتٍ وأوهامٍ تحيط بالإنسان من كل جانب إذا تُرك لهواه وجهله.</li>
+      <li><strong>ونقطة النور هي العلم:</strong> العلم الصادق المستمد من الوحي الصافي والفطرة السوية؛ وهو قطرةٌ من فيض الله ومِدادٌ للأقلام كلهم.</li>
+      <li><strong>وهي المخرج المطمئن من فزع الظلام:</strong> لأن <strong>الطمأنينة في النور تكون لا في الظلمة</strong>؛ فالعلم المقرون بالإيمان واليقين هو الذي يُنقذ الإنسان من وحشة الحيرة وخوف المجهول، ويُخرجه من فزع الظلام إلى برّ الأمان والسكينة والرضا عن الله رب العالمين.</li>
+    </ul>
+    <p>نسأل الله العليم الحكيم، الذي له العلم كله والقلم كله، أن يجعل هذا الكتاب نقطةَ نورٍ صادقةً في حياة كل قارئ، وأن ينفع به عباده في كل مكان، وأن يتقبله خالصاً لوجهه الكريم.</p>
+    <div class="salawat-footer">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

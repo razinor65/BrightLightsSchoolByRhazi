@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Soul: Freedom Within — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --blue-deep: #06122b;
+    --blue-accent: #14336b;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #9c7c16;
+    --ivory-paper: #fdfbf4;
+    --ivory-card: #f5efe0;
+    --text-ink: #182030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Times, serif;
+    background: #06122b;
+    color: var(--text-ink);
+    line-height: 1.82;
+    min-height: 100vh;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px 16px; background: #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .book-cover {
+    width: 100%; max-width: 440px; min-height: 560px;
+    background: #06122b;
+    border: 3px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.8), inset 0 0 28px rgba(212,175,55,0.2);
+    cursor: pointer; text-align: center; user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .book-cover:hover { transform: translateY(-4px); }
+  .cover-inner {
+    border: 1.5px solid rgba(212,175,55,0.75);
+    border-radius: 11px;
+    padding: 28px 20px;
+    min-height: 524px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover-basmala { color: var(--gold-bright); font-size: 1.05rem; font-weight: bold; line-height: 1.45; }
+  .gold-line {
+    width: 72%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 14px auto;
+  }
+  .cover-title {
+    color: var(--gold-bright);
+    font-size: 2.2rem;
+    font-weight: bold;
+    line-height: 1.3;
+    margin: 12px 0;
+  }
+  .cover-school {
+    color: var(--gold-primary);
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  .open-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #06122b;
+    font-weight: bold;
+    font-size: 1.02rem;
+    padding: 9px 24px;
+    border-radius: 25px;
+    margin-top: 18px;
+  }
+  .book-content { display: none; background-color: var(--ivory-paper); min-height: 100vh; }
+  #book-toggle:checked ~ .book-content { display: block; }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #06122b; border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  }
+  .bar-btn {
+    color: var(--gold-bright); text-decoration: none; font-size: 0.88rem;
+    padding: 5px 11px; border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .bar-btn:hover { background: var(--gold-primary); color: #06122b; font-weight: bold; }
+  .bar-btn-cover { background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #06122b; font-weight: bold; }
+  .reader-body { max-width: 840px; margin: 0 auto; padding: 32px 22px 70px; }
+  .book-banner {
+    text-align: center; padding: 26px 20px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-bottom: 28px;
+  }
+  .book-banner .basmala { font-size: 1.2rem; margin-bottom: 8px; }
+  .book-banner h1 { font-size: 2.25rem; margin: 6px 0; }
+  .book-banner .school { font-size: 1.2rem; color: var(--gold-primary); }
+  .card {
+    background: #ffffff; border: 1px solid #e5dcc5;
+    border-left: 5px solid #06122b; border-radius: 10px;
+    padding: 26px 24px; margin-bottom: 26px;
+  }
+  .dedication-box { background: var(--ivory-card); border: 1.5px solid var(--gold-primary); text-align: center; }
+  .dedication-basmala { font-size: 1.2rem; font-weight: bold; color: #06122b; margin-bottom: 10px; }
+  .toc-box { background: var(--ivory-card); border-left: 5px solid var(--gold-primary); }
+  .toc-list { list-style: none; margin-top: 12px; margin-left: 0; }
+  .toc-list li { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #d5cab0; }
+  .toc-list a { color: #06122b; text-decoration: none; font-size: 1.08rem; font-weight: bold; }
+  h2.sec-title { color: #06122b; font-size: 1.55rem; border-bottom: 2px solid var(--gold-primary); padding-bottom: 8px; margin-bottom: 18px; }
+  h3.sub-title { color: #14336b; font-size: 1.25rem; margin-top: 20px; margin-bottom: 8px; }
+  p { font-size: 1.12rem; margin-bottom: 14px; text-align: justify; }
+  ul, ol { margin: 10px 0 16px 26px; font-size: 1.1rem; }
+  li { margin-bottom: 8px; }
+  .ayah {
+    background: #f9f5e8; border-left: 4px solid var(--gold-primary);
+    border-right: 1px solid #eadfb9; border-top: 1px solid #eadfb9; border-bottom: 1px solid #eadfb9;
+    padding: 15px 18px; margin: 18px 0; border-radius: 8px;
+    font-size: 1.16rem; color: #06122b; font-weight: bold; text-align: center; font-style: italic;
+  }
+  .ayah-ref { display: block; font-size: 0.94rem; color: var(--gold-dark); margin-top: 5px; font-weight: normal; font-style: normal; }
+  .wisdom {
+    background: #06122b; color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary); border-radius: 10px;
+    padding: 16px 20px; margin: 20px 0; text-align: center;
+    font-size: 1.18rem; font-weight: bold;
+  }
+  .salawat-footer {
+    text-align: center; padding: 22px 18px; background: #06122b;
+    color: var(--gold-bright); border: 2px solid var(--gold-primary);
+    border-radius: 12px; margin-top: 30px; font-size: 1.15rem; font-weight: bold;
+  }
+  @media print {
+    .cover-wrapper, .sticky-bar { display: none !important; }
+    .book-content { display: block !important; }
+    body { background: #ffffff; }
+  }
+</style>
+<script>
+  function toggleBook(open) {
+    document.getElementById('book-toggle').checked = open;
+    window.scrollTo(0, 0);
+  }
+</script>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" onclick="toggleBook(true)">
+    <div class="cover-inner">
+      <div>
+        <div class="cover-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+        <div class="gold-line"></div>
+      </div>
+      <div>
+        <h1 class="cover-title">Free Soul: Freedom Within</h1>
+        <div class="gold-line"></div>
+        <div class="cover-school">Bright Lights School Rhazi</div>
+      </div>
+      <div>
+        <span class="open-pill">Click on the Book to Open</span>
+      </div>
+    </div>
+  </label>
+</div>
+
+<div class="book-content">
+  <nav class="sticky-bar">
+    <label for="book-toggle" class="bar-btn bar-btn-cover" onclick="toggleBook(false)">Back to Cover</label>
+    <a href="#toc" class="bar-btn">Contents</a>
+    <a href="#sec-0" class="bar-btn">Introduction</a>
+<a href="#sec-1" class="bar-btn">Chapter I</a>
+<a href="#sec-2" class="bar-btn">Chapter II</a>
+<a href="#sec-3" class="bar-btn">Chapter III</a>
+<a href="#sec-4" class="bar-btn">Chapter IV</a>
+<a href="#sec-5" class="bar-btn">Chapter V</a>
+<a href="#sec-6" class="bar-btn">Conclusion</a>
+
+    <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+  </nav>
+
+  <div class="reader-body">
+    <div class="book-banner">
+      <div class="basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <h1>Free Soul: Freedom Within</h1>
+      <div class="school">Bright Lights School Rhazi</div>
+    </div>
+
+    <section class="card dedication-box">
+      <h2 class="sec-title" style="border:none; margin-bottom:6px;">Dedication</h2>
+      <div class="dedication-basmala">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+      <p style="text-align:center; margin-bottom:0;">With the blessing and guidance of Allah (God); unto Allah (God) Most High we dedicate this book, asking Him by His mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a key to liberating souls from the bondage of illusion and whim unto the honor of servitude to Allah (God) alone.</p>
+    </section>
+
+    <section id="toc" class="card toc-box">
+      <h2 class="sec-title">Table of Contents</h2>
+      <ul class="toc-list"><li><a href="#sec-0">Introduction: The Illusion Outside and the Truth Within</a></li>
+<li><a href="#sec-1">Chapter I: The Innate Nature of Human Freedom and Its Wise Boundaries</a></li>
+<li><a href="#sec-2">Chapter II: The Hidden Prisons of the Soul and the Law of Desires</a></li>
+<li><a href="#sec-3">Chapter III: The Soaring of the Free Soul Across the Horizons and Receiving Truths</a></li>
+<li><a href="#sec-4">Chapter IV: Freedom of Thought, Reading, and Inner Insight</a></li>
+<li><a href="#sec-5">Chapter V: Living as a Free Soul in the World and Serving Humanity</a></li>
+<li><a href="#sec-6">Conclusion: True Liberation Through the Mercy of Allah (God) — A Dive Into the Depths of the Soul</a></li>
+</ul>
+    </section>
+
+    <section id="sec-0" class="card"><h2 class="sec-title">Introduction: The Illusion Outside and the Truth Within</h2>
+    <div class="ayah">“And say: The truth is from your Lord, so whoever wills—let him believe; and whoever wills—let him disbelieve.”<span class="ayah-ref">[Surah Al-Kahf: 29]</span></div>
+    <p>All praise is due to Allah (God), who created the human being in honor and bestowed upon them the blessing of choice, intellect, and inner insight; and may peace and blessings be upon His Chosen Messenger ﷺ, who was sent with pure revelation to liberate humanity from the worship of servants, idols, and whims unto the worship of the Lord of all servants alone, without partner.</p>
+    <p><strong>Bright Lights School Rhazi</strong> presents in this book—<strong>“Free Soul: Freedom Within”</strong>—a clear, luminous vision that restores true meaning to freedom after materialist philosophies and shifting desires distorted it.</p>
+    <h3 class="sub-title">Where Do People Err in Seeking Freedom?</h3>
+    <p>Most people seek freedom on the <strong>outside</strong>: in rebelling against boundaries, casting off values, or altering outward appearances, while their souls remain shackled on the <strong>inside</strong> by chains of desires, fear of people, blind imitation, and the bewilderment of ignorance. Yet the truth affirmed by pure revelation and sound innate nature (<em>Fitrah</em>) is that <strong>true freedom begins within</strong>; when the soul is liberated from within, it shines with light and serenity even if surrounded by outward constraints, whereas if enslaved from within, it remains a prisoner even if it possesses the entire world.</p>
+    </section>
+<section id="sec-1" class="card"><h2 class="sec-title">Chapter I: The Innate Nature of Human Freedom and Its Wise Boundaries</h2>
+    <h3 class="sub-title">First: Freedom Is an Inherent Reality Within Humanity</h3>
+    <p>The human being was not created as a lifeless machine compelled without will; rather, Allah (God) placed within human innate nature <strong>the freedom of choice, thought, reading, and expression</strong>. Through this inherent, authentic freedom, humanity became worthy of the trust of moral responsibility and accountable for intention and action.</p>
+    <ul>
+      <li><strong>Freedom of Reading and Observation:</strong> Opening one’s physical sight and inner insight to contemplate the signs of Allah (God) in the horizons and within oneself without blind imitation.</li>
+      <li><strong>Freedom of Thought and Expression:</strong> Engaging the intellect in seeking truth and expressing realities through wholesome words and clear explanation.</li>
+      <li><strong>Freedom of Heartfelt Orientation:</strong> Choosing willingly to turn toward Allah (God) in obedience and devotion.</li>
+    </ul>
+    <div class="ayah">“There shall be no compulsion in religion. The right course has become clear from the wrong.”<span class="ayah-ref">[Surah Al-Baqarah: 256]</span></div>
+    <h3 class="sub-title">Second: Bounded Freedom, Not Unrestrained Chaos</h3>
+    <p>Among the most dangerous modern fallacies is claiming that freedom means <strong>absolute boundlessness without limits</strong>. In this finely ordered universe, no creature possesses absolute capability or absolute freedom except Allah (God), the One, the Supreme. Human freedom is <strong>inherent, fixed, and governed by wise boundaries</strong> that safeguard humanity:</p>
+    <ol>
+      <li><strong>Divine and Sacred Boundaries:</strong> Drawn by the All-Knowing Creator out of mercy for His servants, so that a person neither destroys themselves nor wrongs others.</li>
+      <li><strong>Cosmic and Natural Laws:</strong> Governing the capacities of body, mind, time, and space.</li>
+      <li><strong>Moral and Innate Principles:</strong> Preventing freedom from turning into aggression or chaos that ruins human civilization.</li>
+    </ol>
+    <div class="ayah">“And you do not will except that Allah (God) wills—Lord of the worlds.”<span class="ayah-ref">[Surah At-Takwir: 29]</span></div>
+    <h3 class="sub-title">Third: The Wisdom Behind Governing Freedom</h3>
+    <p>Just as a river flows beneficially for people only between two banks that keep its waters from scattering and flooding, so too is the <strong>free soul</strong>: its freedom yields light and goodness only when flowing between the two banks of <strong>truthful knowledge</strong> and <strong>wise divine law</strong>. Once it overflows those banks, honored freedom turns into tyranny and whim that drowns its bearer in misery.</p>
+    </section>
+<section id="sec-2" class="card"><h2 class="sec-title">Chapter II: The Hidden Prisons of the Soul and the Law of Desires</h2>
+    <div class="wisdom">“The human being is a prisoner of oneself, and the soul is a prisoner of its desires; yet there is no blame in desires so long as a law governs and protects them.”</div>
+    <h3 class="sub-title">First: The Human Being Is a Prisoner of Oneself, and the Soul Is a Prisoner of Its Desires</h3>
+    <p>The harshest prisons in which a human being is confined are not built of stone and iron, but are the <strong>prisons within</strong>—where <strong>the human being becomes a prisoner of oneself, and the soul becomes a prisoner of its desires</strong>. Whenever a person yields to desires without measure, another shackle tightens around their neck until willpower fades and they become captive to cravings, fears, and imitation of others.</p>
+    <div class="ayah">“Have you seen the one who takes as his god his own desire? Then would you be responsible for him?”<span class="ayah-ref">[Surah Al-Furqan: 43]</span></div>
+    <h3 class="sub-title">Second: There Is No Blame in Desires So Long as a Law Governs and Protects Them</h3>
+    <p>Neither in the religion of Allah (God) nor in sound innate nature is there warfare against natural desires or deadening of life’s instincts; rather, the luminous truth is that <strong>there is no blame in desires so long as a law governs and protects them</strong>:</p>
+    <ul>
+      <li><strong>Divine Law Governs Them:</strong> Setting just limits that prevent excess and transgression, so desires never turn from a blessing into an instrument of ruin for body and spirit.</li>
+      <li><strong>And Divine Law Protects Them:</strong> Safeguarding them from degradation and waste, directing their energy toward building the earth, preserving lineage, and wholesome, lawful living.</li>
+    </ul>
+    <div class="ayah">“Beautified for people is the love of that which they desire—of women and sons, heaped-up sums of gold and silver, fine branded horses, and cattle and tilled land. That is the enjoyment of worldly life; but Allah (God) has with Him the best return.”<span class="ayah-ref">[Surah Ali ‘Imran: 14]</span></div>
+    <p>When desire submits to the law of pure revelation, it transforms from a jailer humiliating the human being into a faithful servant aiding them in fulfilling their purpose in life.</p>
+    </section>
+<section id="sec-3" class="card"><h2 class="sec-title">Chapter III: The Soaring of the Free Soul Across the Horizons and Receiving Truths</h2>
+    <div class="wisdom">“The free soul liberated from its illusory chains flies like a free bird whose nest is in the horizons, viewing truths from above without the fetters of illusion; and to its bearer—the free person—truths come lined up in ranks, introducing themselves.”</div>
+    <h3 class="sub-title">First: Like a Free Bird Whose Nest Is in the Horizons</h3>
+    <p>When the soul casts off its illusory chains—the chains of arrogance, heedlessness, attachment to creatures, and unbridled whim—the vast heavens open before it. It becomes <strong>like a free bird whose nest is in the horizons</strong>, unconfined by narrow worldly cages and unburdened by earthly illusions, <strong>viewing truths from above without the fetters of illusion</strong> and beholding the complete picture of existence with clarity and balance.</p>
+    <div class="ayah">“We will show them Our signs in the horizons and within themselves until it becomes clear to them that it is the truth.”<span class="ayah-ref">[Surah Fussilat: 53]</span></div>
+    <h3 class="sub-title">Second: To Its Bearer—the Free Person—Truths Come Lined Up in Ranks, Introducing Themselves</h3>
+    <p>When the soul ascends to this lofty station of inner liberation and pure servitude to Allah (God) alone, its bearer—<strong>the free person</strong>—no longer chases doubts or stumbles in conjecture; rather, <strong>truths come lined up in ranks, introducing themselves</strong>, crystal clear without ambiguity or confusion:</p>
+    <ul>
+      <li><strong>The reality of this world is unveiled:</strong> Taking from it without attachment, and parting from it without grief.</li>
+      <li><strong>The reality of creation is unveiled:</strong> Showing mercy and kindness to people without fearing them or placing hope in them apart from Allah (God).</li>
+      <li><strong>The reality of servitude is unveiled:</strong> Knowing that the perfection of freedom lies in complete submission to the One, Unique Creator in whose hand is the dominion of all things.</li>
+    </ul>
+    <div class="ayah">“And fear Allah (God), and Allah (God) teaches you. And Allah (God) is Knowing of all things.”<span class="ayah-ref">[Surah Al-Baqarah: 282]</span></div>
+    </section>
+<section id="sec-4" class="card"><h2 class="sec-title">Chapter IV: Freedom of Thought, Reading, and Inner Insight</h2>
+    <h3 class="sub-title">First: Liberating the Mind From Blind Imitation and Philosophical Illusions</h3>
+    <p>The freedom of the soul is never complete until the intellect is liberated from blind conformity and from the contradictions planted by fragmented philosophies that severed the apparent from the hidden. The free person reads existence with two seeing eyes—<strong>physical sight</strong> and <strong>inner insight</strong> united at <strong>the Point of Clarity</strong>—rejecting illusions that contradict pure revelation and weighing every idea by the scale of the Noble Qur’an and sound innate nature.</p>
+    <div class="ayah">“Say: Produce your proof, if you should be truthful.”<span class="ayah-ref">[Surah Al-Baqarah: 111]</span></div>
+    <h3 class="sub-title">Second: Freedom of Thought and Expression Under the Shelter of Truth</h3>
+    <p>When thought is illuminated by the light of revelation, <strong>freedom of thought, reading, and expression</strong> becomes an instrument for building and clear exposition rather than barren dispute—expressing truth with wholesome, beneficial words, free from fear of blame or craving for human praise.</p>
+    </section>
+<section id="sec-5" class="card"><h2 class="sec-title">Chapter V: Living as a Free Soul in the World and Serving Humanity</h2>
+    <h3 class="sub-title">First: Marks of the Free Person in Daily Life</h3>
+    <p>Whoever carries <strong>true inner freedom</strong> lives in this world with dignity and tranquility:</p>
+    <ul>
+      <li><strong>Serenity and Steadfastness of Heart:</strong> Unshaken by shifting circumstances, unbroken by worldly loss, and uncorrupted by worldly gain.</li>
+      <li><strong>Contentment With Allah (God) and Gratitude for Existence:</strong> Witnessing that every spark of knowledge, freedom, and success is pure grace from Allah (God).</li>
+      <li><strong>Mercy Toward Creation and Service to Humanity:</strong> Harboring neither envy nor malice, but overflowing with goodness and benefit for all people.</li>
+    </ul>
+    <div class="ayah">“Whoever does righteousness, whether male or female, while he is a believer—We will surely cause him to live a good life.”<span class="ayah-ref">[Surah An-Nahl: 97]</span></div>
+    </section>
+<section id="sec-6" class="card"><h2 class="sec-title">Conclusion: True Liberation Through the Mercy of Allah (God) — A Dive Into the Depths of the Soul</h2>
+    <div class="ayah">“And if not for the favor of Allah (God) upon you and His mercy, not one of you would have been pure, ever, but Allah (God) purifies whom He wills.”<span class="ayah-ref">[Surah An-Nur: 21]</span></div>
+    <div class="ayah">“To Allah (God) belongs the command before and after.”<span class="ayah-ref">[Surah Ar-Rum: 4]</span></div>
+    <div class="wisdom">“This liberation occurs only through the mercy of Allah (God) upon the human being, and the success of servants comes only from Allah (God). A person may know, yet remain unable to liberate oneself—and therein realizes that the entire command belongs to Allah (God) before and after; this is a special dive perceived by every diver into the hidden depths of the soul.”</div>
+    <p>At the conclusion of this book, after journeying through innate freedom, the law of desires, and the soaring of the free soul across the horizons, the human being stands before the deepest truth perceived by every sincere diver into the depths of the soul:</p>
+    <ul>
+      <li><strong>This liberation occurs only through the mercy of Allah (God) upon the human being, and the success of servants comes only from Allah (God):</strong> The freedom of the soul is not a self-made achievement independent of the Creator, but pure mercy and grace bestowed by Allah (God) upon whoever turns to Him in sincerity.</li>
+      <li><strong>A person may know, yet remain unable to liberate oneself:</strong> One may study sciences, recognize where the chains lie, and understand the causes of inner captivity, yet find oneself powerless by one’s own strength to break a single shackle of self and whim.</li>
+      <li><strong>And therein realizes that the entire command belongs to Allah (God) before and after:</strong> At that moment of human powerlessness, pure monotheism shines forth; one realizes with certainty that the entire command belongs to Allah (God) before and after, lays down self-reliance at the door of Allah (God), and draws strength from the Most Merciful, the All-Powerful—whereupon Allah (God) liberates them by His mercy with a freedom no earthly power could ever achieve.</li>
+      <li><strong>This is a special dive perceived by every diver into the hidden depths of the soul:</strong> A subtle reality never reached by those content with surface words, yet tasted and witnessed by everyone who dives with sincerity and humility into the depths of their soul—beholding their utter poverty before their Lord, and their Lord’s absolute self-sufficiency above all worlds.</li>
+    </ul>
+    <p>We ask Allah (God), the All-Knowing, the All-Wise—to whom belongs the command before and after—to encompass us in His vast mercy, to liberate our souls from every chain that veils us from Him, and to make this book a beneficial light for His servants, sincerely for His Noble Face.</p>
+    <div class="salawat-footer">May Allah (God) send peace, blessings, and grace upon our Master and Prophet Muhammad, and upon his family and all his companions; and all praise is due to Allah (God), Lord of the worlds.</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

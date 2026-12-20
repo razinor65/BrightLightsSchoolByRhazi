@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النعمة الخفية | مدرسة الأنوار المشرقة (غازي)</title>
+<style>
+  :root {
+    --royal-blue: #0D234A;
+    --royal-blue-mid: #173B7A;
+    --gold: #D4AF37;
+    --gold-soft: #F3E5AB;
+    --gold-dark: #8A6512;
+    --ivory: #FCF9F2;
+    --cream: #F6F0E2;
+    --ink: #1A1F29;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(180deg, #0D234A 0%, #16366E 50%, #0A1B38 100%);
+    font-family: 'Amiri', 'Traditional Arabic', 'Geeza Pro', 'Tahoma', serif;
+    color: var(--ink);
+    padding: 24px 14px 60px 14px;
+    line-height: 1.9;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  details.royal-book {
+    width: 100%;
+  }
+
+  details.royal-book > summary {
+    list-style: none;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  details.royal-book > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cover-card {
+    max-width: 540px;
+    margin: 0 auto 24px auto;
+    background: linear-gradient(165deg, #FFFDF8 0%, #F5EFE0 100%);
+    border: 3px solid var(--gold);
+    border-radius: 20px 8px 8px 20px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    position: relative;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .cover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(212, 175, 55, 0.35);
+  }
+
+  .cover-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    background: linear-gradient(to left, #0A1B38, #173B7A, #D4AF37);
+    border-radius: 0 5px 5px 0;
+  }
+
+  .cover-inner {
+    margin-right: 10px;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 32px 22px;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+  }
+
+  .school-name {
+    display: inline-block;
+    color: var(--royal-blue);
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 6px 22px;
+    border-top: 1.5px solid var(--gold);
+    border-bottom: 1.5px solid var(--gold);
+    margin-bottom: 22px;
+  }
+
+  .emblem-circle {
+    width: 124px;
+    height: 124px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    border: 3.5px solid var(--royal-blue-mid);
+    background: #FFFDF8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 3px var(--gold), 0 8px 24px rgba(13, 35, 74, 0.2);
+  }
+
+  .emblem-circle svg {
+    width: 78px;
+    height: 78px;
+  }
+
+  .book-title {
+    font-size: 3rem;
+    color: var(--royal-blue);
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .gold-rule {
+    width: 65%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), var(--royal-blue-mid), var(--gold), transparent);
+    margin: 14px auto;
+  }
+
+  .book-subtitle {
+    color: #2C3A52;
+    font-size: 1.15rem;
+    max-width: 400px;
+    margin: 0 auto 24px auto;
+    font-weight: 600;
+  }
+
+  .cover-action-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, #0D234A 0%, #1B448C 100%);
+    color: #FFFDF8;
+    border: 2px solid var(--gold);
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-size: 1.12rem;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(13, 35, 74, 0.3);
+  }
+
+  details.royal-book:not([open]) .label-when-open {
+    display: none;
+  }
+  details.royal-book[open] .label-when-closed {
+    display: none;
+  }
+  details.royal-book[open] .cover-action-pill {
+    background: linear-gradient(135deg, #E5C158 0%, #C29327 100%);
+    color: var(--royal-blue);
+  }
+
+  .book-body {
+    background: var(--ivory);
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: 32px 34px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+    animation: fadeSlide 0.35s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .blessing-box {
+    text-align: center;
+    background: linear-gradient(135deg, #0A1B38 0%, #173B7A 50%, #0A1B38 100%);
+    border: 2.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(10, 27, 56, 0.22);
+  }
+
+  .blessing-ornament {
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 6px;
+    margin-bottom: 6px;
+  }
+
+  .bismillah-text {
+    color: #FFFFFF;
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .salawat-text {
+    color: var(--gold-soft);
+    font-size: 1.18rem;
+    font-weight: bold;
+  }
+
+  .foundation-quote-box {
+    background: linear-gradient(180deg, #FFFDF7 0%, #F7EFE0 100%);
+    border: 2px solid var(--gold);
+    border-right: 6px solid var(--royal-blue);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 28px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(13, 35, 74, 0.08);
+  }
+
+  .foundation-label {
+    display: inline-block;
+    background: var(--royal-blue);
+    color: var(--gold-soft);
+    font-size: 0.92rem;
+    font-weight: bold;
+    padding: 3px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .foundation-quote-text {
+    color: var(--royal-blue);
+    font-size: 1.35rem;
+    font-weight: bold;
+    line-height: 1.95;
+  }
+
+  .toc-box {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(212, 175, 55, 0.6);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 34px;
+  }
+
+  .toc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--cream);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toc-header h2 {
+    color: var(--royal-blue);
+    font-size: 1.65rem;
+  }
+
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--ivory);
+    border: 1px solid rgba(23, 59, 122, 0.16);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+
+  .toc-row:hover {
+    background: #FFF9E6;
+    border-color: var(--gold);
+    transform: translateX(-4px);
+  }
+
+  .toc-badge {
+    background: var(--royal-blue);
+    color: var(--gold-soft);
+    padding: 3px 12px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    min-width: 96px;
+    text-align: center;
+  }
+
+  .toc-name {
+    flex: 1;
+    margin: 0 14px;
+    font-size: 1.12rem;
+    font-weight: bold;
+    color: var(--royal-blue);
+  }
+
+  .toc-go {
+    color: var(--gold-dark);
+    font-size: 0.92rem;
+    font-weight: bold;
+  }
+
+  .book-chapter {
+    padding-top: 26px;
+    margin-bottom: 36px;
+    border-top: 2px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .chap-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .chap-pill {
+    background: var(--royal-blue);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+  }
+
+  .back-toc {
+    color: var(--royal-blue-mid);
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .chap-title {
+    font-size: 1.9rem;
+    color: var(--royal-blue);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .chap-ornament {
+    text-align: center;
+    color: var(--gold-dark);
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+  }
+
+  .section-item {
+    background: #FFFFFF;
+    border-right: 4px solid var(--royal-blue-mid);
+    border-radius: 10px 0 0 10px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(13, 35, 74, 0.05);
+  }
+
+  .section-item h3 {
+    color: var(--royal-blue-mid);
+    font-size: 1.28rem;
+    margin-bottom: 8px;
+  }
+
+  .section-item p {
+    font-size: 1.2rem;
+    line-height: 2;
+    text-align: justify;
+    color: #1A1F29;
+  }
+
+  .bottom-close-bar {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 2px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .close-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #0D234A 0%, #1B448C 100%);
+    color: #FFFDF8;
+    border: 2px solid var(--gold);
+    padding: 11px 28px;
+    border-radius: 30px;
+    font-size: 1.08rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  @media (max-width: 650px) {
+    .book-body { padding: 20px 16px; }
+    .book-title { font-size: 2.35rem; }
+    .chap-title { font-size: 1.55rem; }
+    .foundation-quote-text { font-size: 1.18rem; }
+    .toc-row { flex-wrap: wrap; gap: 6px; }
+    .toc-name { margin: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container" id="top-cover">
+    
+    <details class="royal-book" id="royalBookDetails">
+      
+      <summary>
+        <div class="cover-card">
+          <div class="cover-inner">
+            <div class="school-name">مدرسة الأنوار المشرقة (غازي)</div>
+
+            <div class="emblem-circle">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="29" fill="none" stroke="#173B7A" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="25" fill="none" stroke="#173B7A" stroke-width="1" stroke-dasharray="3 2"/>
+                <polygon points="32,12 36.5,24.5 49.5,24.5 39,32.5 43,45 32,37 21,45 25,32.5 14.5,24.5 27.5,24.5" fill="#D4AF37" stroke="#8A6512" stroke-width="1.1"/>
+                <circle cx="32" cy="31" r="6" fill="#0D234A"/>
+              </svg>
+            </div>
+
+            <h1 class="book-title">النعمة الخفية</h1>
+            <div class="gold-rule"></div>
+            <p class="book-subtitle">
+              وقفة البصيرة في خرق الحُجُب، واجتماع العقل والقلب في نقطة البيان، والتسليم لمن بيده الملك المطلق
+            </p>
+
+            <span class="cover-action-pill">
+              <span class="label-when-closed">📖 اضغط على الغلاف لفتح الكتاب</span>
+              <span class="label-when-open">📕 اضغط على الغلاف لإغلاق الكتاب</span>
+            </span>
+          </div>
+        </div>
+      </summary>
+
+      <main class="book-body">
+        
+        <div class="blessing-box">
+          <div class="blessing-ornament">✦ ۞ ✦</div>
+          <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="salawat-text">اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</div>
+        </div>
+
+        <div class="foundation-quote-box">
+          <div class="foundation-label">✦ أصل الرسالة ومرتكز الكتاب ✦</div>
+          <p class="foundation-quote-text">
+            «يَقِفُ الْعَبْدُ وَقْفَةَ الرِّجَالِ، بِنَظْرَةٍ ثَاقِبَةٍ تَخْرِقُ الْحِجَابَ، يَرَى النِّعْمَةَ الْخَفِيَّةَ فِي الِابْتِلَاءِ، وَمَا يَفْعَلُ رَبُّكَ إِلَّا خَيْرًا... ﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ﴾»
+          </p>
+        </div>
+
+        <nav class="toc-box" id="top-index">
+          <div class="toc-header">
+            <h2>📜 فهرس الكتاب</h2>
+            <span style="color:#8A6512; font-weight:bold;">المقدمة وخمسة أبواب</span>
+          </div>
+          <div class="toc-list">
+            <a href="#chapter-0" class="toc-row"><span class="toc-badge">المقدمة</span><span class="toc-name">توطئة الكتاب: النعمة المتلفعة بالبلاء</span><span class="toc-go">اقرأ ⬅</span></a>
+<a href="#chapter-1" class="toc-row"><span class="toc-badge">الباب الأول</span><span class="toc-name">حجاب القشرة</span><span class="toc-go">اقرأ ⬅</span></a>
+<a href="#chapter-2" class="toc-row"><span class="toc-badge">الباب الثاني</span><span class="toc-name">الهمة ووقفة الرجال</span><span class="toc-go">اقرأ ⬅</span></a>
+<a href="#chapter-3" class="toc-row"><span class="toc-badge">الباب الثالث</span><span class="toc-name">نقطة البيان ومجمع العينين</span><span class="toc-go">اقرأ ⬅</span></a>
+<a href="#chapter-4" class="toc-row"><span class="toc-badge">الباب الرابع</span><span class="toc-name">من الجهل إلى التسليم</span><span class="toc-go">اقرأ ⬅</span></a>
+<a href="#chapter-5" class="toc-row"><span class="toc-badge">الباب الخامس</span><span class="toc-name">الخاتمة</span><span class="toc-go">اقرأ ⬅</span></a>
+          </div>
+        </nav>
+
+        
+    <section id="chapter-0" class="book-chapter">
+      <div class="chap-top">
+        <span class="chap-pill">المقدمة</span>
+        <a href="#top-index" class="back-toc">↑ العودة للفهرس</a>
+      </div>
+      <h2 class="chap-title">توطئة الكتاب: النعمة المتلفعة بالبلاء</h2>
+      <div class="chap-ornament"><span>✦ ۞ ✦</span></div>
+      
+        <div class="section-item">
+          <h3>❖ توطئة ومنهج الرسالة</h3>
+          <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ. تَأْتِي هَذِهِ الرِّسَالَةُ امْتِدَادًا لِمَنْهَجِ «مَدْرَسَةِ الْأَنْوَارِ الْمُشْرِقَةِ (غَازِي)» فِي الْقِرَاءَةِ الْبَصِيرَةِ لِلْوُجُودِ وَالْأَحْدَاثِ. إِنَّ أَكْثَرَ النَّاسِ يَقِفُونَ عِنْدَ ظَوَاهِرِ الْأَشْيَاءِ، فَإِذَا أَصَابَهُمْ مَرَضٌ أَوْ فَقْدٌ أَوْ شِدَّةٌ، ظَنُّوهَا شَرًّا مَحْضًا، فَيَتَسَلَّلُ إِلَى قُلُوبِهِمُ الْجَهْلُ وَالْقُنُوطُ. وَلَكِنَّ الحَقِيقَةَ الَّتِي تَكْشِفُهَا الْبَصِيرَةُ هِيَ أَنَّ كَثِيرًا مِنَ النِّعَمِ الْعُظْمَى تَأْتِي مُتَلَفِّعَةً بِثَوْبِ الْبَلَاءِ؛ تَخْتَبِئُ رَحْمَتُهَا خَلْفَ قِشْرَةٍ ظَاهِرَةٍ لَا يَخْتَرِقُهَا إِلَّا مَنْ أَنَارَ اللَّهُ قَلْبَهُ وَعَقْلَهُ.</p>
+        </div>
+        <div class="section-item">
+          <h3>❖ بناء الكتاب وثمرته</h3>
+          <p>نضع بين يدي القارئ هذا السِّفر في خمسة أبواب مترابطة؛ تبدأ بكشف حجاب القشرة والتهافت وراء الألوان، ثم تبين سر «وقفة الرجال» والهمة التي تخرق الحُجُب العارضة إلى المنتهى، وتغوص في «نقطة البيان» حيث يجتمع العقل والقلب لقطع الشك باليقين، ثم ترسم طريق الخروج من الجهل إلى التسليم بالثقة بالرحمن الرحيم، وتُختتم بمقام التجرد والنظر بنظرة الحق وصمت الرضا والشكر المطلق لمن بيده الملك المطلق.</p>
+        </div>
+    </section>
+
+    <section id="chapter-1" class="book-chapter">
+      <div class="chap-top">
+        <span class="chap-pill">الباب الأول</span>
+        <a href="#top-index" class="back-toc">↑ العودة للفهرس</a>
+      </div>
+      <h2 class="chap-title">حجاب القشرة — التهافت وراء الألوان والغفلة عن الجوهر</h2>
+      <div class="chap-ornament"><span>✦ ۞ ✦</span></div>
+      
+        <div class="section-item">
+          <h3>❖ الناس وراء الألوان تتهافت</h3>
+          <p>إنَّ أول حجابٍ يحجب الإنسان عن رؤية النعمة الخفية هو «حجاب القشرة الظاهرة»؛ وهو اتِّباع المظاهر والانشغال بها عن الجوهر والحقيقة. فالبصر المجرد ينخدع بالبريق الخارجي، والناس وراء الألوان تتهافت؛ يطلبون الزخرف الظاهر في كل شيء، ويحكمون على الأحداث والأقدار من خلال لونها الخارجي القريب، فإذا رأوا لوناً زاهياً اطمأنوا وإن كان يخفي فراغاً، وإذا رأوا لوناً قاتماً في صورة شدةٍ أو ابتلاءٍ جزعوا وهلعوا وغفلوا عما في باطنه من حفظٍ وعناية.</p>
+        </div>
+        <div class="section-item">
+          <h3>❖ الثوب يستر العورة لا الألوان</h3>
+          <p>وتتجلى الحقيقة في ميزان البصيرة حين نتأمل وظيفة الثوب: «فالثوب يستر العورة لا الألوان». إن الغاية الجوهرية من الثوب هي الستر والصيانة والحماية، أما اللون فليس إلا قشرةً خارجيةً لا تقوم مقام الستر ولا تغني عنه شيئاً. وكذلك أقدار الله وأحداث الحياة؛ فإن جوهرها هو حفظ القلب وصيانة الإنسان وتهذيبه، ومن يقف عند «لون الحدث» في صورته الظاهرة يفقد إدراك «نعمة الستر والرحمة» التي يحملها ذلك الحدث في باطنه.</p>
+        </div>
+    </section>
+
+    <section id="chapter-2" class="book-chapter">
+      <div class="chap-top">
+        <span class="chap-pill">الباب الثاني</span>
+        <a href="#top-index" class="back-toc">↑ العودة للفهرس</a>
+      </div>
+      <h2 class="chap-title">الهمة ووقفة الرجال — خرق الحُجُب العارضة إلى المنتهى</h2>
+      <div class="chap-ornament"><span>✦ ۞ ✦</span></div>
+      
+        <div class="section-item">
+          <h3>❖ الهمة سبب وراء وقفة الرجال</h3>
+          <p>البلاء في ظاهره يبدو هواءً بارداً وعاصفةً تزلزل الحياة (مرض، فقد، شدة)، والعوام يقفون عند هذا السطح فيصيبهم الجهل والقنوط. أما العبد المؤمن فيقف «وقفة الرجال»؛ وهي أوج الشجاعة الروحية والثبات الإيماني، وأدقّ تعبير عن مقام «الرضا والتسليم» في ميزان الشرع الصافي. والسبب الحقيقي وراء وقفة الرجال هذه هو «الهمة»؛ تلك القوة القلبية الرفيعة التي تأنف من الاستسلام للوهم أو السقوط في القنوط. ولا تكون الهمة صادقةً راسخةً إلا باجتماع ركنين عظيمين: الإيمان بالله الذي يملأ القلب نوراً وثقةً، والعزم الصادق الذي يحسم التردد ويمضي نحو الحق دون التراجع.</p>
+        </div>
+        <div class="section-item">
+          <h3>❖ الحُجُب عوارض تقطع الطريق إلا على أصحاب الهمم</h3>
+          <p>إن وقفة الرجال هي النفاذ بالنور الإلهي المصاحب للذكر، لرؤية «النعمة الخفية» المتلفعة بالبلاء؛ فالنظرة الثاقبة التي يمتلكها صاحب الهمة لا تتوقف عند ظاهر البلاء، بل «تخرق الحجاب للمنتهى»؛ أي تنفذ ببصيرتها إلى الغاية النهائية والحكمة الكبرى التي أرادها الله في ختام الأمر. أما الحُجُب والشدائد والمظاهر القاسية، فليست جدراناً مسدودةً كما يظن العوام، بل «الحُجُب عوارض تقطع الطريق إلا على أصحاب الهمم»؛ فهي تعيق أصحاب النفوس الضعيفة وتردّهم إلى القنوط، بينما يتجاوزها أصحاب الهمم العالية ليصلوا إلى النعمة الخفية المستقرة في المنتهى.</p>
+        </div>
+    </section>
+
+    <section id="chapter-3" class="book-chapter">
+      <div class="chap-top">
+        <span class="chap-pill">الباب الثالث</span>
+        <a href="#top-index" class="back-toc">↑ العودة للفهرس</a>
+      </div>
+      <h2 class="chap-title">نقطة البيان ومجمع العينين — قطع الشك باليقين</h2>
+      <div class="chap-ornament"><span>✦ ۞ ✦</span></div>
+      
+        <div class="section-item">
+          <h3>❖ مجمع العينين اللتين لا تفترقان</h3>
+          <p>هذه الوقفة والنظرة الثاقبة لا تتأتى للعوام، بل هي شأن العبد الحر الذي اجتمع عقله وقلبه في «نقطة البيان»؛ حيث تخرق بصيرته القشرة الخارجية للأحداث ليرى لُبّ الحقائق. إن تمام الرؤية لا يتحقق بعينٍ واحدة، بل باجتماع العقل السليم والقلب الحي في بؤرةٍ واحدةٍ هي «نقطة البيان»؛ فـ«نقطة البيان مجمع العينين، عليها لا يفترقان». عين العقل تُبصر النظام والأسباب، وعين القلب تُبصر الحكمة والغاية، وعندما تلتقيان في نقطة البيان تنكشف الحقيقة كاملةً بلا ازدواجية ولا اضطراب، فيحصل «قطع الشك باليقين» الذي لا يتزعزع أمام الشبهات أو الظواهر المضللة.</p>
+        </div>
+        <div class="section-item">
+          <h3>❖ الوحدة والطمأنينة في الأزمات</h3>
+          <p>في ساعات الأزمات واشتداد البلاء، يتنازع أكثر الناس بين قلق عقولهم وخوف قلوبهم؛ أما من تحققت له نقطة البيان، فإن عقله وقلبه «هم فيه واحدٌ لا يتنازعان، وفي الأزمات مطمئنان ومتوحدان». بهذا التوحد الداخلي بين العقل والقلب، يرى الإنسان النعمة الخفية في قلب المحنة بوضوح اليقين، فتسكن جوارحه ويستقر قلبه في أشد اللحظات صعوبة.</p>
+        </div>
+    </section>
+
+    <section id="chapter-4" class="book-chapter">
+      <div class="chap-top">
+        <span class="chap-pill">الباب الرابع</span>
+        <a href="#top-index" class="back-toc">↑ العودة للفهرس</a>
+      </div>
+      <h2 class="chap-title">من الجهل إلى التسليم — اليقين بتدبير الرحمن الرحيم</h2>
+      <div class="chap-ornament"><span>✦ ۞ ✦</span></div>
+      
+        <div class="section-item">
+          <h3>❖ جذر تفضيل التدبير القاصر</h3>
+          <p>إنما يضطرب الإنسان أمام أقدار الله حين يغتر برأيه المحدود، و«الجاهل بالله وبنفسه يفضّل تدبيره القاصر على تدبير الله الحكيم». فهو يجهل حدود نفسه وعجزها عن الإحاطة بعواقب الأمور، ويجهل كمال علم الله وحكمته ورحمته بعباده، فيظن أن ما يختاره لنفسه في الظاهر هو الأنفع، مع أن بصره لا يجاوز اللحظة الراهنة.</p>
+        </div>
+        <div class="section-item">
+          <h3>❖ عين الخير في الباطن والثقة بالرحمن الرحيم</h3>
+          <p>وحين يجتمع القلب والعقل على البصيرة، تتجلى للعبد الآية الكريمة حيّةً تخاطبه بنفسها: ﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ﴾، فيشهد بعين حقيقته أن تدبير الله له خيرٌ من تدبيره لنفسه، وأن المحنة لم تكن إلا منحةً في ثوب ابتلاء. وهكذا «يدرك القلب والعقل أن كل ما يكرهه في الظاهر إنما هو عين الخير في الباطن، بيقين قول الله ربه، وما يفعل ربك إلا بالحق والرحمة، فتخرجه من جهله بالأمور إلى تسليمه لله، ولا يكون ذلك إلا بثقته ويقينه بالله ربه الرحمن الرحيم»؛ فالثقة برحمة الله وحكمته هي الجسر الذي يعبر به العبد من ظلمة الجهل والاعتراض إلى نور التسليم والسكينة.</p>
+        </div>
+    </section>
+
+    <section id="chapter-5" class="book-chapter">
+      <div class="chap-top">
+        <span class="chap-pill">الباب الخامس</span>
+        <a href="#top-index" class="back-toc">↑ العودة للفهرس</a>
+      </div>
+      <h2 class="chap-title">الخاتمة — نظرة الحق وصمت الرضا والشكر المطلق</h2>
+      <div class="chap-ornament"><span>✦ ۞ ✦</span></div>
+      
+        <div class="section-item">
+          <h3>❖ التجرد من النظرة القاصرة إلى نظرة الحق</h3>
+          <p>تصل رحلة البصيرة في «مدرسة الأنوار المشرقة (غازي)» إلى ذروتها العليا حين يتحرر العبد من ضيق رؤيته الشخصية، و«ينظر الإنسان بنظرة الحق متجرداً من نظرته». فمتى نظر العبد إلى الوجود بعين هواه واستعجاله ضاق صدره، ومتى تجرد من نظرته القاصرة ونظر بميزان الحق والحكمة الإلهية، رأى كمال التدبير وتناسق الأقدار، وأبصر النعمة الخفية ساطعةً في كل قضاء.</p>
+        </div>
+        <div class="section-item">
+          <h3>❖ صمت الرضا والشكر المطلق لمن بيده الملك المطلق</h3>
+          <p>وعند هذا المقام الرفيع، ينقطع ضجيج الشكوى والاعتراض، «فيصمت بصمت الرضا والشكر المطلق لله سبحانه من بيده الملك المطلق». إنه صمت الهيبة والطمأنينة والإقرار التام بأن الملك كله لله، يتصرف في ملكه بحكمته ورحمته، وأن كل ما يقدره سبحانه خيرٌ ونعمةٌ تستوجب الشكر والامتنان المطلق في كل حال. وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَصَلَّى اللَّهُ وَسَلَّمَ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ أَجْمَعِينَ.</p>
+        </div>
+    </section>
+
+        <div class="bottom-close-bar">
+          <a href="#top-cover" class="close-link" onclick="document.getElementById('royalBookDetails').removeAttribute('open');">
+            ↑ العودة إلى الغلاف لإغلاق الكتاب
+          </a>
+        </div>
+
+      </main>
+
+    </details>
+
+  </div>
+
+</body>
+</html>

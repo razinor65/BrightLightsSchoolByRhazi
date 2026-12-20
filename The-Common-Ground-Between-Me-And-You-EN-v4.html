@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Common Ground Between Me and You — Bright Lights School Rhazi</title>
+<style>
+  :root {
+    --royal-navy: #06122b;
+    --royal-navy-light: #0d2149;
+    --royal-gold: #d4af37;
+    --royal-gold-bright: #f7dc81;
+    --royal-gold-dim: rgba(212, 175, 55, 0.35);
+    --paper-bg: #fdfbf7;
+    --text-main: #1b2432;
+    --text-muted: #526075;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #030917;
+    color: var(--text-main);
+    font-family: Georgia, "Times New Roman", Times, serif;
+    line-height: 1.85;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover View */
+  .cover-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #0c1f45 0%, #030917 100%);
+  }
+
+  #book-toggle:checked ~ .cover-wrapper {
+    display: none;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 480px;
+    min-height: 560px;
+    background: linear-gradient(145deg, #081838 0%, var(--royal-navy) 55%, #040d21 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(212, 175, 55, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    text-align: center;
+  }
+
+  .inner-frame {
+    border: 1px solid var(--royal-gold-dim);
+    border-radius: 6px;
+    padding: 38px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+
+  .corner-ornament {
+    width: 18px;
+    height: 18px;
+    border-color: var(--royal-gold-bright);
+    border-style: solid;
+    position: absolute;
+  }
+  .tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  .emblem {
+    margin-top: 8px;
+  }
+
+  .cover-title-block {
+    margin: auto 0;
+  }
+
+  .cover-subtitle {
+    font-size: 0.92rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--royal-gold);
+    margin-bottom: 14px;
+    font-weight: normal;
+  }
+
+  .cover-title {
+    font-size: 2.15rem;
+    line-height: 1.28;
+    font-weight: bold;
+    background: linear-gradient(180deg, var(--royal-gold-bright) 0%, var(--royal-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.15);
+    margin-bottom: 18px;
+  }
+
+  .gold-divider {
+    width: 110px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--royal-gold-bright), transparent);
+    margin: 0 auto 22px auto;
+  }
+
+  .open-btn {
+    display: inline-block;
+    padding: 11px 30px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 30px;
+    color: var(--royal-gold-bright);
+    background: rgba(212, 175, 55, 0.08);
+    font-size: 0.98rem;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+
+  .open-btn:hover {
+    background: var(--royal-gold);
+    color: var(--royal-navy);
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(247, 220, 129, 0.45);
+  }
+
+  .school-footer {
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    color: var(--royal-gold-bright);
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  /* Interior Book View */
+  .book-interior {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--paper-bg);
+    padding-bottom: 70px;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--royal-navy);
+    border-bottom: 2px solid var(--royal-gold);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(6, 18, 43, 0.25);
+  }
+
+  .top-bar-title {
+    color: var(--royal-gold-bright);
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+    font-weight: bold;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .bar-btn {
+    padding: 6px 16px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 20px;
+    color: var(--royal-gold-bright);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .bar-btn:hover {
+    background: var(--royal-gold);
+    color: var(--royal-navy);
+    font-weight: bold;
+  }
+
+  .reading-container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 46px 28px 40px 28px;
+  }
+
+  /* Opening Header inside the book */
+  .book-opening-header {
+    text-align: center;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .bismillah-header {
+    font-family: "Amiri", "Traditional Arabic", "Scheherazade New", Georgia, serif;
+    font-size: 1.95rem;
+    color: var(--royal-navy);
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    direction: rtl;
+  }
+
+  .school-header-title {
+    font-size: 1.22rem;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #9e7b18;
+    margin-bottom: 18px;
+  }
+
+  .toc-heading {
+    font-size: 1.65rem;
+    color: var(--royal-navy);
+    font-weight: bold;
+    margin-bottom: 18px;
+  }
+
+  .toc-list {
+    list-style: none;
+    text-align: left;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .toc-list li {
+    margin-bottom: 9px;
+    border-bottom: 1px dotted rgba(6, 18, 43, 0.18);
+    padding-bottom: 5px;
+  }
+
+  .toc-list a {
+    color: var(--royal-navy);
+    text-decoration: none;
+    font-size: 1.03rem;
+    display: block;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+
+  .toc-list a:hover {
+    color: #9e7b18;
+    padding-left: 6px;
+  }
+
+  /* Continuous Narrative Prose */
+  .chapter-section {
+    margin-top: 34px;
+  }
+
+  .chapter-title {
+    font-size: 1.5rem;
+    color: var(--royal-navy);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    font-weight: bold;
+  }
+
+  p {
+    font-size: 1.12rem;
+    margin-bottom: 18px;
+    text-align: justify;
+    color: var(--text-main);
+  }
+
+  .scripture-quote {
+    margin: 22px 18px;
+    padding-left: 18px;
+    border-left: 3px solid var(--royal-gold);
+    font-style: italic;
+    color: var(--royal-navy-light);
+    font-size: 1.08rem;
+  }
+
+  .dedication-end {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(212, 175, 55, 0.5);
+  }
+
+  .dedication-end h2 {
+    font-size: 1.45rem;
+    color: var(--royal-navy);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .final-blessing {
+    text-align: center;
+    font-weight: bold;
+    color: var(--royal-navy);
+    margin-top: 24px;
+    font-size: 1.12rem;
+  }
+
+  @media print {
+    .top-bar, .cover-wrapper {
+      display: none !important;
+    }
+    .book-interior {
+      display: block !important;
+      background: #ffffff;
+    }
+    .reading-container {
+      max-width: 100%;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Royal Navy Blue & Gold Cover -->
+<div class="cover-wrapper">
+  <div class="book-cover">
+    <div class="inner-frame">
+      <span class="corner-ornament tl"></span>
+      <span class="corner-ornament tr"></span>
+      <span class="corner-ornament bl"></span>
+      <span class="corner-ornament br"></span>
+
+      <div class="emblem">
+        <svg width="64" height="40" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="20" r="13" stroke="#f7dc81" stroke-width="1.8"/>
+          <circle cx="40" cy="20" r="13" stroke="#d4af37" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <div class="cover-title-block">
+        <div class="cover-subtitle">A Journey Beyond Solitude</div>
+        <h1 class="cover-title">The Common Ground<br>Between Me and You</h1>
+        <div class="gold-divider"></div>
+        <label for="book-toggle" class="open-btn">Open Book &rarr;</label>
+      </div>
+
+      <div class="school-footer">Bright Lights School Rhazi</div>
+    </div>
+  </div>
+</div>
+
+<!-- Book Interior -->
+<div class="book-interior">
+  <div class="top-bar">
+    <span class="top-bar-title">The Common Ground Between Me and You</span>
+    <div class="top-bar-actions">
+      <button class="bar-btn" onclick="window.print()">Print / PDF</button>
+      <label for="book-toggle" class="bar-btn">Close Cover</label>
+    </div>
+  </div>
+
+  <div class="reading-container">
+    <!-- Opening Header: Bismillah -> School Name -> Table of Contents -->
+    <div class="book-opening-header">
+      <div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="school-header-title">Bright Lights School Rhazi</div>
+      <h2 class="toc-heading">Table of Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#intro">Introduction: A Message That Opens the Door of Closed Solitude</a></li>
+        <li><a href="#ch1">Chapter I: The Greatest Common Ground — One Creator Who Brought Us Both Into Being</a></li>
+        <li><a href="#ch2">Chapter II: Common Ground in Origin — Created From a Single Soul</a></li>
+        <li><a href="#ch3">Chapter III: Common Ground in the Law of Life and Stages of Age</a></li>
+        <li><a href="#ch4">Chapter IV: Common Ground in Conscience and Innate Nature — The Soul’s Longing for Truth and Peace</a></li>
+        <li><a href="#ch5">Chapter V: Common Ground in Daily Life and Trials — Our Joys and Sorrows Are One</a></li>
+        <li><a href="#ch6">Chapter VI: Common Ground in Passage and Destination — Our Journey Is One Toward Allah (God)</a></li>
+        <li><a href="#conclusion">Conclusion: From Closed Solitude to the Vastness of Brotherhood and Light</a></li>
+        <li><a href="#dedication">Dedication</a></li>
+      </ul>
+    </div>
+
+    <!-- Introduction -->
+    <div id="intro" class="chapter-section">
+      <h2 class="chapter-title">Introduction: A Message That Opens the Door of Closed Solitude</h2>
+      <p>Often a human being walks through the streets of this vast world carrying a hidden sense of loneliness and estrangement inside their chest. They imagine that no one else feels their worries, that their experience in life is isolated from the experiences of others, and that differences in language, color, homeland, or circumstance have built high walls between them and the rest of humanity that can never be crossed. Thus many people close themselves inside the narrow circle of their own ego, until the wide universe feels cramped around them and the burdens of life grow heavy because they carry them alone in bleak psychological isolation.</p>
+      <p>From this reality, <strong>Bright Lights School Rhazi</strong> presents this book—<strong>The Common Ground Between Me and You</strong>—to be a gentle hand knocking softly and sincerely upon the door of that closed solitude, saying to every human being upon the earth, regardless of name, color, nation, or era: Come, let us look together not at what divides us on the surface, but at the <strong>great common ground that unites me and you</strong> in the depths.</p>
+      <p>When a person reflects with the calm eye of insight, they discover that what unites human beings is far greater, deeper, and more enduring than anything they imagine to be a cause for division or estrangement. There is One Creator who brought us all into existence, one origin from which we descended, one law of life governing us all, and one innate nature beating inside our chests with love, fear, hope, and the search for rest. The moment the reader recognizes this vast common ground, their spirit expands, the weight of isolation lifts from their chest, and they find themselves in warmth, serenity, and peace they have never tasted before.</p>
+    </div>
+
+    <!-- Chapter I -->
+    <div id="ch1" class="chapter-section">
+      <h2 class="chapter-title">Chapter I: The Greatest Common Ground — One Creator Who Brought Us Both Into Being</h2>
+      <p>The very first and greatest common ground uniting me and you, and uniting every human being who has ever walked upon this earth from the dawn of history until Allah (God) inherits the earth and all who are upon it, is that <strong>we have One Creator</strong> who brought us out of nothingness purely out of grace, generosity, and mercy. No separate lord created you while another lord created me; you are not sustained from a sky different from mine, nor do you breathe air other than the air Allah (God) has subjugated for all. Both of us entered this existence by the power of the One Supreme Creator, and both of us depend in every breath we draw and every beat of our heart upon His care and provision.</p>
+      <p>Look at the sun when it rises in the morning: it sends its warmth and light upon everyone without distinction between rich and poor, or near and far. Look at the rain when it descends from the sky: it revives the earth for everyone and fills the rivers and wells so that every living being upon the face of the earth may drink. This all-embracing divine generosity tells us in a silent yet eloquent language that the One Creator has made us partners in His bounty, partners in His grace, and partners in our dependence and poverty before Him.</p>
+      <p>When it settles firmly in your awareness that the One who created you and fashioned you in the best of forms is the very same One who created every human being you see before you, your outlook toward people transforms completely. You no longer see the other as a stranger or an adversary; rather, you see in them the handiwork of the One Creator and a living sign of His artistry and mercy. Hearts soften, harshness dissolves, and deep respect and sincere kinship take their place.</p>
+    </div>
+
+    <!-- Chapter II -->
+    <div id="ch2" class="chapter-section">
+      <h2 class="chapter-title">Chapter II: Common Ground in Origin — Created From a Single Soul</h2>
+      <p>Alongside our shared bond in the One Creator, another common ground unites me and you—no less profound and beautiful—which is that <strong>all of humanity was created from a single soul</strong>. We are all children of one origin, branches of one human tree whose boughs have stretched across the east and west of the earth, varying in the colors of their leaves, tongues, and cultures, yet sharing one root, one water, and one essence.</p>
+      <div class="scripture-quote">“O humanity, be mindful of your Lord who created you from a single soul, and created from it its mate, and dispersed from both of them many men and women.” — Quran (4:1)</div>
+      <p>This single origin means simply and unmistakably that between me and you there is a true bond of kinship that neither geography, nor borders, nor differences of complexion can ever erase. Tears of joy and tears of sorrow in my eyes are the very same in yours; the quickening of the heart in moments of fear and moments of safety is the very same in my chest and in yours; and the soul’s need for dignity, justice, and affection is the very same in every human being in the furthest east or the furthest west.</p>
+      <p>How astonishing it is when someone turns differences of color or language into a reason for arrogance or withdrawal! This diversity in creation was never meant for people to estrange themselves or fight one another, but rather to come to know one another, complement one another, and witness the greatness of Allah (God) who brought forth from a single soul this wondrous variety. When you look upon every human being as a branch of yourself and a sibling in origin, the walls of estrangement collapse, and you step out of your closed solitude into the warmth of the one human family.</p>
+    </div>
+
+    <!-- Chapter III -->
+    <div id="ch3" class="chapter-section">
+      <h2 class="chapter-title">Chapter III: Common Ground in the Law of Life and Stages of Age</h2>
+      <p>When you contemplate the journey of life that each of us walks, you find that the law of life is one, unfolding upon everyone without exception, even as the colors of the days and the eras change. Every person in this world passes through the exact same stages, drinks from the exact same cups, and travels the exact same road from beginning to end.</p>
+      <p>We all begin our journey in this life as <strong>weak infants</strong> possessing neither strength nor power of our own, needing a gentle hand to feed us, a merciful heart to care for us, and a warm embrace to shelter us. Then we grow together to cross the stage of <strong>youth, strength, and ambition</strong>, where hopes ignite within our chests, striving intensifies across the earth, and experiences multiply between success and setback, boldness and hesitation, joy and heartbreak. Then the days carry us forward in their calm, unhurried law toward <strong>middle age and old age</strong>, where the clamor of the body quiets, experience matures, and the human being returns to a state of weakness and need that reminds them of their first beginning and prepares them to meet their Creator who originated them the first time.</p>
+      <div class="scripture-quote">“It is Allah (God) who created you from weakness, then made after weakness strength, then made after strength weakness and gray hair. He creates whatever He wills, and He is the All-Knowing, the All-Powerful.” — Quran (30:54)</div>
+      <p>See how deeply this common ground inspires humility and compassion! When you look at a small child, you are looking at your own childhood that has passed; when you look at a young person toiling and striving, you are looking at your own vigor and effort; and when you look at an elderly person whose back has bent and whose steps have grown frail, you are looking at your own image to come if Allah (God) grants you long life. Thus the stages of life transform from mere numbers passing on a calendar into a shared school teaching us that we are all fellow travelers aboard one train, united by the same journey and the same destiny.</p>
+    </div>
+
+    <!-- Chapter IV -->
+    <div id="ch4" class="chapter-section">
+      <h2 class="chapter-title">Chapter IV: Common Ground in Conscience and Innate Nature — The Soul’s Longing for Truth and Peace</h2>
+      <p>If we dive deeper into the depths of the human soul, we discover a vibrant, hidden common ground uniting me and you and every human being upon the earth: <strong>common ground in innate nature (Fitrah) and conscience</strong>. Inside every human chest there is a pure inner voice that loves truth and inclines toward justice, honors honesty and loyalty, softens toward mercy and kindness, and naturally recoils from oppression, cruelty, and betrayal. No matter how different the languages we speak or how distant the lands we inhabit, the language of innate nature inside our hearts is one and needs no translator.</p>
+      <p>Observe any human being when they are wronged or oppressed: how that innate sense of dignity rises within them, crying out for justice and fairness! Observe them when they see a weeping child or someone in pain: how that human compassion placed by Allah (God) in the hearts of His servants stirs within their chest! This profound emotional harmony proves that the One Creator fashioned all people upon a single essence of good and placed within every heart an open window longing for light, truth, and serenity.</p>
+      <p>Among the greatest manifestations of this shared inner nature is that all of us are searching for <strong>rest and inner peace</strong>. The outward paths people take may appear different—one imagines rest lies in gathering wealth, another seeks it in travel, and another pursues it in knowledge or work—yet the true motive deep within everyone is one: each of us is looking for a home where the heart may find shelter, and a safety that removes the loneliness of fear and anxiety. When you realize that the person sitting beside you or passing before you on the street carries in their chest that very same longing for safety and rest, the ice melts from your heart, and you look upon people with empathy and understanding rather than caution and closure.</p>
+    </div>
+
+    <!-- Chapter V -->
+    <div id="ch5" class="chapter-section">
+      <h2 class="chapter-title">Chapter V: Common Ground in Daily Life and Trials — Our Joys and Sorrows Are One</h2>
+      <p>Often, when distress weighs heavily upon a person or they pass through a difficult trial, they imagine that their hardship is unique—that no one before them has ever endured what they endure—so they lock the doors of their room and the doors of their heart, surrendering to a heavy solitude that multiplies their pain. Yet quiet reflection upon the details of daily life reveals that we are partners in the finest details of living, and partners in the law of trial and joy alike.</p>
+      <p>Every morning, people across the east and west of the earth awaken to the exact same rhythm: all of us feel hunger and thirst and need food and water that Allah (God) provides; all of us grow weary from toil and need sleep and rest to renew our strength; all of us fall ill and stand in need of healing and well-being; all of us lose loved ones and shed tears, and all of us are blessed with bounties that brighten our faces with a smile. There is not a single home upon the face of the earth that has not been entered by joy one day and by sorrow another day, nor is any human being exempt from the turning of days between hardship and ease, constriction and relief, a tear and a smile.</p>
+      <p>How wonderful is the effect of this awareness upon the reader’s soul when held sincerely! It lifts you immediately out of the prison of selfishness and self-enclosure. Instead of asking yourself bitterly, “Why is this happening to me alone?”, you lift your head to see the entire caravan of humanity walking beside you along the very same road, striving through the very same trials, and awaiting relief from the very same Merciful Lord. At that moment, individual pain transforms into wide human empathy: you share in people’s joys with a pure heart free of envy, console them in their sorrows with a compassionate heart free of harshness, and discover that sharing care and mercy with creation lightens the weight of life and fills the spirit with warmth and safety.</p>
+    </div>
+
+    <!-- Chapter VI -->
+    <div id="ch6" class="chapter-section">
+      <h2 class="chapter-title">Chapter VI: Common Ground in Passage and Destination — Our Journey Is One Toward Allah (God)</h2>
+      <p>When we lift our gaze toward the horizon of this life and its end, the final common ground shines clearly before us—one that places everything in its true measure and brings every quarrel and arrogance to an end: <strong>common ground in passage and destination</strong>. All of us in this world are travelers passing through; we have alighted upon this earth as guests for a measured span determined by Allah (God) in His knowledge and wisdom, and then we all depart from it just as we arrived, leaving behind everything we gathered of possessions, titles, or appearances, accompanied only by our righteous deeds and pure inner state.</p>
+      <div class="scripture-quote">“O human being, indeed you are laboring toward your Lord with exertion, and you shall meet Him.” — Quran (84:6)</div>
+      <p>Look at the graveyards in any land across the world: there the rich and the poor rest side by side, the strong and the weak lie within the same soil, and the learned and the unlearned share the same silence, their heads leveled beneath the earth and the outward distinctions that once divided them in worldly life completely dissolved. This silent scene is the most eloquent reminder that our journey is one, our destination is one, and all of us are returning to our One Creator who originated us the first time.</p>
+      <p>Remembering this shared destination brings neither gloom nor dread into the soul; rather, it breathes into it a remarkable serenity and true freedom, because it liberates the human being from trivial worldly conflicts and teaches them that life is far too brief to be spent in estrangement, hatred, or closed isolation. Since everyone is a fellow traveler on the road back to Allah (God), how beautiful it is to accompany one another along this journey with a kind word, a sound heart, and a hand extended in goodness, until we meet our Lord with hearts tranquil, content, and well-pleasing.</p>
+    </div>
+
+    <!-- Conclusion -->
+    <div id="conclusion" class="chapter-section">
+      <h2 class="chapter-title">Conclusion: From Closed Solitude to the Vastness of Brotherhood and Light</h2>
+      <p>At the close of these pages, woven with sincerity and love for every human being, perhaps you feel as you finish reading that the walls of isolation that once surrounded your heart have melted away little by little, and that your chest has expanded to embrace this entire world with a new vision filled with warmth, mercy, and certainty. You have seen in the mirror of this book that you are not a stranger in this universe, nor are you alone upon your journey; rather, you are an authentic member of one great human family united by One Creator who is more merciful to it than it is to itself, one origin from which it sprang, one innate nature beating with love and the search for truth, and one law of life and destination uniting all.</p>
+      <p>When you step out among people today after reading these words, look upon them with the eye of insight that sees <strong>the common ground between me and you</strong> before seeing any passing difference. Smile in the face of your fellow human being, offer them grace and understanding, share goodness with them, and pray for their guidance and mercy just as you pray for yourself. Then you will find that your closed solitude has transformed into a garden of warmth and sincere connection, and that your heart has settled into deep rest because it has connected with the One Creator and made peace with all of His creation.</p>
+    </div>
+
+    <!-- Dedication at the End -->
+    <div id="dedication" class="dedication-end">
+      <h2>Dedication</h2>
+      <p>With sincere gratitude and hope; unto Allah (God), Lord of all the worlds and Creator of all humanity, we dedicate this blessed book, asking Him by His boundless mercy and grace to make it purely for His Noble Countenance, a bridge of affection, light, and mercy bringing distant hearts together, and a means to lead every soul out of its closed solitude into the vastness of human kinship and connection with the One Creator.</p>
+      <div class="final-blessing">Peace and blessing be upon the prophet</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

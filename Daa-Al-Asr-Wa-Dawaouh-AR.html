@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داء العصر ودواؤه — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap');
+
+  :root {
+    --royal-blue: #06122b;
+    --royal-blue-light: #0c214d;
+    --gold-primary: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-dark: #aa8520;
+    --paper-bg: #fdfbf7;
+    --ink-color: #1c2230;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+    background-color: #030917;
+    color: var(--ink-color);
+    line-height: 1.95;
+    font-size: 19px;
+    direction: rtl;
+  }
+
+  /* Toggle mechanism for Cover */
+  #book-toggle {
+    display: none;
+  }
+
+  /* Cover Screen */
+  .cover-wrapper {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #0c2047 0%, #030917 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  #book-toggle:checked ~ .cover-wrapper {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 460px;
+    height: 500px;
+    background: linear-gradient(145deg, #091a3d 0%, var(--royal-blue) 55%, #030a1a 100%);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(212, 175, 55, 0.22);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .book-cover:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(247, 220, 129, 0.35);
+  }
+
+  .cover-outer-border {
+    flex: 1;
+    border: 2px solid var(--gold-primary);
+    border-radius: 10px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cover-inner-border {
+    flex: 1;
+    border: 1px solid var(--gold-bright);
+    border-radius: 7px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(247, 220, 129, 0.06) 0%, transparent 70%);
+  }
+
+  .cover-basmala {
+    color: var(--gold-bright);
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .cover-title-block {
+    margin: auto 0;
+  }
+
+  .cover-ornament-line {
+    width: 110px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    margin: 14px auto;
+  }
+
+  .cover-title {
+    font-size: 2.55rem;
+    font-weight: 700;
+    background: linear-gradient(180deg, #fff3c4 0%, var(--gold-bright) 45%, var(--gold-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.35;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
+  }
+
+  .cover-school {
+    color: var(--gold-bright);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-hint {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: rgba(247, 220, 129, 0.72);
+  }
+
+  /* Interior Book View */
+  .book-interior {
+    display: none;
+    background-color: #ebe6dc;
+    min-height: 100vh;
+    padding-bottom: 50px;
+  }
+
+  #book-toggle:checked ~ .book-interior {
+    display: block;
+    animation: fadeInBook 0.6s ease;
+  }
+
+  @keyframes fadeInBook {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    background: var(--royal-blue);
+    border-bottom: 2px solid var(--gold-primary);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+  }
+
+  .top-bar-title {
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .top-bar-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-royal {
+    background: transparent;
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-primary);
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .btn-royal:hover {
+    background: var(--gold-primary);
+    color: var(--royal-blue);
+    font-weight: 700;
+  }
+
+  .page-sheet {
+    max-width: 820px;
+    margin: 28px auto;
+    background: var(--paper-bg);
+    padding: 48px 54px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(6, 18, 43, 0.14);
+    border-top: 5px solid var(--royal-blue);
+    border-bottom: 5px solid var(--royal-blue);
+  }
+
+  .opening-basmala {
+    text-align: center;
+    color: var(--royal-blue);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .dedication-box {
+    background: linear-gradient(180deg, rgba(6, 18, 43, 0.03) 0%, rgba(212, 175, 55, 0.07) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 8px;
+    padding: 22px 28px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .dedication-title {
+    color: var(--royal-blue);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .toc-section {
+    background: #f6f2e9;
+    border-right: 4px solid var(--gold-primary);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+  }
+
+  .toc-title {
+    color: var(--royal-blue);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 6px 20px;
+  }
+
+  .toc-list a {
+    color: var(--royal-blue-light);
+    text-decoration: none;
+    font-size: 1.02rem;
+    transition: color 0.2s;
+  }
+
+  .toc-list a:hover {
+    color: var(--gold-dark);
+    text-decoration: underline;
+  }
+
+  /* Seamless Flowing Chapters - No boxes, minimal spacing */
+  .chapter-heading {
+    color: var(--royal-blue);
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+    scroll-margin-top: 70px;
+  }
+
+  .chapter-heading:first-of-type {
+    margin-top: 10px;
+  }
+
+  p {
+    margin-bottom: 13px;
+    text-align: justify;
+    color: #202634;
+  }
+
+  .wisdom-highlight {
+    color: var(--royal-blue);
+    font-weight: 700;
+    background: rgba(212, 175, 55, 0.13);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .closing-prayer {
+    text-align: center;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1.5px solid rgba(212, 175, 55, 0.6);
+    color: var(--royal-blue);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 650px) {
+    .page-sheet {
+      padding: 28px 20px;
+      margin: 14px 10px;
+    }
+    .book-cover {
+      height: 440px;
+    }
+    .cover-title {
+      font-size: 2.1rem;
+    }
+  }
+
+  @media print {
+    .cover-wrapper, .top-bar {
+      display: none !important;
+    }
+    .book-interior {
+      display: block !important;
+      background: #fff;
+      padding: 0;
+    }
+    .page-sheet {
+      box-shadow: none;
+      margin: 0;
+      padding: 20px;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<!-- Royal Short Radiant Cover -->
+<div class="cover-wrapper">
+  <label for="book-toggle" class="book-cover" title="اضغط لفتح الكتاب">
+    <div class="cover-outer-border">
+      <div class="cover-inner-border">
+        <div class="cover-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="cover-title-block">
+          <div class="cover-ornament-line"></div>
+          <h1 class="cover-title">داء العصر ودواؤه</h1>
+          <div class="cover-ornament-line"></div>
+        </div>
+        <div>
+          <div class="cover-school">مدرسة الأنوار المشرقة غازي</div>
+          <div class="cover-hint">اضغط على الغلاف لفتح صفحات الكتاب</div>
+        </div>
+      </div>
+    </div>
+  </label>
+</div>
+
+<!-- Book Interior -->
+<div class="book-interior">
+  <div class="top-bar">
+    <div class="top-bar-title">داء العصر ودواؤه — مدرسة الأنوار المشرقة غازي</div>
+    <div class="top-bar-actions">
+      <button class="btn-royal" onclick="window.print()">طباعة / PDF</button>
+      <label for="book-toggle" class="btn-royal">إغلاق الغلاف</label>
+    </div>
+  </div>
+
+  <main class="page-sheet">
+    <div class="opening-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+    <section class="dedication-box">
+      <div class="dedication-title">إهداء</div>
+      <p style="text-align: center; margin-bottom: 0;">على بركة الله وتوفيقه؛ لله تعالى خالقِ السماوات والأرض نهدي هذا الكتاب المبارك، سائلين إياه برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، ورسالةَ نورٍ وشفاءٍ ورحمةٍ تخاطب كل إنسانٍ على وجه الأرض، فتأخذ بيده من حيرة التشتت والقلق إلى برّ الطمأنينة واليقين.</p>
+    </section>
+
+    <nav class="toc-section">
+      <div class="toc-title">فهرس المحتويات</div>
+      <ul class="toc-list">
+        <li><a href="#intro">المقدمة: رسالةٌ إلى كل إنسانٍ في هذا العصر</a></li>
+        <li><a href="#ch1">الباب الأول: تشخيص داء العصر — وفرة المعلومة وجفاف الروح</a></li>
+        <li><a href="#ch2">الباب الثاني: أدوات العصر بين النعمة والنقمة</a></li>
+        <li><a href="#ch3">الباب الثالث: الدواء الشافي — العودة إلى نقطة البيان</a></li>
+        <li><a href="#ch4">الباب الرابع: لن يجد الإنسان أرحم ولا أكرم من الذي خلقه</a></li>
+        <li><a href="#ch5">الباب الخامس: ثمرات الشفاء — سكينة القلب وعمارة الحياة</a></li>
+        <li><a href="#conclusion">الخاتمة: راحة الإنسان في القرب من خالقه</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="intro" class="chapter-heading">المقدمة: رسالةٌ إلى كل إنسانٍ في هذا العصر</h2>
+    <p>لم يشهد الإنسان في تاريخه الطويل وفرةً في المعلومات، وسرعةً في التواصل، وتقدماً في الأدوات والعلوم كما يشهده في عصرنا الحاضر؛ ومع ذلك، لم يشهد الإنسان حيرةً نفسيةً، وقلقاً وجودياً، وشعوراً بالوحدة والخواء الداخلي كما يعيشه اليوم. ففي قلب المدن المضيئة، وبين الشاشات التي تربط أقصى الأرض بأقصاها في لحظةٍ واحدة، يمشي كثيرٌ من الناس بقلوبٍ مثقلةٍ بالتعب، وعقولٍ مزدحمةٍ بالأفكار المتصارعة، وأرواحٍ عطشى تبحث عن معنىً يسكن إليه القلب ويستقر عنده الفكر.</p>
+    <p>من هنا تُقدّم <strong>مدرسة الأنوار المشرقة غازي</strong> هذا الكتاب — <strong>«داء العصر ودواؤه»</strong> — ليكون حديثاً صادقاً من القلب إلى القلب، يُخاطب كل إنسانٍ أياً كان موقعه أو ثقافته أو تجربته في الحياة، بلغةٍ واضحةٍ ميسّرةٍ لا تُشعر القارئ بأي حرجٍ أو تعالٍ، بل تضع أمامه مرآةً صافيةً يرى فيها نفسه، وتُذكّره بالحقيقة الكبرى التي فُطر عليها. فهذا الكتاب لا يخاصم أحداً ولا يُدين أحداً، بل يضع يده برفقٍ على موضع الألم في حياة إنسان العصر، ثم يفتح له أبواب الشفاء والنور خطوةً بعد خطوة.</p>
+
+    <h2 id="ch1" class="chapter-heading">الباب الأول: تشخيص داء العصر — وفرة المعلومة وجفاف الروح</h2>
+    <p>إذا تأملنا بصدقٍ وهدوءٍ في حال الإنسان المعاصر، وجدنا أن داء العصر الحقيقي لا يكمن في قلة المعرفة، بل في <span class="wisdom-highlight">تراكم المعلومات المادية مع غياب الوعي البصيري</span>؛ إنها معضلة كثرة المعلومة وقلّة وعيها. فقد امتلأت عقول الناس اليوم بالأخبار، والأرقام، والصور، والنظريات المتلاحقة التي تتدفق عليهم ليل نهار دون توقف؛ غير أن هذه المعلومات تظلّ على سطح الذهن كالغبار المتراكم، لا تتحول إلى حكمةٍ تُنير الطريق، ولا إلى سكينةٍ تُريح القلب، بل تزيد العقل إرهاقاً وتشتتاً وحيرة.</p>
+    <p>ومن أعمق مظاهر هذا الداء ما أصاب الإنسان من <strong>فصلٍ حادٍّ بين الظاهر والباطن</strong>؛ حيث انصبّ الاهتمام كله على تجميل المظاهر، وتطوير الآلات، وملاحقة المكاسب المادية السريعة، بينما تُرك الباطن الإنساني — وهو القلب والروح والسريرة — في إهمالٍ وجفافٍ شديد. وكما يجفّ الجسد ويذبل إذا حُرم من الماء العذب، كذلك يجفّ القلب ويضيق إذا حُرم من الاتصال بخالقه ومبدعه؛ فينشأ في داخل الإنسان فراغٌ عميقٌ لا تستطيع الأموال ولا المناصب ولا وسائل الترفيه أن تملأه، لأن كل شيءٍ في هذا الوجود لا يجد راحته إلا إذا اتصل بمصدره الذي أوجده.</p>
+    <p>وهكذا يعيش كثيرٌ من الناس اليوم في حالةٍ من الاضطراب الفكري الدائم؛ يتنقلون من خبرٍ إلى خبر، ومن رغبةٍ إلى رغبة، كأنهم يطاردون سراباً في صحراء واسعة، كلما اقتربوا منه لم يجدوه شيئاً، فبقوا في دوامةٍ من القلق والخوف من المستقبل، والحسرة على الماضي، وفقدان الطمأنينة في الحاضر.</p>
+
+    <h2 id="ch2" class="chapter-heading">الباب الثاني: أدوات العصر بين النعمة والنقمة</h2>
+    <p>وقد يظنّ بعض الناس في لحظة ضيقٍ أو ردة فعلٍ عاطفيةٍ أن المشكلة تكمن في العلوم الحديثة أو التقنية أو أدوات العصر نفسها؛ غير أن النظرة المتزنة العادلة تُقرّر حقيقةً واضحة: <span class="wisdom-highlight">إن أدوات العصر وعلومه ليست داءً في ذاتها، بل هي نِعَمٌ مسخّرةٌ من الخالق الواحد لعباده</span>. فكل قانونٍ كونيٍّ اكتشفه الإنسان، وكل أداةٍ تقنيةٍ سهّلت التواصل والعلاج والعمل، إنما هي جزءٌ مما سخّره الله في الأرض للإنسان ليُعمّر الحياة بالخير والرحمة.</p>
+    <p>وإنما يقع الخلل وتتحول النعمة إلى نقمةٍ وحجابٍ حين تُستعمل هذه الأدوات في الغفلة، وحين ينسى الإنسان اليد الكريمة التي سخّرتها له. فإذا أخذ الإنسان الأداة التقنية وهو يملك <strong>نقطة نورٍ ووعيٍ داخلي</strong>، صارت تلك الأداة خادمةً له تُعينه على نشر الخير، وتحصيل العلم النافع، وخدمة الإنسانية؛ أما إذا أخذها وهو خاوي القلب، غافلٌ عن الحكمة، تحوّلت الأداة إلى سيّدٍ يسرق عمره، ويُشتت انتباهه، ويفصله عن ذاته وعن ربه.</p>
+    <p>فالعيب ليس في البحر ولا في السفينة، وإنما العيب في غياب البوصلة التي تهدي السفينة وسط الأمواج. وإنسان العصر لا يحتاج إلى هجر الحياة ولا إلى معاداة التقدم، بل يحتاج إلى البوصلة الداخلية التي تُعيد ترتيب الأولويات في نفسه، فتجعل المادة في يده لا في قلبه، وتجعل الأدوات وسيلةً للرقي الإنساني لا قيداً يستعبد الروح.</p>
+
+    <h2 id="ch3" class="chapter-heading">الباب الثالث: الدواء الشافي — العودة إلى نقطة البيان</h2>
+    <p>إذا كان داء العصر هو التشتت، وجفاف الروح، والانفصال بين الظاهر والباطن، فإن <strong>الدواء الشافي</strong> يكمن في إعادة الوصل بين العقل المدرك والقلب الحيّ في مقامٍ جامعٍ تُسمّيه <strong>مدرسة الأنوار المشرقة غازي</strong>: <span class="wisdom-highlight">نقطة البيان</span>. وهي النقطة التي يقف فيها الإنسان وقفة صدقٍ وتجردٍ بعيداً عن ضجيج الحياة، لينظر بعين البصر وعين البصيرة معاً إلى حقيقة وجوده، وإلى الغاية التي خُلق من أجلها.</p>
+    <p>وتبدأ رحلة الشفاء حين يعترف الإنسان بـ <strong>افتقاره المطلق إلى الخالق الواحد</strong> الذي أوجده من العدم، وأمدّه بالحياة والسمع والبصر والعقل؛ فهذا الاعتراف الصادق يُسقط عن كاهله ثِقَل ادّعاء التدبير المستقل، ويُحرّره من الوهم الذي يُشعره بأنه مسؤولٌ وحده عن حمل أعباء الكون. وحين يلين القلب بهذا الافتقار، تنفتح منافذه لاستقبال نور الهداية والحكمة، فيبدأ الجفاف الروحي بالزوال كما تزول قسوة الأرض اليابسة حين ينزل عليها الغيث المبارك.</p>
+    <p>وفي نقطة البيان يتعلّم الإنسان كيف يُصفّي سريرته، وكيف يختار لقلبه وعقله المشرب النقي الصافي من <strong>الوحي الإلهي</strong> الذي نزل رحمةً وهدىً للعالمين؛ مشربٌ يجمع بين وضوح الحجة العقلية وبين طمأنينة الفطرة السليمة، فلا يجد فيه العقل تناقضاً، ولا يجد فيه القلب وحشةً، بل يجد كل إنسانٍ فيه نفسه، ويدرك أن الحقيقة كانت قريبةً منه أقرب إليه من نفسه، تنتظر فقط أن يفتح لها باب قلبه بصدقٍ وتواضع.</p>
+
+    <h2 id="ch4" class="chapter-heading">الباب الرابع: لن يجد الإنسان أرحم ولا أكرم من الذي خلقه</h2>
+    <p>عندما يبحث الإنسان في هذا العصر المتسارع عن مأوىً يُريحه من قسوة الحياة وتقلباتها، يطرق أبواباً كثيرةً في الخارج؛ يبحث عن الأمان في وفرة المال، أو في كثرة العلاقات، أو في الانشغال الدائم بالعمل والترفيه، ثم يعود في نهاية المطاف وهو يشعر بأن العطش الداخلي لا يزال كما هو. والسبب في ذلك بسيطٌ وواضحٌ لمن تأمل: <span class="wisdom-highlight">لأن الإنسان لن يجد أرحم ولا أكرم من الذي خلقه، وأحسن تقويمه، وسخّر له ما في الأرض كله، ليجد الإنسان راحته</span>.</p>
+    <p>انظر إلى رحمة الخالق وكرمه بك قبل أن تنطق لسانك بكلمةٍ واحدة؛ أوجدك من العدم محض فضلٍ وعطاء، وصوّرك في أحسن تقويم، ومنحك عقلاً يُبصر، وقلباً يشعر، وروحاً تتوق إلى الكمال، ثم مهّد لك هذه الأرض الواسعة وسخّر لك كل ما فيها من هواءٍ وماءٍ وغذاءٍ وقوانين طبيعيةٍ وعقولٍ تبتكر العلوم لتيسير حياتك. أفمن بدأك بهذا الكرم المطلق وهذه الرحمة الشاملة قبل أن تسأله، يتركك ضائعاً حائراً إذا أقبلت عليه بصدقٍ وافتقار؟</p>
+    <p>إن إدراك هذه الحقيقة يُزيل من قلب الإنسان كل خوفٍ ووهم؛ فإذا علمت أن ربك أرحم بك من نفسك ومن الناس أجمعين، انكسر حاجز الغربة بينك وبين خالقك، وتبدّل القلق في صدرك إلى ثقةٍ وطمأنينة. فليس الرجوع إلى الله قيداً يُضيّق على الإنسان حياته، بل هو عودة الابن إلى كنف الرحمة المطلقة، وعودة الروح إلى وطنها الأول حيث تجد راحتها الحقيقية وسلامها العميق.</p>
+
+    <h2 id="ch5" class="chapter-heading">الباب الخامس: ثمرات الشفاء — سكينة القلب وعمارة الحياة</h2>
+    <p>حين يتذوق الإنسان هذا الدواء الشافي، ويستقرّ في نقطة البيان متصلاً برحمة خالقه وكرمه، تبدأ آثار الشفاء بالظهور في حياته كلها كالنور الذي يُشرق بعد ليلٍ طويل. فأول ما يلمسه في نفسه هو <strong>زوال التشتت والاضطراب الفكري</strong>؛ إذ يصبح له ميزانٌ ثابتٌ يزن به الأخبار والأفكار والأحداث، فلا تهزّه العواصف اليومية ولا تستعبده الشاشات ولا ضجيج الأسواق، بل يعيش في قلب العالم بقلبٍ ساكنٍ مطمئن.</p>
+    <p>ثم ينعكس هذا السلام الداخلي على <strong>علاقته بالناس وبالمجتمع من حوله</strong>؛ فالإنسان الذي وجد راحته في رحمة الله وكرمه لا يحمل حقداً على أحد، ولا يتكالب على ما في أيدي الآخرين، بل يتحول إلى مصدر رحمةٍ وعدلٍ وإحسانٍ لكل من حوله. يرى في كل إنسانٍ أخاً له في الإنسانية، فيُعامله باللطف والصدق، ويُعينه على الخير، ويُقدّم له الكلمة الطيبة والعمل النافع دون منٍّ ولا أذى.</p>
+    <p>وبذلك يجمع الإنسان المتعافي بين <strong>صلاح الباطن وعمارة الظاهر</strong>؛ فيأخذ بأسباب العلم والعمل والإتقان في دنياه بكل نشاطٍ وأمل، وهو يعلم أن كل ما في الأرض مسخّرٌ له بفضل الله ليجد راحته ويؤدي رسالته في عمارة الأرض بالخير والسلام. فتغدو حياته كلها نعمةً موصولةً بالشكر، وخطواتٍ واثقةً نحو النور.</p>
+
+    <h2 id="conclusion" class="chapter-heading">الخاتمة: راحة الإنسان في القرب من خالقه</h2>
+    <p>في ختام هذا الكتاب، تقف أمامنا خلاصةٌ صافيةٌ واضحةٌ لكل من يبحث عن الشفاء من داء العصر: إن أزمة الإنسان المعاصر ليست في قلة ما يملك من أدوات، بل في بُعد قلبه عن مصدر حياته وراحته. فما أن يعود الإنسان بصدقٍ وتواضعٍ إلى <strong>نقطة البيان</strong>، ويعترف بافتقاره إلى خالقه، ويوقن أنه <span class="wisdom-highlight">لن يجد أرحم ولا أكرم من الذي خلقه وأحسن تقويمه وسخّر له ما في الأرض كله ليجد راحته</span>، حتى تنقشع سحب القلق والحيرة، وتحلّ محلها سكينةٌ لا تصفها الكلمات.</p>
+    <p>هذا الكتاب هو دعوةٌ مفتوحةٌ لكل إنسانٍ في هذا العالم؛ دعوةٌ لأن تمنح قلبك لحظة صدقٍ وهدوء، وأن ترفع بصرك عن زحام المظاهر لتشهد رحمة من أوجدك وأكرمك، فتستقيم حياتك، ويطمئن فؤادك، وتجد الراحة التي طالما بحثت عنها.</p>
+
+    <div class="closing-prayer">
+      وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

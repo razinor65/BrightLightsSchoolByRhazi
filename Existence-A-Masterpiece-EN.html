@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Existence: A Masterpiece Carrying Messages Within — Bright Lights School Rhazi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #06122b;
+    color: #1c2536;
+    line-height: 1.85;
+  }
+  #cover-toggle { display: none; }
+
+  /* Cover View */
+  .cover-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #0c214d 0%, #06122b 75%);
+  }
+  .book-cover {
+    width: 100%;
+    max-width: 540px;
+    min-height: 700px;
+    background-color: #06122b;
+    border: 3px solid #d4af37;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 8px #06122b, inset 0 0 0 10px #f7dc81;
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+  }
+  .book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 70px rgba(212, 175, 55, 0.25), inset 0 0 0 8px #06122b, inset 0 0 0 10px #f7dc81;
+  }
+  .cover-bismillah {
+    color: #f7dc81;
+    font-size: 1.05rem;
+    letter-spacing: 0.4px;
+    font-style: italic;
+  }
+  .cover-center {
+    my: auto;
+    padding: 20px 0;
+  }
+  .cover-ornament {
+    color: #d4af37;
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+    margin-bottom: 18px;
+  }
+  .cover-title {
+    color: #f7dc81;
+    font-size: 2.15rem;
+    font-weight: bold;
+    line-height: 1.3;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 22px;
+  }
+  .cover-divider {
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 0 auto 22px auto;
+  }
+  .cover-school {
+    color: #d4af37;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .cover-hint {
+    color: #f7dc81;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    padding: 8px 22px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Reader View */
+  .reader-wrapper {
+    display: none;
+    background-color: #faf8f2;
+    min-height: 100vh;
+  }
+  #cover-toggle:checked ~ .cover-wrapper { display: none; }
+  #cover-toggle:checked ~ .reader-wrapper { display: block; }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #06122b;
+    border-bottom: 2px solid #d4af37;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-links a {
+    color: #f7dc81;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .nav-links a:hover {
+    background-color: rgba(212, 175, 55, 0.2);
+  }
+  .action-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-gold {
+    background-color: #d4af37;
+    color: #06122b;
+    border: none;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-outline {
+    background-color: transparent;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .book-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 44px 28px 80px 28px;
+    background-color: #ffffff;
+    box-shadow: 0 0 30px rgba(6, 18, 43, 0.08);
+  }
+  .book-header {
+    text-align: center;
+    padding-bottom: 30px;
+    margin-bottom: 36px;
+    border-bottom: 2px solid #d4af37;
+  }
+  .book-header h1 {
+    color: #06122b;
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .book-header .school-sub {
+    color: #9c7b16;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+  }
+
+  .toc-box {
+    background-color: #f6f3e8;
+    border: 1px solid #d4af37;
+    border-left: 5px solid #06122b;
+    padding: 22px 28px;
+    margin-bottom: 42px;
+    border-radius: 4px;
+  }
+  .toc-box h3 {
+    color: #06122b;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+  }
+  .toc-box ul {
+    list-style: none;
+  }
+  .toc-box li {
+    margin-bottom: 8px;
+  }
+  .toc-box a {
+    color: #06122b;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc-box a:hover {
+    color: #9c7b16;
+    text-decoration: underline;
+  }
+
+  .chapter-block {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #e6dec8;
+  }
+  .chapter-block:last-child {
+    border-bottom: none;
+  }
+  .chapter-block h2 {
+    color: #06122b;
+    font-size: 1.55rem;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0e6c8;
+  }
+  .chapter-block h3 {
+    color: #102a5c;
+    font-size: 1.2rem;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  .chapter-block p {
+    margin-bottom: 16px;
+    font-size: 1.06rem;
+    text-align: justify;
+  }
+  .chapter-block ul, .chapter-block ol {
+    margin: 14px 0 20px 26px;
+  }
+  .chapter-block li {
+    margin-bottom: 10px;
+    font-size: 1.04rem;
+  }
+  .bismillah-inner {
+    text-align: center !important;
+    font-weight: bold;
+    color: #06122b;
+    font-size: 1.15rem !important;
+    margin-bottom: 20px;
+  }
+  .quran-verse {
+    background-color: #f8f5eb;
+    border-left: 4px solid #d4af37;
+    padding: 14px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #06122b;
+    font-size: 1.05rem;
+  }
+  .quran-verse span {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #8a6d14;
+  }
+  .salawat {
+    margin-top: 26px;
+    font-weight: bold;
+    color: #06122b;
+    text-align: center !important;
+    padding: 16px;
+    background-color: #f6f3e8;
+    border: 1px solid #d4af37;
+  }
+
+  @media print {
+    .cover-wrapper, .top-bar { display: none !important; }
+    .reader-wrapper { display: block !important; }
+    .book-container { box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="cover-toggle">
+
+<div class="cover-wrapper">
+  <label for="cover-toggle" class="book-cover" title="Click to Open Book">
+    <div class="cover-bismillah">In the Name of Allah (God), the Most Gracious, the Most Merciful</div>
+    <div class="cover-center">
+      <div class="cover-ornament">✦ ❖ ✦</div>
+      <div class="cover-title">Existence: A Masterpiece Carrying Messages Within</div>
+      <div class="cover-divider"></div>
+      <div class="cover-school">Bright Lights School Rhazi</div>
+    </div>
+    <div class="cover-hint">Click on the Book to Open</div>
+  </label>
+</div>
+
+<div class="reader-wrapper">
+  <div class="top-bar">
+    <div class="nav-links">
+      <a href="#toc">Contents</a>
+      <a href="#dedication">Dedication</a>
+<a href="#intro">Introduction</a>
+<a href="#ch1">Chapter I</a>
+<a href="#ch2">Chapter II</a>
+<a href="#ch3">Chapter III</a>
+<a href="#ch4">Chapter IV</a>
+<a href="#ch5">Chapter V</a>
+<a href="#conclusion">Conclusion</a>
+    </div>
+    <div class="action-btns">
+      <button class="btn-gold" onclick="window.print()">Print / PDF</button>
+      <label for="cover-toggle" class="btn-outline">Close Cover</label>
+    </div>
+  </div>
+
+  <div class="book-container">
+    <div class="book-header">
+      <h1>Existence: A Masterpiece Carrying Messages Within</h1>
+      <div class="school-sub">Bright Lights School Rhazi</div>
+    </div>
+
+    <div id="toc" class="toc-box">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li><a href="#dedication">Dedication</a></li>
+<li><a href="#intro">Introduction: Diving Into the Masterpiece and Bringing Forth Treasures for All People</a></li>
+<li><a href="#ch1">Chapter I: The Perfection of Creativity in the Handiwork of Allah (God)</a></li>
+<li><a href="#ch2">Chapter II: The Speech of the Universe — Every Part of the Masterpiece Speaks and Tells a Tidings Containing a Sign</a></li>
+<li><a href="#ch3">Chapter III: The Messages Hidden Within the Creation of the Human Being</a></li>
+<li><a href="#ch4">Chapter IV: The Messages Hidden Within Divine Decrees and Changing Days</a></li>
+<li><a href="#ch5">Chapter V: Absolute Gratitude for the Blessing of Creation and Existence</a></li>
+<li><a href="#conclusion">Conclusion: The Masterpiece Stands Complete as a Message Pointing to the Perfection of Allah (God), the Fashioner, the Originator</a></li>
+      </ul>
+    </div>
+
+    <section id="dedication" class="chapter-block"><h2>Dedication</h2>
+        <p class="bismillah-inner">In the Name of Allah (God), the Most Gracious, the Most Merciful</p>
+        <p>In the dominion of Allah (God), and with His blessing and guidance; unto Allah (God) Most High we dedicate this book, asking Him by His boundless mercy and grace to make it sincerely for His Noble Face, beneficial to His servants, and a key by which every reader may dive deep into the cosmic masterpiece of existence, bring forth its treasures, and be guided by its messages unto their Lord.</p>
+        </section>
+<section id="intro" class="chapter-block"><h2>Introduction: Diving Into the Masterpiece and Bringing Forth Treasures for All People</h2>
+        <blockquote class="quran-verse">“Originator of the heavens and the earth. When He decrees a matter, He only says to it, ‘Be,’ and it is.” <span>[Surah Al-Baqarah: 117]</span></blockquote>
+        <p>All praise is due to Allah (God), the Originator of the heavens and the earth, who perfected everything He created and folded within the layers of existence clear signs and eloquent messages speaking of His wisdom and mercy; and may peace and blessings be upon His Chosen Messenger ﷺ, who taught humanity how to read the open book of the universe by the light of pure revelation.</p>
+        <p><strong>Bright Lights School Rhazi</strong> presents this work—<strong><em>Existence: A Masterpiece Carrying Messages Within</em></strong>—as an intellectual and spiritual voyage in which we dive into the depths of this existence like a skilled diver: not to hoard pearls in the depths of obscurity, but <strong>to bring forth treasures clear, pure, and accessible for ordinary people and all humanity</strong>, so that the simple seeker and the scholar alike may behold them with ease.</p>
+        <h3>Why Is Existence a Masterpiece Carrying Messages Within?</h3>
+        <p>Because whoever gazes upon this universe with a hurried, superficial glance sees nothing more than moving shapes and colors; whereas whoever contemplates it with <strong>the eye of inner insight</strong> realizes they are standing before a <strong>complete divine masterpiece free of flaw or futility</strong>—and that Allah (God) Most High did not create it as a silent spectacle, but folded inside every atom, every star, every soul, and every decree <strong>a living message addressed to the human heart</strong>, introducing it to its Creator and guiding it along the path of peace and certainty.</p>
+        </section>
+<section id="ch1" class="chapter-block"><h2>Chapter I: The Perfection of Creativity in the Handiwork of Allah (God)</h2>
+        <h3>First: A Complete Masterpiece Without Discrepancy or Flaw</h3>
+        <p>Whenever human beings craft a painting or construct an edifice—no matter how great their skill—their work remains limited and open to imperfection or revision. By contrast, <strong>existence</strong>, fashioned by Allah (God) Most High, is a <strong>complete masterpiece of absolute perfection</strong> from beginning to end.</p>
+        <blockquote class="quran-verse">“He who created seven heavens in layers. You do not see in the creation of the Most Merciful any inconsistency. So return your vision to the sky; do you see any breaks?” <span>[Surah Al-Mulk: 3]</span></blockquote>
+        <ul>
+            <li><strong>Creativity in microscopic precision:</strong> Every atom in this universe moves according to an exact, unfailing law, fulfilling its purpose in silent harmony.</li>
+            <li><strong>Creativity in vastness and grandeur:</strong> The heavens raised without pillars that you can see, the planets swimming in their orbits, and the sun and moon running by precise calculation—neither overtaking the other.</li>
+            <li><strong>Creativity in beauty and symmetry:</strong> The hues of blossoms, the gentle gradient of dawn and dusk, and the rich diversity of creatures—an intentional beauty that delights the soul and bears witness to the majesty of the Originator.</li>
+        </ul>
+        <h3>Second: Perfection of Design Is Decisive Proof of the Oneness of the Originator</h3>
+        <p>It is impossible for sound reason and unblemished innate nature (<em>Fitrah</em>) to imagine that a masterpiece of such perfection and cohesion came into being by itself, or that it could have more than one Maker; for a multiplicity of makers would shatter harmony and breed conflict. Thus, the perfection of this existence and the unity of its laws are the <strong>first radiant message</strong> read by inner insight: that this existence has <strong>One Originator, the Unique</strong>, to whom belongs all dominion and all praise.</p>
+        <blockquote class="quran-verse">“The work of Allah (God), who perfected all things. Indeed, He is Acquainted with that which you do.” <span>[Surah An-Naml: 88]</span></blockquote>
+        <h3>Third: How Do We Dive Into the Masterpiece?</h3>
+        <p>Diving into the masterpiece of existence requires neither philosophical complexity nor obscure jargon; rather, it requires three simple keys possessed by every human being:</p>
+        <ol>
+            <li><strong>Pausing to contemplate:</strong> Stepping out of the rush of heedlessness to look with honest wonder and reflection at what surrounds us.</li>
+            <li><strong>Uniting physical sight and inner insight:</strong> Allowing the eye to behold the outward form while the heart captures the inward message behind it.</li>
+            <li><strong>Sincere humility and dependence:</strong> Knowing that every treasure of understanding brought forth from the depths is purely from the grace and guidance of Allah (God).</li>
+        </ol>
+        </section>
+<section id="ch2" class="chapter-block"><h2>Chapter II: The Speech of the Universe — Every Part of the Masterpiece Speaks and Tells a Tidings Containing a Sign</h2>
+        <h3>First: Every Part of the Masterpiece Speaks and Tells a Tidings Containing a Sign</h3>
+        <p>There is not a single silent or marginal fragment without a message inside the divine masterpiece; rather, <strong>every part of the masterpiece speaks through the language of its state, and tells a tidings within which lies a radiant sign</strong>:</p>
+        <blockquote class="quran-verse">“The seven heavens and the earth and whatever is in them exalt Him. And there is not a thing except that it exalts Allah (God) by His praise, but you do not understand their way of exalting.” <span>[Surah Al-Isra: 44]</span></blockquote>
+        <ul>
+            <li><strong>The sun, the moon, and the stars speak:</strong> Through the regularity of their motion and the precision of their appointed times, they tell of the perfect knowledge of the Creator and His power to govern galaxies simultaneously.</li>
+            <li><strong>The raindrop and the tiny seed speak:</strong> A drop descends upon lifeless earth and revives it, and a small seed splits open to bring forth a fruitful tree—telling of the mercy of Allah (God) and His power to resurrect and give life.</li>
+            <li><strong>The alternation of night and day speaks:</strong> Night arrives with its tranquil veil so the body may rest and the soul find calm, followed by day with its brightness so humanity may seek provision—a daily tidings testifying to the complete care of Allah (God) for human beings.</li>
+        </ul>
+        <h3>Second: Bringing Forth Treasures From Nature’s Messages for All People</h3>
+        <p>When the reader dives into these cosmic messages with simplicity and sincerity, they emerge with priceless treasures that enrich both heart and mind:</p>
+        <ol>
+            <li><strong>The treasure of certainty:</strong> That the universe is never left to blind chance; every movement within it unfolds by the knowledge and wisdom of Allah (God).</li>
+            <li><strong>The treasure of hope:</strong> That the One who revives the earth after its death is fully able to revive weary hearts and relieve distress no matter how severe.</li>
+            <li><strong>The treasure of balance:</strong> That everything in existence was created in exact measure—neither excessive nor deficient.</li>
+        </ol>
+        <blockquote class="quran-verse">“Indeed, all things We created with predestination.” <span>[Surah Al-Qamar: 49]</span></blockquote>
+        </section>
+<section id="ch3" class="chapter-block"><h2>Chapter III: The Messages Hidden Within the Creation of the Human Being</h2>
+        <h3>First: The Human Being Is an Eloquent Sign at the Heart of the Masterpiece</h3>
+        <p>If every part of the heavens and the earth speaks and tells a tidings containing a sign, then <strong>the human being</strong> is the greatest sign and the closest message folded by Allah (God) into this existence:</p>
+        <blockquote class="quran-verse">“And in yourselves. Then will you not see?” <span>[Surah Adh-Dhariyat: 21]</span></blockquote>
+        <ul>
+            <li><strong>The eye, the ear, and the tongue tell a tidings:</strong> The precision of sight, the discernment of sounds, and the gift of speech and clarity are eloquent messages testifying to the perfection of design and the gentleness of the Creator.</li>
+            <li><strong>The heart, the intellect, and innate nature tell a tidings:</strong> The human capacity to distinguish truth from falsehood, the love of justice, and the longing to know Allah (God) are inward messages confirming that humanity was not created in vain, but honored to know and worship its Lord.</li>
+        </ul>
+        <h3>Second: The Treasure Hidden in Understanding One’s Creation</h3>
+        <p>When a person reads the message inscribed within their own creation:</p>
+        <ul>
+            <li><strong>They rise above self-contempt and aimlessness:</strong> Realizing they are the intricate handiwork of Allah (God) and a living sign among His signs.</li>
+            <li><strong>They humble themselves before their Creator:</strong> Knowing that every faculty of hearing, sight, intellect, and life they possess is purely a gift from the Originator of the heavens and the earth.</li>
+        </ul>
+        </section>
+<section id="ch4" class="chapter-block"><h2>Chapter IV: The Messages Hidden Within Divine Decrees and Changing Days</h2>
+        <h3>First: Decrees Are Part of the Masterpiece’s Harmony, Never a Discord</h3>
+        <p>A shortsighted observer might imagine that trial, withholding, or shifting circumstances are flaws in the canvas of life; yet whoever dives deep into the masterpiece of existence discovers that <strong>divine decrees themselves are written with the knowledge and mercy of Allah (God)</strong>, and every event passing through a person’s life carries a wise, nurturing message within its folds:</p>
+        <ul>
+            <li><strong>The message of giving and ease:</strong> Tells you of the generosity and bounty of Allah (God), and tests your gratitude and willingness to share good with others.</li>
+            <li><strong>The message of withholding and hardship:</strong> Tells you of His hidden wisdom and subtle kindness—for how often has a withholding been the very essence of giving, and how often has a storm awakened innate nature and returned the heart to the door of its Lord!</li>
+            <li><strong>The message of alternating days:</strong> Tells you that this worldly life is a bridge of passage and preparation, while eternal permanence belongs to Allah (God) alone.</li>
+        </ul>
+        <blockquote class="quran-verse">“Perhaps you hate a thing and it is good for you; and perhaps you love a thing and it is bad for you. And Allah (God) knows, while you know not.” <span>[Surah Al-Baqarah: 216]</span></blockquote>
+        </section>
+<section id="ch5" class="chapter-block"><h2>Chapter V: Absolute Gratitude for the Blessing of Creation and Existence</h2>
+        <h3>First: How Does the Heart Receive the Message of Existence?</h3>
+        <p>When the diver rises from the depths of the masterpiece carrying these pure treasures, their entire life transforms into a <strong>station of gratitude, contentment, and certainty</strong>:</p>
+        <ol>
+            <li><strong>Gratitude of the heart through certainty and love:</strong> Bearing witness that every atom in this existence is a gift from a Generous Lord who encompasses all things in knowledge and mercy.</li>
+            <li><strong>Gratitude of the tongue through remembrance and clarity:</strong> Keeping the tongue moist with praise of Allah (God), and conveying these clear messages to humanity in simple, accessible language that opens hearts.</li>
+            <li><strong>Gratitude of the limbs through excellence and constructive service:</strong> Becoming upon earth an agent of mercy, harmony, and good—worthy of being an honored part of the divine masterpiece.</li>
+        </ol>
+        <blockquote class="quran-verse">“Our Lord has encompassed all things in knowledge. Upon Allah (God) we have relied.” <span>[Surah Al-A‘raf: 89]</span></blockquote>
+        <blockquote class="quran-verse">“Our Lord, You have encompassed all things in mercy and knowledge.” <span>[Surah Ghafir: 7]</span></blockquote>
+        </section>
+<section id="conclusion" class="chapter-block"><h2>Conclusion: The Masterpiece Stands Complete as a Message Pointing to the Perfection of Allah (God), the Fashioner, the Originator</h2>
+        <blockquote class="quran-verse">“He is Allah (God), the Creator, the Inventor, the Fashioner; to Him belong the best names. Whatever is in the heavens and earth is exalting Him. And He is the Exalted in Might, the Wise.” <span>[Surah Al-Hashr: 24]</span></blockquote>
+        <p>At the close of this blessed dive, after bringing forth treasures clear and accessible for ordinary people and all humanity, the supreme truth shines forth in its brightest splendor:</p>
+        <ul>
+            <li><strong>Every part of the masterpiece speaks and tells a tidings within which lies a sign.</strong></li>
+            <li><strong>Allah (God) has encompassed all things in knowledge and mercy—glorified be He—so the masterpiece stands complete as one unified message pointing to the perfection of Allah (God), the Fashioner, the Originator.</strong></li>
+            <li>Whoever reads this message with <strong>physical sight</strong> and <strong>inner insight</strong> at <strong>the Point of Clarity</strong> steps out from the bewilderment of wandering into the coolness of certainty, living in peace, tranquility, and contentment with their Creator and all existence.</li>
+        </ul>
+        <p>We ask Allah (God)—the Creator, the Inventor, the Fashioner, the Originator, who encompasses all things in mercy and knowledge—to make this book a beneficial light for His servants and sincerely for His Noble Face.</p>
+        <p class="salawat">May the peace, blessings, and grace of Allah (God) be upon our master and Prophet Muhammad, and upon his family and companions altogether; and all praise is due to Allah (God), Lord of all worlds.</p>
+        </section>
+  </div>
+</div>
+
+</body>
+</html>

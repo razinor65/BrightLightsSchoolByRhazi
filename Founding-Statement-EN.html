@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founding Statement — Bright Lights School Rhazi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #f4f1ea;
+    color: #1a202c;
+    line-height: 1.95;
+    padding: 20px;
+  }
+  #book-toggle { display: none; }
+
+  /* Cover Design - No Bismillah on Exterior */
+  .cover-wrapper {
+    max-width: 480px;
+    min-height: 540px;
+    margin: 30px auto;
+    background: radial-gradient(circle at center, #0c214d 0%, #06122b 100%);
+    border: 3px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(6, 18, 43, 0.45);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+  .cover-wrapper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 60px rgba(6, 18, 43, 0.6);
+  }
+  .cover-inner {
+    border: 1.5px solid #f7dc81;
+    border-radius: 8px;
+    padding: 45px 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cover-title {
+    color: #f7dc81;
+    font-size: 2.3rem;
+    font-weight: normal;
+    margin: 25px 0 12px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+  }
+  .cover-subtitle {
+    color: #d4af37;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 25px;
+  }
+  .gold-line {
+    width: 140px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #f7dc81, transparent);
+    margin: 15px auto;
+  }
+  .school-name-cover {
+    color: #f7dc81;
+    font-size: 1.25rem;
+    margin-top: 20px;
+  }
+  .open-btn {
+    margin-top: 28px;
+    display: inline-block;
+    padding: 10px 28px;
+    border: 1px solid #f7dc81;
+    border-radius: 25px;
+    color: #f7dc81;
+    font-size: 1rem;
+    background: rgba(212, 175, 55, 0.12);
+    transition: background 0.3s;
+  }
+  .cover-wrapper:hover .open-btn {
+    background: rgba(212, 175, 55, 0.25);
+  }
+
+  /* Book Interior */
+  .book-interior {
+    display: none;
+    max-width: 780px;
+    margin: 20px auto 50px;
+    background: #ffffff;
+    padding: 45px 50px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #06122b;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  #book-toggle:checked ~ .book-interior { display: block; }
+
+  .top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .ctrl-btn {
+    background: #06122b;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 7px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .interior-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .soft-gold-bismillah {
+    color: #c9a642;
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+    direction: rtl;
+  }
+  .interior-school {
+    color: #06122b;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+  }
+  .toc-heading {
+    font-size: 1.25rem;
+    font-weight: normal;
+    color: #06122b;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .toc-list {
+    list-style: none;
+    margin: 10px 0 35px;
+    padding: 0;
+    text-align: center;
+  }
+  .toc-list li {
+    display: inline-block;
+    margin: 4px 10px;
+  }
+  .toc-list a {
+    color: #06122b;
+    text-decoration: none;
+    border-bottom: 1px dotted #d4af37;
+    font-size: 0.98rem;
+  }
+  .toc-list a:hover { color: #b78d1e; }
+
+  .book-main-title {
+    text-align: center;
+    color: #06122b;
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 6px;
+  }
+  .book-main-subtitle {
+    text-align: center;
+    color: #5a6577;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .chapter-heading {
+    font-size: 1.35rem;
+    font-weight: normal;
+    color: #06122b;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #efe6c8;
+    padding-bottom: 4px;
+  }
+  p {
+    font-size: 1.12rem;
+    margin-bottom: 18px;
+    text-align: justify;
+    color: #222933;
+  }
+  .closing-blessing {
+    text-align: center;
+    margin-top: 28px;
+    color: #06122b;
+    font-style: italic;
+    font-size: 1.12rem;
+  }
+  @media (max-width: 600px) {
+    .book-interior { padding: 25px 20px; }
+    .cover-title { font-size: 1.85rem; }
+  }
+  @media print {
+    .cover-wrapper, .top-controls { display: none !important; }
+    .book-interior { display: block !important; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="book-toggle">
+
+<label for="book-toggle" class="cover-wrapper" title="Click to Open Founding Statement">
+  <div class="cover-inner">
+    <div style="height:10px;"></div>
+    <div>
+      <h1 class="cover-title">Founding Statement</h1>
+      <div class="cover-subtitle">The Methodology of Sound Reading of the Existential Scene</div>
+      <div class="gold-line"></div>
+    </div>
+    <div>
+      <div class="school-name-cover">Bright Lights School Rhazi</div>
+      <div class="open-btn">Open Statement</div>
+    </div>
+  </div>
+</label>
+
+<div class="book-interior">
+  <div class="top-controls">
+    <label for="book-toggle" class="ctrl-btn">Close Cover</label>
+    <button onclick="window.print()" class="ctrl-btn">Print / PDF</button>
+  </div>
+
+  <div class="interior-header">
+    <div class="soft-gold-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="interior-school">Bright Lights School Rhazi</div>
+    <div class="toc-heading">Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#preamble">Preamble</a></li>
+      <li><a href="#first">First: Diagnosing the Crisis</a></li>
+      <li><a href="#second">Second: Founding Pillars</a></li>
+      <li><a href="#third">Third: Rules of Sound Reading</a></li>
+      <li><a href="#conclusion">Conclusion &amp; Covenant</a></li>
+      <li><a href="#dedication">Dedication</a></li>
+    </ul>
+  </div>
+
+  <h1 class="book-main-title">Founding Statement</h1>
+  <div class="book-main-subtitle">The Methodology of Sound Reading of the Existential Scene</div>
+
+  <h2 id="preamble" class="chapter-heading">Preamble: Why We Establish This Methodology</h2>
+  <p>Philosophy originally arose as a sincere quest to understand the truth of existence and the origin of the universe. Yet traditional philosophical thought—particularly in its ancient Greek roots—fell into prolonged confusion and conflicting theories because the human mind examined fragments of the existential scene in isolation from the Creator, circling endlessly in speculation and chasing mirages without reaching certainty. From this reality, Bright Lights School Rhazi sets forth a clear critical and constructive methodology that leads the mind out of perplexity and obscurity into tranquility and certainty, addressing every reader with the clarity of insight and sound reason.</p>
+
+  <h2 id="first" class="chapter-heading">First: Diagnosing the Crisis of Traditional Thought</h2>
+  <p>The crisis of fragmented human thought stems from three fundamental imbalances that separate the soul from peace and true understanding. The first is the limitation of the partial view, which studies matter or outward form apart from the overarching purpose of existence, leading thinkers into contradiction and endless rival doctrines. The second is the dilemma of separating the outward from the inward, failing to build a bridge between the visible physical world of matter and motion and the inner meaning of wisdom and divine arrangement—leaving humanity torn between dry materialism that denies what lies beyond nature and detached mysticism isolated from the laws of reality. The third is confusing raw information with wisdom, accumulating definitions and dry logical disputes that breed doubt rather than grasping the living wisdom that brings certainty and stability to the soul.</p>
+
+  <h2 id="second" class="chapter-heading">Second: The Founding Pillars of the School</h2>
+  <p>The intellectual and spiritual edifice of Bright Lights School Rhazi rests upon five interconnected pillars that restore balance to the mind and peace to the heart. The first pillar is the creation of existence and absolute dependence: all of existence stands by the origination, will, and measure of the Creator, and the summit of higher knowledge lies in the mind recognizing the absolute dependence of every created being upon the Lord, for nothing sustains itself independently and the universe cannot be understood except by returning to its Originator. The second pillar is the comprehensive view of existence, which rescues the mind from confusion by linking the part to the whole, the image to its Fashioner, and placing every phenomenon in its rightful cosmic context.</p>
+  <p>The third pillar is the integration of the outward and the inward: in this methodology, the outward world is never a barrier hiding truth, but rather a mirror and sign pointing to the inward reality, so reading the physical image soundly leads directly to perceiving the wisdom behind it. The fourth pillar is the harmony between reason and inner insight, recognizing that true knowledge rests neither upon isolated intellect alone nor upon undisciplined emotion, but upon sound reason united with awakened insight and pure revelation to recognize truth by truth. The fifth pillar establishes freedom guided by universal laws: the human being is endowed with free choice, yet this freedom operates consciously within a harmonious system of natural, social, and divine laws, and upholding this balance brings prosperity to the earth and uprightness to life.</p>
+
+  <h2 id="third" class="chapter-heading">Third: Rules for Sound Reading of the Existential Scene</h2>
+  <p>To practice this methodology clearly in daily life, we establish four practical rules for reading the existential scene. The first rule is sincerity in seeking truth, purifying the mind from bias and fruitless argumentation so that truth is sought for its own sake rather than for winning debates. The second rule is holistic vision before partial judgment, refraining from interpreting any event or phenomenon in isolation from cosmic laws and the wisdom of the Lord. The third rule is rising from information to wisdom, moving beyond mere surface observation to grasp the higher purpose and meaning to which every sign points. The fourth rule is uniting knowledge with action and certainty, for any knowledge that fails to yield peace in the heart, integrity in conduct, and constructive service upon the earth remains incomplete.</p>
+
+  <h2 id="conclusion" class="chapter-heading">Conclusion and Covenant</h2>
+  <p>Bright Lights School Rhazi is not merely a theoretical addition to shelves of philosophical debate; it is a living, practical call to rebuild human awareness and realign how we look at the universe and ourselves, so that the intellect becomes a guiding light leading to certainty and merciful rest rather than an arena of confusion and restlessness.</p>
+
+  <h2 id="dedication" class="chapter-heading">Dedication</h2>
+  <p>We dedicate this blessed work purely for the sake of the Creator, Lord of the heavens and the earth, asking Him by His boundless mercy to make it a gentle light for every seeking heart and a lasting benefit for humanity.</p>
+
+  <div class="closing-blessing">Peace and blessing be upon the prophet</div>
+</div>
+
+</body>
+</html>

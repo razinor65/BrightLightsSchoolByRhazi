@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البيان التأسيسي — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #f7f4eb;
+    color: #1c222d;
+    font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+    line-height: 1.95;
+    font-size: 19px;
+  }
+  #book-toggle { display: none; }
+  .cover-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, #0b1e45 0%, #06122b 75%, #030a18 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: pointer;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #book-toggle:checked ~ .cover-overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .cover-frame {
+    width: 100%;
+    max-width: 520px;
+    min-height: 640px;
+    border: 2px solid #d4af37;
+    padding: 12px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    display: flex;
+  }
+  .cover-inner {
+    flex: 1;
+    border: 1px solid rgba(247, 220, 129, 0.55);
+    padding: 44px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .bismillah-outer {
+    color: #f7dc81;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .cover-top-tag {
+    color: #d4af37;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .cover-center {
+    margin: auto 0;
+  }
+  .cover-title {
+    color: #f7dc81;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 12px rgba(212,175,55,0.28);
+  }
+  .cover-subtitle {
+    color: #e6d39c;
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto 24px auto;
+  }
+  .gold-line {
+    width: 110px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 0 auto;
+  }
+  .cover-footer {
+    margin-top: 24px;
+  }
+  .school-name {
+    color: #d4af37;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .open-pill {
+    display: inline-block;
+    padding: 8px 24px;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    color: #f7dc81;
+    font-size: 15px;
+    background: rgba(212, 175, 55, 0.1);
+  }
+  .book-content {
+    display: none;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 28px 80px 28px;
+    background: #fcfaf4;
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(6,18,43,0.06);
+  }
+  #book-toggle:checked ~ .book-content {
+    display: block;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(212,175,55,0.4);
+  }
+  .action-btn {
+    background: #06122b;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+  }
+  .bismillah-inner {
+    text-align: center;
+    color: #b89428;
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+  .bismillah-en-gold {
+    text-align: center;
+    color: #c9a642;
+    font-size: 21px;
+    margin-bottom: 6px;
+    direction: rtl;
+  }
+  .school-header {
+    text-align: center;
+    color: #06122b;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 22px;
+  }
+  .toc-section {
+    margin: 20px 0 36px 0;
+    padding: 18px 0;
+    border-top: 1px solid rgba(212,175,55,0.45);
+    border-bottom: 1px solid rgba(212,175,55,0.45);
+  }
+  .toc-title {
+    color: #06122b;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .toc-list li {
+    margin-bottom: 8px;
+  }
+  .toc-list a {
+    color: #0b2252;
+    text-decoration: none;
+    font-size: 18px;
+  }
+  .toc-list a:hover {
+    color: #9e7b18;
+    text-decoration: underline;
+  }
+  h2.chapter-heading {
+    color: #06122b;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 34px 0 12px 0;
+  }
+  p {
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+  .dedication-block {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(212,175,55,0.45);
+  }
+  .closing-blessing {
+    text-align: center;
+    color: #06122b;
+    font-weight: 700;
+    margin-top: 26px;
+    font-size: 18px;
+  }
+  @media print {
+    .cover-overlay { position: static; page-break-after: always; display: flex !important; opacity: 1 !important; visibility: visible !important; }
+    .book-content { display: block !important; box-shadow: none; padding: 0; }
+    .top-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+  <input type="checkbox" id="book-toggle">
+  <label for="book-toggle" class="cover-overlay">
+    <div class="cover-frame">
+      <div class="cover-inner">
+        <div>
+          <div class="bismillah-outer">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="cover-top-tag">الراية الشاملة للمدرسة</div>
+        </div>
+        <div class="cover-center">
+          <div class="cover-title">البيان التأسيسي</div>
+          <div class="cover-subtitle">منهج حُسن قراءة المشهد الوجودي</div>
+          <div class="gold-line"></div>
+        </div>
+        <div class="cover-footer">
+          <div class="school-name">مدرسة الأنوار المشرقة غازي</div>
+          <span class="open-pill">اضغط على الغلاف لفتح الكتاب</span>
+        </div>
+      </div>
+    </div>
+  </label>
+
+  <main class="book-content">
+    <div class="top-bar">
+      <label for="book-toggle" class="action-btn">✕ إغلاق الغلاف</label>
+      <button onclick="window.print()" class="action-btn">طباعة / PDF</button>
+    </div>
+    
+<div class="bismillah-inner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="school-header">مدرسة الأنوار المشرقة غازي</div>
+
+<h2 class="chapter-heading" id="dedication">إهداء</h2>
+<p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. على بركة الله وتوفيقه؛ لله تعالى ربِّ العالمين، وخالقِ السماوات والأرض، نُهدي هذا البيان التأسيسي المبارك، سائلين إياه بأسمائه الحسنى وصفاته العُلى أن يجعله خالصاً لوجهه الكريم، ومنارةً تردّ العقول الحائرة والقلوب العطشى إلى حُسن قراءة المشهد الوجودي، وإلى مشرب الوحي الصافي الذي لا يظمأ شاربه أبداً.</p>
+
+<div class="toc-section">
+  <div class="toc-title">فهرس المحتويات</div>
+  <ul class="toc-list">
+    <li><a href="#intro">تمهيد: الراية الشاملة وبوابة الفهم الصافي</a></li>
+    <li><a href="#axis1">أولاً: تشخيص أزمة الفكر الفلسفي والانفصال بين الظاهر والباطن</a></li>
+    <li><a href="#axis2">ثانياً: الركائز التأسيسية الخمس لمدرسة الأنوار المشرقة غازي</a></li>
+    <li><a href="#axis3">ثالثاً: منهج حُسن قراءة المشهد الوجودي ونقطة البيان</a></li>
+    <li><a href="#axis4">رابعاً: الوحدة الإنسانية وتعدد الألسنة مع وحدة الخالق</a></li>
+    <li><a href="#conclusion">خاتمة وعهد: من ظلمة الغمام إلى سطوع الموازين في الصدر</a></li>
+  </ul>
+</div>
+
+<h2 class="chapter-heading" id="intro">تمهيد: الراية الشاملة وبوابة الفهم الصافي</h2>
+<p>الحمد لله الذي أوجد الوجود من العدم محض فضلٍ وكرمٍ ومنّة، وأنزل الكتاب فرقاناً وبياناً وهدىً ونوراً للعالمين، والصلاة والسلام على سيدنا ونبينا محمد عليه الصلاة والسلام، الذي أرسله ربه رحمةً للعالمين ليُخرج الناس من الظلمات إلى النور، وعلى آله وصحبه ومن خطا خطوه بإحسانٍ إلى يوم الدين.</p>
+<p>يُمثّل هذا البيان التأسيسي الراية الشاملة لـ مدرسة الأنوار المشرقة غازي؛ وهو بمثابة البوابة الفكرية والمنهجية التي تُعرّف كل قارئٍ وباحثٍ بأصل الرؤية التي تقوم عليها مؤلفات المدرسة. ففي زمنٍ تداخلت فيه الأصوات، وتكاثرت فيه النظريات المتناقضة، وامتلأت فيه العقول بالمعلومات المادية الجافة مع غياب الوعي البصيري، تنهض هذه المدرسة لتُعيد للإنسان صفاء الفطرة، ونور البصيرة، وحُسن قراءة المشهد الوجودي في ضوء الوحي الصافي والعقل السليم.</p>
+
+<h2 class="chapter-heading" id="axis1">أولاً: تشخيص أزمة الفكر الفلسفي والانفصال بين الظاهر والباطن</h2>
+<p>إن المعضلة الكبرى التي أوقعت كثيراً من الفلاسفة والمتكلمين والمفكرين في الحيرة والاضطراب والقلق الوجودي، إنما نشأت من النظرة الجزئية القاصرة التي تفصل بين الظاهر والباطن، وتقطع الصلة بين الصورة وبين إشارتها، وبين الأسباب المادية وبين مُسبّب الأسباب سبحانه. فعندما ينظر الإنسان إلى الكون بعين البصر المجردة دون عين البصيرة، يقف عند قشرة الأشياء ويُحجب عن معاليها، فيتيه في بحر الشبيه والظنون، ويستبدل بالحقائق الثابتة مصطلحاتٍ معقدةً وأوهاماً لا تُغني من الحق شيئاً.</p>
+<p>كما أن تراكم المعلومات دون اتصالها بالخالق الواحد يُولّد جفافاً روحياً وخواءً داخلياً؛ إذ تظل المعرفة على سطح الذهن كالغبار، لا تتحول إلى حكمةٍ تُنير الطريق ولا إلى سكينةٍ تملأ الصدر. ومن هنا جاءت مدرسة الأنوار المشرقة غازي لتكشف زيف الفلسفات المحدثة والبدع الدخيلة التي فرّقت شمل الفهم، وتُقدّم بدلاً منها الرؤية الشمولية المتكاملة للوجود.</p>
+
+<h2 class="chapter-heading" id="axis2">ثانياً: الركائز التأسيسية الخمس لمدرسة الأنوار المشرقة غازي</h2>
+<p>يقوم منهج مدرسة الأنوار المشرقة غازي على خمس ركائز كبرى مترابطة لا ينفك بعضها عن بعض، تُشكّل معاً ميزان الفهم والحكم:</p>
+<p>الركيزة الأولى هي التوحيد الخالص وفضل الإيجاد؛ فالله تعالى هو الخالق الواحد الأحد الذي أوجد الإنسان والكون من العدم محض كرمٍ وفضل، وإدراك نعمة الإيجاد يوجب على العبد الشكر المطلق في كل نفسٍ ونبضة.</p>
+<p>الركيزة الثانية هي الافتقار المطلق وسقوط ادّعاء القدرة؛ فالإنسان مخلوقٌ محدودٌ لا يملك لنفسه حولاً ولا قوةً إلا بالله، ومتى اعترف العبد بعجزه وافتقاره إلى خالقه تحرّر من ثقل الكِبر والوهم، ووجد راحته في كنف الرب الغفور الرحيم الكريم.</p>
+<p>الركيزة الثالثة هي مشرب الوحي الصافي (القرآن والسُّنَّة)؛ فالقرآن الكريم هو أكمل كتابٍ من رب العالمين، وهو الفرقان والبيان وبستان الحقائق الذي لا يظمأ شاربه أبداً، والسُّنَّة النبوية الشريفة هي الثمرة العملية الأبهى التي تحمي جناب التوحيد وتُغلق أبواب الشرك والبدع.</p>
+<p>الركيزة الرابعة هي أن الحجاب على البصيرة لا على البصر؛ فحجاب البصيرة هو الظلمة التي تُغلق الأفهام وتُورث الجهل بإشارة الصورة، ومفتاح رفعه هو النور من مالك النور وحده، وبانكشاف الحجاب يقع الفتح للإفهام وتسطع الموازين العادلة في الصدر.</p>
+<p>الركيزة الخامسة هي الأصالة والتجرد؛ فنحن نكتب بأصالةٍ وصدقٍ لوجه الله تعالى دون تقليدٍ لأساليب المتكلفين، ونُخاطب الفطرة السليمة والعقل المتجرد بلغةٍ واضحةٍ ميسّرةٍ تُخرج القارئ من وحدانيته المغلقة إلى رحابة اليقين.</p>
+
+<h2 class="chapter-heading" id="axis3">ثالثاً: منهج حُسن قراءة المشهد الوجودي ونقطة البيان</h2>
+<p>تُعلّم مدرسة الأنوار المشرقة غازي السالك كيف يقف في نقطة البيان؛ وهي المقام الجامع الذي يلتقي فيه البصر الذي يشاهد الصورة مع البصيرة التي تفهم الإشارة. فكل ذرةٍ في هذا الكون، وكل نعمةٍ في حياة الإنسان، وكل عاصفةٍ تمرّ به، إنما هي آيةٌ ناطقةٌ ورسالةٌ من الخالق الواحد. فإذا قرأ الإنسان المشهد الوجودي قراءةً مباركةً صحيحةً متصلةً بمُبدعه، تحولت حياته كلها من شتاتٍ وقلقٍ إلى وعيٍ حيٍّ وطمأنينةٍ دائمة، وصار قلبه — وهو إمام الجسد — عامراً بالإيمان فاستقامت جوارحه كلها على الطاعة والإحسان.</p>
+
+<h2 class="chapter-heading" id="axis4">رابعاً: الوحدة الإنسانية وتعدد الألسنة مع وحدة الخالق</h2>
+<p>تُخاطب هذه المدرسة الناس جميعاً على اختلاف ألسنتهم وألوانهم وأوطانهم؛ إذ تُذكّرهم بأن البشرية كلها خُلقت من نفسٍ واحدة، وأنهم شركاء في الخالق الواحد، وفي أصل الخلق، وفي سُنّة الحياة ومراحل العمر، وفي شوق الفطرة إلى الحق والراحة. كما تُبيّن للناس في كل مكانٍ أن اختلاف الكلمات التي يُنادى بها الخالق عبر اللغات — كلفظ الله في العربية، وGod في الإنجليزية، وDios في الإسبانية، وDieu في الفرنسية — لا يعني تعدد الآلهة، فاللغة تختلف ولكن المقصود والخالق واحدٌ لا شريك له.</p>
+
+<h2 class="chapter-heading" id="conclusion">خاتمة وعهد: من ظلمة الغمام إلى سطوع الموازين في الصدر</h2>
+<p>إن رسالة مدرسة الأنوار المشرقة غازي رسالةُ نورٍ ورحمةٍ وبيان؛ ندعو فيها كل إنسانٍ إلى أن يرفع غمام الغفلة عن عين بصيرته بالعكوف بين يدي كتاب الله وسُنّة رسوله ﷺ، وأن يقرأ نفسه والكون من حوله بعين الحقيقة، ليجد نفسه في راحةٍ مرحومةٍ وطمأنينةٍ لا تزول.</p>
+<p>نسأل الله نور السماوات والأرض أن يجعل هذا البيان التأسيسي وهذه الكتب المباركة خالصةً لوجهه الكريم، ونافعةً لعباده أجمعين.</p>
+<div class="closing-blessing">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</div>
+
+  </main>
+</body>
+</html>

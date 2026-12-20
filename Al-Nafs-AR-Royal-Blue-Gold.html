@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتاب النفس — مدرسة الأنوار المشرقة غازي</title>
+  <style>
+    :root {
+      --royal-blue-deep: #061329;
+      --royal-blue-mid: #0c234b;
+      --royal-blue-light: #153875;
+      --royal-gold: #d4af37;
+      --royal-gold-bright: #f5d76e;
+      --royal-gold-soft: #aa8822;
+      --ivory-bg: #fcfaf2;
+      --ivory-card: #fffdf7;
+      --text-ink: #162033;
+      --text-muted: #4a5568;
+      --border-gold: rgba(212, 175, 55, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Amiri", "Traditional Arabic", "Scheherazade New", "Noto Naskh Arabic", Georgia, serif;
+      background: radial-gradient(circle at top, #0f2954 0%, #050e1f 100%);
+      color: var(--text-ink);
+      min-height: 100vh;
+      line-height: 1.95;
+      font-size: 20px;
+    }
+
+    /* Hidden Toggle Checkbox for 100% Reliable Open/Close */
+    #book-toggle {
+      display: none;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.45s ease;
+    }
+
+    #book-toggle:checked ~ .cover-wrapper {
+      display: none;
+    }
+
+    .book-cover {
+      width: 100%;
+      max-width: 470px;
+      background: linear-gradient(145deg, var(--royal-blue-light) 0%, var(--royal-blue-mid) 45%, var(--royal-blue-deep) 100%);
+      border: 3px solid var(--royal-gold);
+      border-radius: 16px 6px 6px 16px;
+      box-shadow:
+        -12px 0 24px rgba(0, 0, 0, 0.65),
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 0 35px rgba(212, 175, 55, 0.16);
+      padding: 22px 24px;
+      text-align: center;
+      color: var(--royal-gold-bright);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    .book-cover:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow:
+        -14px 4px 28px rgba(0, 0, 0, 0.7),
+        0 24px 60px rgba(212, 175, 55, 0.25),
+        inset 0 0 40px rgba(212, 175, 55, 0.24);
+    }
+
+    /* Spine Effect */
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 14px;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--royal-gold), transparent);
+      opacity: 0.7;
+    }
+
+    .inner-frame {
+      border: 1.5px solid var(--royal-gold);
+      border-radius: 10px;
+      padding: 20px 18px;
+      position: relative;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 75%);
+    }
+
+    .bismillah-cover {
+      font-size: 1.25rem;
+      color: var(--royal-gold-bright);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .pillar-badge {
+      display: inline-block;
+      border: 1px solid var(--royal-gold);
+      background: rgba(6, 19, 41, 0.75);
+      color: var(--royal-gold-bright);
+      padding: 3px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--royal-gold), transparent);
+      margin: 12px auto;
+      width: 80%;
+    }
+
+    .book-title-cover {
+      font-size: 2.55rem;
+      font-weight: bold;
+      background: linear-gradient(180deg, #fff2b2 0%, #d4af37 55%, #a67c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 6px;
+      line-height: 1.25;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .book-subtitle-cover {
+      font-size: 1.12rem;
+      color: #f3dfa2;
+      margin-bottom: 14px;
+      font-weight: normal;
+    }
+
+    .school-emblem {
+      margin: 14px auto;
+      padding: 10px 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .school-name {
+      font-size: 1.22rem;
+      font-weight: bold;
+      color: var(--royal-gold-bright);
+      letter-spacing: 0.4px;
+    }
+
+    .series-note {
+      font-size: 0.88rem;
+      color: #e2c97e;
+      margin-top: 3px;
+    }
+
+    .open-prompt {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 24px;
+      background: linear-gradient(135deg, var(--royal-gold) 0%, #b88d1e 100%);
+      color: #061329;
+      font-weight: bold;
+      font-size: 1.02rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .book-cover:hover .open-prompt {
+      transform: scale(1.05);
+    }
+
+    /* ================= INTERIOR VIEW ================= */
+    .book-interior {
+      display: none;
+      background: var(--ivory-bg);
+      min-height: 100vh;
+    }
+
+    #book-toggle:checked ~ .book-interior {
+      display: block;
+      animation: fadeInBook 0.45s ease;
+    }
+
+    @keyframes fadeInBook {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Sticky Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--royal-blue-deep) 0%, var(--royal-blue-mid) 50%, var(--royal-blue-deep) 100%);
+      border-bottom: 2px solid var(--royal-gold);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-btn, .nav-link {
+      text-decoration: none;
+      font-size: 0.86rem;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--royal-gold-bright);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover, .nav-link:hover {
+      background: var(--royal-gold);
+      color: var(--royal-blue-deep);
+      font-weight: bold;
+    }
+
+    .nav-btn.close-btn {
+      background: linear-gradient(135deg, var(--royal-gold) 0%, #b88d1e 100%);
+      color: var(--royal-blue-deep);
+      font-weight: bold;
+    }
+
+    /* Content Container */
+    .content-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 24px 70px;
+    }
+
+    .opening-bismillah {
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: bold;
+      color: var(--royal-blue-mid);
+      margin-bottom: 28px;
+      padding: 14px;
+      border-bottom: 2px solid var(--royal-gold);
+    }
+
+    /* Dedication Card */
+    .dedication-box {
+      background: linear-gradient(145deg, var(--royal-blue-deep), var(--royal-blue-mid));
+      color: var(--royal-gold-bright);
+      border: 2px solid var(--royal-gold);
+      border-radius: 14px;
+      padding: 28px 26px;
+      text-align: center;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 28px rgba(6, 19, 41, 0.18);
+    }
+
+    .dedication-bismillah {
+      font-size: 1.45rem;
+      color: var(--royal-gold-bright);
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .dedication-title {
+      font-size: 1.35rem;
+      color: var(--royal-gold);
+      margin-bottom: 10px;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .dedication-text {
+      font-size: 1.15rem;
+      color: #f9ecc4;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Table of Contents */
+    .toc-box {
+      background: var(--ivory-card);
+      border: 1.5px solid var(--royal-gold);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 42px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .toc-title {
+      text-align: center;
+      color: var(--royal-blue-mid);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 20px;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--royal-blue-deep);
+      font-weight: bold;
+      display: block;
+      padding: 7px 12px;
+      border-right: 3px solid var(--royal-gold);
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .toc-list a:hover {
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    /* Chapters */
+    .chapter-section {
+      background: var(--ivory-card);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 34px 32px;
+      margin-bottom: 38px;
+      box-shadow: 0 8px 24px rgba(12, 35, 75, 0.06);
+      scroll-margin-top: 75px;
+    }
+
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--royal-gold);
+    }
+
+    .chapter-label {
+      display: inline-block;
+      background: var(--royal-blue-mid);
+      color: var(--royal-gold-bright);
+      padding: 2px 16px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      border: 1px solid var(--royal-gold);
+    }
+
+    .chapter-header h2 {
+      color: var(--royal-blue-deep);
+      font-size: 1.75rem;
+      line-height: 1.4;
+    }
+
+    h3 {
+      color: var(--royal-blue-mid);
+      font-size: 1.32rem;
+      margin: 24px 0 10px;
+      padding-right: 12px;
+      border-right: 4px solid var(--royal-gold);
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* Quranic Verse Frame */
+    .quran-verse {
+      background: linear-gradient(to left, rgba(12, 35, 75, 0.05), rgba(212, 175, 55, 0.12));
+      border-right: 4px solid var(--royal-blue-mid);
+      border-left: 4px solid var(--royal-gold);
+      border-radius: 8px;
+      padding: 16px 22px;
+      margin: 20px 0;
+      text-align: center;
+      font-size: 1.22rem;
+      font-weight: bold;
+      color: var(--royal-blue-deep);
+    }
+
+    .surah-ref {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--royal-gold-soft);
+      margin-top: 6px;
+      font-weight: normal;
+    }
+
+    /* Styled Lists */
+    ul.royal-list, ol.royal-list {
+      margin: 14px 26px 20px 0;
+    }
+
+    ul.royal-list li, ol.royal-list li {
+      margin-bottom: 10px;
+      padding-right: 6px;
+    }
+
+    ul.royal-list li::marker {
+      color: var(--royal-gold-soft);
+    }
+
+    /* Wisdom Highlight */
+    .wisdom-card {
+      background: var(--royal-blue-deep);
+      color: var(--royal-gold-bright);
+      border: 1.5px solid var(--royal-gold);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 22px 0;
+      text-align: center;
+      font-size: 1.15rem;
+    }
+
+    /* Footer */
+    .book-footer {
+      text-align: center;
+      background: linear-gradient(145deg, var(--royal-blue-deep), var(--royal-blue-mid));
+      color: var(--royal-gold-bright);
+      border: 2px solid var(--royal-gold);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-top: 40px;
+    }
+
+    .salawat {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--royal-gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .footer-school {
+      font-size: 1rem;
+      color: #e8d28a;
+    }
+
+    @media print {
+      .cover-wrapper, .top-nav {
+        display: none !important;
+      }
+      .book-interior {
+        display: block !important;
+        background: #ffffff;
+      }
+      .chapter-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 18px;
+      }
+      .book-title-cover {
+        font-size: 2.1rem;
+      }
+      .chapter-section {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Checkbox State Controller -->
+  <input type="checkbox" id="book-toggle" />
+
+  <!-- ================= FRONT COVER ================= -->
+  <div class="cover-wrapper">
+    <label for="book-toggle" class="book-cover" title="اضغط لفتح الكتاب">
+      <div class="inner-frame">
+        <div class="bismillah-cover">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="pillar-badge">الركن الثاني من السلسلة الرباعية</div>
+        <div class="ornament-line"></div>
+        <h1 class="book-title-cover">النَّفْس</h1>
+        <p class="book-subtitle-cover">حقيقة الفطرة وحدود القدرة ومعراج التزكية</p>
+        <div class="ornament-line"></div>
+        <div class="school-emblem">
+          <div class="school-name">مدرسة الأنوار المشرقة غازي</div>
+          <div class="series-note">القراءة المباركة • النفس • القلب • الذات</div>
+        </div>
+        <div class="open-prompt">اضغط على الكتاب لكي يفتح</div>
+      </div>
+    </label>
+  </div>
+
+  <!-- ================= BOOK INTERIOR ================= -->
+  <div class="book-interior">
+    <nav class="top-nav">
+      <label for="book-toggle" class="nav-btn close-btn">إغلاق الغلاف</label>
+      <a href="#intro" class="nav-link">المقدمة</a>
+      <a href="#ch1" class="nav-link">الباب الأول</a>
+      <a href="#ch2" class="nav-link">الباب الثاني</a>
+      <a href="#ch3" class="nav-link">الباب الثالث</a>
+      <a href="#ch4" class="nav-link">الباب الرابع</a>
+      <a href="#ch5" class="nav-link">الباب الخامس</a>
+      <a href="#conclusion" class="nav-link">الخاتمة</a>
+      <button type="button" class="nav-btn" onclick="window.print()">طباعة / PDF</button>
+    </nav>
+
+    <main class="content-container">
+      <div class="opening-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <!-- Dedication -->
+      <section class="dedication-box">
+        <div class="dedication-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h2 class="dedication-title">إهداء</h2>
+        <p class="dedication-text">
+          على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب، ونسأله برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، نوراً يُبصرون به حقائق أنفسهم فيهتدوا إليه.
+        </p>
+      </section>
+
+      <!-- Table of Contents -->
+      <section class="toc-box">
+        <h2 class="toc-title">فهرس أبواب الكتاب</h2>
+        <ul class="toc-list">
+          <li><a href="#intro">المقدمة: من القراءة المباركة إلى معرفة النفس</a></li>
+          <li><a href="#ch1">الباب الأول: حقيقة النفس وأصل خلقتها</a></li>
+          <li><a href="#ch2">الباب الثاني: حدود القدرة البشرية والحرية المنضبطة</a></li>
+          <li><a href="#ch3">الباب الثالث: دوافع النفس بين التربية والهوى</a></li>
+          <li><a href="#ch4">الباب الرابع: أحوال النفس ومعراج التزكية</a></li>
+          <li><a href="#ch5">الباب الخامس: تهيئة النفس لمقام القلب</a></li>
+          <li><a href="#conclusion">الخاتمة: خلاصة معرفة النفس</a></li>
+        </ul>
+      </section>
+
+      <!-- Introduction -->
+      <article id="intro" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الاستهلال المنهجي</span>
+          <h2>المقدمة: من القراءة المباركة إلى معرفة النفس</h2>
+        </div>
+
+        <div class="quran-verse">
+          ﴿سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ﴾
+          <span class="surah-ref">[سورة فصلت: 53]</span>
+        </div>
+
+        <p>
+          الحمد لله الذي خلق فسوى، وقدّر فهدى، وجعل في نفس الإنسان آيةً كبرى تدل على وحدانيته وحكمته، والصلاة والسلام على رسوله المصطفى، الذي بُعث بالوحي الصافي ليُزكي النفوس ويُخرجها من ظلمات الوهم إلى نور اليقين.
+        </p>
+        <p>
+          بعد أن أرسينا في الركن الأول — <strong>«القراءة المباركة»</strong> — أصول المنهج الصحيح للنظر، وتعلمنا كيف تجتمع <strong>عين البصر</strong> و<strong>عين البصيرة</strong> في <strong>نقطة البيان</strong> لقراءة الوجود بلا تشتت ولا انفصام، ننتقل اليوم إلى <strong>الركن الثاني</strong> من أركان الصورة الشمولية: <strong>«النفس»</strong>.
+        </p>
+
+        <h3>لماذا تأتي النفس بعد القراءة مباشرة؟</h3>
+        <p>
+          لأن القراءة المباركة هي <strong>الأداة</strong>، وأول ما يجب أن تُوجَّه إليه هذه الأداة هو <strong>النفس البشرية</strong> التي يحملها الإنسان بين جنبيه. إن كثيراً من الناس يبحثون عن الحقائق في الآفاق البعيدة، ويتيهون في الجدل حول الكون والوجود، بينما يجهلون حقيقة أنفسهم التي هي أقرب الأشياء إليهم. ومن جهل نفسه عجز عن فهم غيره، واضطرب في سيره، واختلطت عليه حاجاته الفطرية مع أوهام الهوى.
+        </p>
+
+        <h3>الوحي الصافي ميزان معرفة النفس</h3>
+        <p>
+          لقد خاضت الفلسفات البشرية قديماً وحديثاً في تفسير النفس، فتاهت بين من يحصرها في الجسد المادي والغرائز الحيوانية، وبين من يغرق في أوهام باطنية دخيلة لا أصل لها في شرع ولا فطرة. أما <strong>مدرسة الأنوار المشرقة غازي</strong>، فإن مشربها الوحيد هو <strong>الوحي الصافي</strong> والفطرة السوية؛ حيث تُقرأ النفس كما وصفها خالقها سبحانه، بلا تكلف ولا غموض، ليتحول الوعي بها إلى طمأنينة واستقامة، تمهيداً للانتقال بعد ذلك إلى <strong>القلب</strong> ثم <strong>الذات</strong>.
+        </p>
+      </article>
+
+      <!-- Chapter 1 -->
+      <article id="ch1" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الباب الأول</span>
+          <h2>حقيقة النفس وأصل خلقتها</h2>
+        </div>
+
+        <h3>أولاً: التكوين الإلهي بين الطين والنفخة</h3>
+        <p>
+          لم تُخلق النفس البشرية عبثاً، ولم تخرج إلى الوجود مصادفة، بل صاغتها يد القدرة الإلهية في توازن بديع يجمع بين عالمين:
+        </p>
+        <ul class="royal-list">
+          <li><strong>الأصل الأرضي (الطين):</strong> الذي يربط الإنسان بعالم المادة والأسباب، فيحتاج إلى الغذاء والكساء والسعي والراحة، ويخضع لسنن الجسد وقوانين الطبيعة.</li>
+          <li><strong>النفخة الربانية (الروح):</strong> التي تمنح هذه النفس الحياة والوعي والقدرة على الإدراك والتمييز والاتصال بخالقها، وتسمو بها فوق مجرد المادة الصماء.</li>
+        </ul>
+
+        <div class="quran-verse">
+          ﴿الَّذِي أَحْسَنَ كُلَّ شَيْءٍ خَلَقَهُ ۖ وَبَدَأَ خَلْقَ الْإِنسَانِ مِن طِينٍ ۝ ثُمَّ جَعَلَ نَسْلَهُ مِن سُلَالَةٍ مِّن مَّاءٍ مَّهِينٍ ۝ ثُمَّ سَوَّاهُ وَنَفَخَ فِيهِ مِن رُّوحِهِ ۖ وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۚ قَلِيلًا مَّا تَشْكُرُونَ﴾
+          <span class="surah-ref">[سورة السجدة: 7 - 9]</span>
+        </div>
+
+        <p>
+          هذا الجمع المحكم بين الطين والنفخة هو سر تميز الإنسان؛ فليس هو ملاكاً خالصاً بلا حاجات مادية، وليس هو جسداً هامداً بلا روح؛ بل هو مخلوق مُكرّم، إذا أدرك هذا التوازن أعطى جسده حقه بغير طغيان، وأعطى روحه غذاءها من الإيمان والذكر بغير تفريط.
+        </p>
+
+        <h3>ثانياً: التسوية الفطرية ومعرفة الخير والشر</h3>
+        <p>
+          لم يخلق الله النفس البشرية صفحةً فارغةً تائهة لا تعرف وجهتها، بل خلقها <strong>كاملة الفطرة</strong>، مُسوّاة على الاستقامة، ومُلهَمةً بالقدرة على التمييز الفطري بين ما يُصلحها وما يُفسدها، وبين الحق والباطل.
+        </p>
+
+        <div class="quran-verse">
+          ﴿وَنَفْسٍ وَمَا سَوَّاهَا ۝ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا ۝ قَدْ أَفْلَحَ مَن زَكَّاهَا ۝ وَقَدْ خَابَ مَن دَسَّاهَا﴾
+          <span class="surah-ref">[سورة الشمس: 7 - 10]</span>
+        </div>
+
+        <p>
+          إن الفلاح والخيبة في حياة الإنسان ليسا أمراً غامضاً، بل هما مرتبطان بمدى قيام الإنسان بـ <strong>تزكية نفسه</strong> — أي تنقيتها وتنميتها على أصل الفطرة السوية — أو <strong>تدسيتها</strong> — أي طمس فطرتها بالجهل والغفلة والانحراف.
+        </p>
+
+        <h3>ثالثاً: أمانة التكليف ومسؤولية النفس</h3>
+        <p>
+          من أعظم حقائق النفس التي يقررها الوحي أن كل نفس <strong>قائمة بذاتها في المسؤولية والجزاء</strong>؛ فلا تحمل نفس وزر نفس أخرى، ولا ينجو الإنسان باتكاله على غيره أو احتجاجه بظروفه.
+        </p>
+
+        <div class="quran-verse">
+          ﴿كُلُّ نَفْسٍ بِمَا كَسَبَتْ رَهِينَةٌ﴾
+          <span class="surah-ref">[سورة المدثر: 38]</span>
+        </div>
+
+        <div class="quran-verse">
+          ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ﴾
+          <span class="surah-ref">[سورة البقرة: 286]</span>
+        </div>
+
+        <p>
+          حين يدرك الإنسان أن نفسه أمانة استودعها الله عنده، وأن الله لم يكلفها فوق وسعها، يزول عنه التواكل والعجز، ويستيقظ فيه حس المسؤولية الواعية؛ فيبدأ بمراقبة نفسه وتقويمها برحمة وعلم، مستعيناً بالله وحده في كل خطوة.
+        </p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article id="ch2" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الباب الثاني</span>
+          <h2>حدود القدرة البشرية والحرية المنضبطة</h2>
+        </div>
+
+        <h3>أولاً: قدرة الإنسان محدودة ومقيدة بالسنن</h3>
+        <p>
+          من أخطر الأوهام التي تُفسد على الإنسان قراءة نفسه أن يظن أن قدرته مطلقة لا يحدها شيء، أو أن يعتقد في المقابل أنه عاجز مسلوب الإرادة تماماً. والحقيقة التي يُقررها القرآن الكريم هي أن <strong>قدرة الإنسان حقيقية لكنها محدودة</strong>، ومقيدة بثلاثة أطر محكمة لا يخرج عنها مخلوق:
+        </p>
+        <ul class="royal-list">
+          <li><strong>السنن الإلهية والمشيئة المطلقة:</strong> فالإنسان يبذل السبب ويختار الفعل، لكن النتائج والمقادير بيد الله وحده، لا يملك أحد ردّ أمره ولا تجاوز قضائه.</li>
+          <li><strong>السنن الكونية والطبيعية:</strong> فالنفس البشرية محكومة بقوانين الجسد والزمان والمكان والطاقة، فلا يملك الإنسان أن يخرج عن حدود خلقته ولا أن يبدل سنن الله في الكون.</li>
+          <li><strong>الحدود الشرعية والأخلاقية:</strong> التي وضعها الله رحمةً بالإنسان لحفظ نفسه وعقله ووقته من التبدد والهلاك.</li>
+        </ul>
+
+        <div class="quran-verse">
+          ﴿وَمَا تَشَاءُونَ إِلَّا أَن يَشَاءَ اللَّهُ رَبُّ الْعَالَمِينَ﴾
+          <span class="surah-ref">[سورة التكوير: 29]</span>
+        </div>
+
+        <div class="quran-verse">
+          ﴿وَلَن تَجِدَ لِسُنَّةِ اللَّهِ تَبْدِيلًا﴾
+          <span class="surah-ref">[سورة الفتح: 23]</span>
+        </div>
+
+        <p>
+          حين يُدرك الإنسان حدود قدرته، يزول عنه <strong>الغرور</strong> عند النجاح لأنه يعلم أن الفضل لله، ويزول عنه <strong>اليأس والقنوط</strong> عند العجز لأنه يعلم أن الله لا يُكلف نفساً إلا وسعها.
+        </p>
+
+        <h3>ثانياً: الحرية البشرية فطرية ومنضبطة لا فوضوية</h3>
+        <p>
+          لقد وهب الله الإنسان <strong>حرية الاختيار</strong> لتتحقق أمانة التكليف ويستقيم ميزان الثواب والعقاب؛ فالإنسان حر في قراءته، وفي تفكيره، وفي تعبيره، وفي توجه قلبه. غير أن هذه الحرية <strong>فطرية أصيلة ومضبوطة بحدود الحق والعدل</strong>، وليست فوضى مطلقة تُبيح للإنسان أن يُدمر نفسه أو يعتدي على غيره.
+        </p>
+
+        <div class="quran-verse">
+          ﴿وَقُلِ الْحَقُّ مِن رَّبِّكُمْ ۖ فَمَن شَاءَ فَلْيُؤْمِن وَمَن شَاءَ فَلْيَكْفُرْ﴾
+          <span class="surah-ref">[سورة الكهف: 29]</span>
+        </div>
+
+        <ul class="royal-list">
+          <li><strong>الحرية الحقيقية براءة من العبودية لغير الله:</strong> فكلما تحرر الإنسان من أسر الشهوات والأوهام وتقليد الخلق، اتسعت حريته الحقيقية واستنارت بصيرته.</li>
+          <li><strong>الحرية المنضبطة تحمي النفس:</strong> لأن الانفلات بلا ضابط ليس حرية، بل هو سقوط في عبودية الهوى، وأقسى السجون ما بناه الإنسان لنفسه باتباع شهواته.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article id="ch3" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الباب الثالث</span>
+          <h2>دوافع النفس بين التربية والهوى</h2>
+        </div>
+
+        <h3>أولاً: جذور القيم والدوافع العميقة في النفس</h3>
+        <p>
+          لا تتحرك النفس البشرية في فراغ، بل تقودها <strong>دوافع داخلية عميقة</strong> وقيمٌ راسخة تتشكل في أعماقها عبر التربية والبيئة والوعي. فالسلوك الظاهر الذي يراه الناس ما هو إلا ثمرة لما استقر في باطن النفس من دوافع ومبادئ.
+        </p>
+
+        <div class="quran-verse">
+          ﴿قُلْ كُلٌّ يَعْمَلُ عَلَىٰ شَاكِلَتِهِ فَرَبُّكُمْ أَعْلَمُ بِمَنْ هُوَ أَهْدَىٰ سَبِيلًا﴾
+          <span class="surah-ref">[سورة الإسراء: 84]</span>
+        </div>
+
+        <p>
+          ولهذا فإن إصلاح السلوك الظاهر دون إصلاح <strong>الدوافع الباطنة</strong> وتربية النفس على القيم الصادقة يشبه تجميل أغصان شجرة جذورها عطشى؛ سرعان ما تذبل عند أول اختبار.
+        </p>
+
+        <h3>ثانياً: الفرق بين حاجات النفس المشروعة وطغيان الهوى</h3>
+        <p>
+          أودع الله في النفس ميولاً وحاجاتٍ فطريةً لاستمرار الحياة وعمارة الأرض، كحب البقاء، وطلب الرزق، والأنس بالناس، وطلب الراحة. وهذه الحاجات <strong>مباحة ومحمودة</strong> إذا أُخذت باعتدال ووفق ميزان الشرع والفطرة. أما <strong>الهوى</strong> فهو تجاوز الحد، وتحويل الوسيلة إلى غاية، وإخضاع العقل لسلطان الرغبة العابرة.
+        </p>
+
+        <div class="quran-verse">
+          ﴿وَلَا تَتَّبِعِ الْهَوَىٰ فَيُضِلَّكَ عَن سَبِيلِ اللَّهِ﴾
+          <span class="surah-ref">[سورة ص: 26]</span>
+        </div>
+
+        <div class="quran-verse">
+          ﴿وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَىٰ ۝ فَإِنَّ الْجَنَّةَ هِيَ الْمَأْوَىٰ﴾
+          <span class="surah-ref">[سورة النازعات: 40 - 41]</span>
+        </div>
+
+        <h3>ثالثاً: ميزان التمييز بين نداء الفطرة ونداء الهوى</h3>
+        <p>
+          تمنح <strong>القراءة المباركة</strong> صاحبها ميزاناً دقيقاً يفرق به في كل لحظة بين نداء الفطرة السوية ونداء الهوى المضل:
+        </p>
+        <ol class="royal-list">
+          <li><strong>نداء الفطرة والحق:</strong> يورث في النفس طمأنينة، ويجمع شتات الفكر، وتكون عاقبته نوراً وخيراً للإنسان ولمن حوله.</li>
+          <li><strong>نداء الهوى والغفلة:</strong> يصحبه استعجال واضطراب وتبرير للأخطاء، وتكون عاقبته حسرة وضيقاً في الصدر.</li>
+          <li><strong>الوعي بالمعرفة يُريح النفس:</strong> فكلما ارتفع وعي الإنسان بحقيقة دوافعه ومآلات أفعاله، استقرت نفسه وارتاحت من صراع التردد، لأن الوعي يبدد ظلمة الجهل التي يتغذى عليها الهوى.</li>
+        </ol>
+      </article>
+
+      <!-- Chapter 4 -->
+      <article id="ch4" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الباب الرابع</span>
+          <h2>أحوال النفس ومعراج التزكية</h2>
+        </div>
+
+        <h3>أولاً: تقلب أحوال النفس بين الغفلة واليقظة</h3>
+        <p>
+          ليست النفس البشرية على حالٍ واحدة جامدة، بل هي سريعة التأثر والتقلب بين مدّ الإيمان والوعي وجَزْر الغفلة والهوى. وقد كشف القرآن الكريم هذه الأحوال الثلاثة بدقة بالغة، لا لييأس الإنسان من نفسه، بل ليعرف أين يقف في كل لحظة وكيف يرتقي:
+        </p>
+        <ul class="royal-list">
+          <li><strong>النفس الأمّارة بالسوء:</strong> وهي النفس التي غلبتها الغفلة واستسلمت لدوافع الطين والشهوة العاجلة دون رادع من عقل أو إيمان؛ فتأمر صاحبها بما يضره وتزين له الانحراف.</li>
+          <li><strong>النفس اللوّامة:</strong> وهي بداية اليقظة ونور الحياة في النفس؛ حيث يستيقظ الضمير الفطري، فتلوم النفس صاحبها عند التقصير وتندم على الزلل وتعود إلى الحق.</li>
+          <li><strong>النفس المطمئنة:</strong> وهي غاية التزكية وثمرة القراءة المباركة؛ حيث تستقر النفس بذكر الله، وتنسجم دوافعها الباطنة مع سلوكها الظاهر، فلا يمزقها الصراع ولا يقلقها التردد.</li>
+        </ul>
+
+        <div class="quran-verse">
+          ﴿إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ إِلَّا مَا رَحِمَ رَبِّي﴾
+          <span class="surah-ref">[سورة يوسف: 53]</span>
+        </div>
+
+        <div class="quran-verse">
+          ﴿وَلَا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ﴾
+          <span class="surah-ref">[سورة القيامة: 2]</span>
+        </div>
+
+        <div class="quran-verse">
+          ﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ۝ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً﴾
+          <span class="surah-ref">[سورة الفجر: 27 - 28]</span>
+        </div>
+
+        <h3>ثانياً: معراج التزكية بالوحي الصافي والعمل</h3>
+        <p>
+          لا تتحقق تزكية النفس بالانقطاع عن الحياة ولا بالخلوات المبتدعة ولا بالتكلف الغامض؛ لأن دين الله كاملٌ واضح لا يقبل الزيادة ولا الابتداع. وإنما تتحقق التزكية بـ <strong>الارتباط المباشر بالوحي الصافي (القرآن الكريم)</strong> وسنة النبي ﷺ، عبر أربع خطوات عملية:
+        </p>
+        <ol class="royal-list">
+          <li><strong>صدق المراقبة والمحاسبة:</strong> أن يقف الإنسان مع نفسه وقفة صدق يميز فيها بين نية الحق وحظ النفس.</li>
+          <li><strong>العلم والوعي:</strong> لأن الجهل أصل الاضطراب، والمعرفة الصادقة تمنح النفس طمأنينة واتزاناً.</li>
+          <li><strong>المجاهدة بالصبر والإرادة:</strong> فكل عقبة في طريق معرفة النفس وتقويمها تذوب أمام صدق الإرادة والاستعانة بالله.</li>
+          <li><strong>دوام الشكر على نعمة الوجود:</strong> فإن استشعار نعمة الخلق والهداية يملأ النفس رضا ويقطع عنها دابر السخط والجزع.</li>
+        </ol>
+      </article>
+
+      <!-- Chapter 5 -->
+      <article id="ch5" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الباب الخامس</span>
+          <h2>تهيئة النفس لمقام القلب</h2>
+        </div>
+
+        <h3>أولاً: النفس وعاء والقلب مركز القيادة</h3>
+        <p>
+          حين يكتمل وعي الإنسان بحقيقة نفسه، وحدود قدرتها، وضوابط حريتها، وطريق تزكيتها، يدرك حقيقةً جوهريةً: أن <strong>النفس ليست هي القائد الأعلى في الإنسان</strong>، بل هي <strong>الوعاء والمطيّة</strong> التي تحمل الإنسان في هذه الدنيا. أما مركز القيادة الحقيقي، ومحل الإيمان واليقين والشهود، فهو <strong>القلب</strong>.
+        </p>
+
+        <div class="quran-verse">
+          ﴿يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾
+          <span class="surah-ref">[سورة الشعراء: 88 - 89]</span>
+        </div>
+
+        <p>
+          فإذا بقيت النفس متمردةً على الهوى، شوشّت على القلب وحجبت عنه صفاء الرؤية. وإذا زُكّيت النفس واستقرت على الفطرة، أصبحت <strong>وعاءً صافياً</strong> يستقبل أنوار القلب ويُنفّذ أمره بطاعة وسكينة، فيتحد الظاهر والباطن في تناغم تام.
+        </p>
+
+        <h3>ثانياً: اكتمال الجسر نحو الركن الثالث «القلب»</h3>
+        <p>
+          بهذا الترتيب المحكم تتضح الحكمة من بناء السلسلة الرباعية لـ <strong>مدرسة الأنوار المشرقة غازي</strong>:
+        </p>
+        <ul class="royal-list">
+          <li><strong>بالقراءة المباركة (الركن الأول):</strong> صححنا أداة النظر وجمعنا بين البصر والبصيرة في نقطة البيان.</li>
+          <li><strong>وبمعرفة النفس (الركن الثاني):</strong> فهمنا طبيعتنا البشرية، وحدود قدرتنا وحريتنا، وزكينا الوعاء بالوحي الصافي.</li>
+          <li><strong>والآن يصبح الطريق ممهداً للغوص في «القلب» (الركن الثالث):</strong> حيث حقيقة الإنسان، ومستقر اليقين، وسر ثبوته في الحياة؛ تمهيداً لإدراك الصورة الكلية في <strong>«الذات» (الركن الرابع)</strong>.</li>
+        </ul>
+
+        <div class="wisdom-card">
+          «النفس وعاءٌ ومطيّة، والقلب قائدٌ وملك؛ فإذا صفا الوعاء بالتزكية، استنار الملك باليقين.»
+        </div>
+      </article>
+
+      <!-- Conclusion -->
+      <article id="conclusion" class="chapter-section">
+        <div class="chapter-header">
+          <span class="chapter-label">الختام</span>
+          <h2>الخاتمة: خلاصة معرفة النفس</h2>
+        </div>
+
+        <div class="quran-verse">
+          ﴿قَدْ أَفْلَحَ مَن تَزَكَّىٰ ۝ وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ﴾
+          <span class="surah-ref">[سورة الأعلى: 14 - 15]</span>
+        </div>
+
+        <p>
+          إن معرفة النفس ليست ترفاً فكرياً ولا غوصاً في متاهات الوهم، بل هي <strong>أصل المعرفة بعد الإيمان بالله</strong>، وبوابة الفقه الصحيح للحياة. فمن عرف حدود قدرته تواضع لله واستعان به، ومن ضبط حريته بنور الوحي تحرر من رقّ الهوى، ومن زكى نفسه بالقرآن والعمل الصالح ذاق حلاوة الطمأنينة، وتهيأ قلبه لاستقبال أنوار اليقين.
+        </p>
+        <p>
+          نسأل الله العليم الحكيم أن يجعل ما كتبناه خالصاً لوجهه الكريم، وأن ينفع به كل قارئ يبحث عن الحق والسكينة، وأن يزيدنا علماً وفهماً وبصيرة.
+        </p>
+      </article>
+
+      <!-- Footer -->
+      <footer class="book-footer">
+        <div class="salawat">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</div>
+        <div class="footer-school">مدرسة الأنوار المشرقة غازي — السلسلة الرباعية (الركن الثاني: النفس)</div>
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>

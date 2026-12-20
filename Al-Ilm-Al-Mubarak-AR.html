@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العلم المبارك — مدرسة الأنوار المشرقة غازي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Amiri", "Traditional Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
+    background-color: #06122b;
+    color: #f8f5ec;
+    line-height: 1.95;
+  }
+  #book-toggle { display: none; }
+  .cover-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, #0c214d 0%, #06122b 80%);
+    cursor: pointer;
+  }
+  #book-toggle:checked ~ .cover-wrapper { display: none; }
+  .cover-box {
+    width: 100%;
+    max-width: 540px;
+    min-height: 76vh;
+    background: #06122b;
+    border: 3px solid #d4af37;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.75), inset 0 0 0 8px #06122b, inset 0 0 0 10px #f7dc81;
+    border-radius: 10px;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .cover-box:hover { transform: translateY(-4px); }
+  .cover-bismillah {
+    font-size: 1.5rem;
+    color: #f7dc81;
+    letter-spacing: 0.5px;
+  }
+  .cover-center {
+    my: auto;
+    width: 100%;
+  }
+  .cover-ornament {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f7dc81, transparent);
+    margin: 22px auto;
+  }
+  .cover-title {
+    font-size: 3.1rem;
+    font-weight: bold;
+    color: #f7dc81;
+    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+    margin-bottom: 14px;
+  }
+  .cover-school {
+    font-size: 1.45rem;
+    color: #d4af37;
+    font-weight: bold;
+  }
+  .cover-hint {
+    font-size: 1rem;
+    color: #f7dc81;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    padding: 8px 24px;
+    border-radius: 25px;
+    background: rgba(212, 175, 55, 0.08);
+  }
+  .book-reader {
+    display: none;
+    background: #fdfbf7;
+    color: #1a202c;
+    min-height: 100vh;
+  }
+  #book-toggle:checked ~ .book-reader { display: block; }
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #06122b;
+    border-bottom: 2px solid #d4af37;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-items a {
+    color: #f7dc81;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .nav-items a:hover { background: rgba(212, 175, 55, 0.2); }
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    background: #d4af37;
+    color: #06122b;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  .btn-outline {
+    background: transparent;
+    color: #f7dc81;
+    border: 1px solid #d4af37;
+  }
+  .reader-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 35px 22px 70px;
+  }
+  .book-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: #06122b;
+    color: #f7dc81;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    margin-bottom: 30px;
+  }
+  .book-header h1 { font-size: 2.4rem; margin: 10px 0 6px; }
+  .book-header p { color: #d4af37; font-size: 1.25rem; }
+  .toc-box {
+    background: #fff;
+    border: 1px solid #d4af37;
+    border-right: 5px solid #06122b;
+    border-radius: 8px;
+    padding: 22px 28px;
+    margin-bottom: 30px;
+  }
+  .toc-box h2 { color: #06122b; margin-bottom: 12px; font-size: 1.5rem; }
+  .toc-box ul { list-style: none; }
+  .toc-box li { margin-bottom: 8px; }
+  .toc-box a { color: #0c214d; text-decoration: none; font-size: 1.15rem; font-weight: bold; }
+  .toc-box a:hover { color: #b5891b; }
+  .chapter-card {
+    background: #fff;
+    border: 1px solid #e6dec8;
+    border-top: 4px solid #06122b;
+    border-radius: 8px;
+    padding: 30px 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  }
+  .chapter-card h2 {
+    color: #06122b;
+    font-size: 1.75rem;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .chapter-card h3 {
+    color: #0c214d;
+    font-size: 1.35rem;
+    margin: 22px 0 10px;
+  }
+  .chapter-card p { font-size: 1.22rem; margin-bottom: 14px; text-align: justify; }
+  .chapter-card ul, .chapter-card ol { padding-right: 24px; margin-bottom: 16px; font-size: 1.2rem; }
+  .chapter-card li { margin-bottom: 8px; }
+  .bismillah-inner { text-align: center !important; font-size: 1.45rem !important; font-weight: bold; color: #06122b; margin-bottom: 18px; }
+  blockquote.quran {
+    background: #f8f4e8;
+    border-right: 4px solid #d4af37;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 6px;
+    font-size: 1.28rem;
+    font-weight: bold;
+    color: #06122b;
+  }
+  blockquote.quran span { font-size: 1.05rem; color: #7a5c12; font-weight: normal; display: inline-block; margin-right: 6px; }
+  .salawat {
+    text-align: center !important;
+    font-weight: bold;
+    color: #06122b;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #d4af37;
+    font-size: 1.28rem !important;
+  }
+  @media print {
+    .cover-wrapper, .top-bar { display: none !important; }
+    .book-reader { display: block !important; background: #fff; }
+    .chapter-card { box-shadow: none; border: none; border-bottom: 1px solid #ccc; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<input type="checkbox" id="book-toggle">
+<label for="book-toggle" class="cover-wrapper" title="اضغط لفتح الكتاب">
+  <div class="cover-box">
+    <div class="cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="cover-center">
+      <div class="cover-ornament"></div>
+      <div class="cover-title">العلم المبارك</div>
+      <div class="cover-ornament"></div>
+      <div class="cover-school">مدرسة الأنوار المشرقة غازي</div>
+    </div>
+    <div class="cover-hint">اضغط على الكتاب لكي يفتح</div>
+  </div>
+</label>
+
+<div class="book-reader">
+  <div class="top-bar">
+    <div class="nav-items">
+      <a href="#toc">الفهرس</a>
+      <a href="#dedication">إهداء</a>
+<a href="#intro">المقدمة</a>
+<a href="#ch1">الباب الأول</a>
+<a href="#ch2">الباب الثاني</a>
+<a href="#ch3">الباب الثالث</a>
+<a href="#ch4">الباب الرابع</a>
+<a href="#ch5">الباب الخامس</a>
+<a href="#conclusion">الخاتمة</a>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="window.print()">طباعة / PDF</button>
+      <label for="book-toggle" class="btn btn-outline">إغلاق الغلاف</label>
+    </div>
+  </div>
+
+  <div class="reader-container">
+    <div class="book-header">
+      <div>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>العلم المبارك</h1>
+      <p>مدرسة الأنوار المشرقة غازي</p>
+    </div>
+
+    <div id="toc" class="toc-box">
+      <h2>فهرس المحتويات</h2>
+      <ul>
+        <li><a href="#dedication">إهداء</a></li>
+<li><a href="#intro">المقدمة: العلم علمه، والقلم قلمه، والنور نوره سبحانه</a></li>
+<li><a href="#ch1">الباب الأول: منبع العلم المبارك وغايته</a></li>
+<li><a href="#ch2">الباب الثاني: نقطة نورٍ مباركٍ تُضيء ظلمة الليل كله</a></li>
+<li><a href="#ch3">الباب الثالث: أدب طالب العلم وتواضعه أمام باب الله</a></li>
+<li><a href="#ch4">الباب الرابع: تسخير ما في الأرض ومعرفة الله بعلمه</a></li>
+<li><a href="#ch5">الباب الخامس: نشر العلم المبارك صدقةً جاريةً للإنسانية</a></li>
+<li><a href="#conclusion">الخاتمة: تمام البركة في العلم والعمل</a></li>
+      </ul>
+    </div>
+
+    <section id="dedication" class="chapter-card"><h2>إهداء</h2>
+        <p class="bismillah-inner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p>على بركة الله وتوفيقه؛ لله تعالى نهدي هذا الكتاب، ومن فضل الله نكتبه—فالعلم علمه، والقلم قلمه، والنور نوره سبحانه—سائلين إياه برحمته ومنّته أن يجعله خالصاً لوجهه الكريم، نافعاً لعباده، ونوراً مباركاً يهدي العقول والقلوب إلى الحق واليقين.</p>
+        </section>
+<section id="intro" class="chapter-card"><h2>المقدمة: العلم علمه، والقلم قلمه، والنور نوره سبحانه</h2>
+        <blockquote class="quran">﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ﴾ <span>[سورة العلق: 1 - 5]</span></blockquote>
+        <p>الحمد لله العليم الحكيم، الذي علّم بالقلم، وعلّم الإنسان ما لم يعلم، وأفاض من نوره على من شاء من عباده، والصلاة والسلام على رسوله المصطفى ﷺ، معلم البشرية الخير، الذي بُعث بالوحي الصافي ليُخرج الناس من ظلمات الجهل والوهم إلى نور العلم واليقين.</p>
+        <p>بعد أن أرسينا في <strong>مدرسة الأنوار المشرقة غازي</strong> أصول المنهج في كتاب <strong>«القراءة المباركة»</strong>، ننتقل اليوم إلى الثمرة الكبرى لتلك القراءة، في كتاب: <strong>«العلم المبارك»</strong>.</p>
+        <h3>ما سرّ البركة في العلم؟</h3>
+        <p>ليس كل ما يُسمّى في الدنيا علماً يحمل البركة؛ فقد يجمع المرء معلوماتٍ كثيرة، أو يتقن جدلاً طويلاً، ثم لا يزيده ذلك إلا قلقاً وحيرةً وتكبراً. وإنما يكون العلم <strong>علماً مباركاً</strong> إذا استقرّ في أصله على الحقيقة الكبرى: أن <strong>العلم علم الله، والقلم قلمه، والنور نوره سبحانه</strong>؛ فإذا عرف العبد مصدر العلم، وتواضع لواهبه، وسخّره في طاعته ونفع خلقه، نزلت فيه البركة، فاتسع أثره، وأحيا القلوب، وبقي نفعه ممتداً في الدنيا والآخرة.</p>
+        </section>
+<section id="ch1" class="chapter-card"><h2>الباب الأول: منبع العلم المبارك وغايته</h2>
+        <h3>أولاً: الوحي الصافي أصل النور وميزان العلوم</h3>
+        <p>ينبثق <strong>العلم المبارك</strong> من <strong>الوحي الصافي (القرآن الكريم)</strong> الذي أنزله الله هدىً ونوراً وفرقاناً؛ فهو الميزان الذي تُعرض عليه كل المعارف والأفكار:</p>
+        <ul>
+            <li><strong>ما وافق الوحي الصافي والفطرة السوية:</strong> فهو حقٌّ ونورٌ يزيد القلب بصيرةً وطمأنينة.</li>
+            <li><strong>وما خالف الوحي الصافي أو فصل الظاهر عن الباطن:</strong> فهو وهمٌ واضطرابٌ مهما تزيّن بالألفاظ البراقة.</li>
+        </ul>
+        <blockquote class="quran">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ <span>[سورة طه: 114]</span></blockquote>
+        <h3>ثانياً: الإيمان روح العلم، واليقين روح الإيمان</h3>
+        <p>من أخصّ خصائص <strong>العلم المبارك</strong> أنه لا يقف عند حدود الذهن البارد، بل يسري فيه <strong>الإيمان</strong> كما تسري الروح في الجسد:</p>
+        <ol>
+            <li><strong>العلم بلا إيمان جافٌّ وخانق:</strong> لأنه يملأ الرأس بالصور والأرقام دون أن يربطها بخالقها ومدبرها، فيترك الصدر ضيقاً حائراً.</li>
+            <li><strong>الإيمان يبعث الحياة في العلم:</strong> فيحوّل كل حقيقةٍ علميةٍ أو كونيةٍ إلى آيةٍ ناطقةٍ بعظمة الله وحكمته.</li>
+            <li><strong>اليقين يُثبّت العلم في القلب:</strong> فلا تزعزعه الشبهات ولا تقلبات الأهواء، بل يورث صاحبه سكينةً وراحةً فكريةً دائمة؛ لأن الوعي الصادق بالأمور يُريح العقل، بينما الجهل بها يُورث الاضطراب.</li>
+        </ol>
+        <blockquote class="quran">﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ <span>[سورة المجادلة: 11]</span></blockquote>
+        <h3>ثالثاً: الغاية السامية للعلم المبارك</h3>
+        <p>ليست غاية <strong>العلم المبارك</strong> التفاخر بين الناس ولا المماراة والجدال، بل غايته ثلاث ثمراتٍ مباركة:</p>
+        <ul>
+            <li><strong>معرفة الله وتوحيده:</strong> أن يقودك العلم إلى الوقوف بخشوعٍ وتواضعٍ أمام باب ربك.</li>
+            <li><strong>تزكية النفس وإصلاح القلب:</strong> أن يُهذّب العلم أخلاقك ويُطهر باطنك.</li>
+            <li><strong>نفع الإنسانية وعمارة الأرض:</strong> أن يكون علمك مصباحاً يُضيء الطريق للحائرين وصدقةً جاريةً تبتغي بها وجه الله وحده.</li>
+        </ul>
+        </section>
+<section id="ch2" class="chapter-card"><h2>الباب الثاني: نقطة نورٍ مباركٍ تُضيء ظلمة الليل كله</h2>
+        <h3>أولاً: العبرة ببركة النور لا بكثرة المحفوظات</h3>
+        <p>قد يجمع الإنسان في ذهنه علوم الدنيا وفنونها، ثم يمشي في الحياة متعثراً في ظلمة الحيرة والقلق؛ بينما يفتح الله على عبدٍ صادقٍ بـ <strong>نقطة نورٍ مباركٍ تُضيء ظلمة الليل كله، بفضل الله على من يشاء من خلقه</strong>.</p>
+        <ul>
+            <li><strong>العلم الجافّ عبءٌ بلا ضياء:</strong> لأنه منفصلٌ عن ذكر الله، يزيد صاحبه جدلاً وكِبْراً دون أن يُنير له موضع قدمه.</li>
+            <li><strong>العلم المبارك نقطة نورٍ حيّة:</strong> تتنزل في القلب بفضل الله، فتُري الإنسان الحق حقاً وتُريه الباطل باطلاً، وتُبدد عنه ظلمة الشك والخوف والتشتت، فيمشي في ليل الحياة على بصيرةٍ ويقين.</li>
+        </ul>
+        <blockquote class="quran">﴿وَمَن لَّمْ يَجْعَلِ اللَّهُ لَهُ نُورًا فَمَا لَهُ مِن نُّورٍ﴾ <span>[سورة النور: 40]</span></blockquote>
+        <blockquote class="quran">﴿ذَٰلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ ۚ وَاللَّهُ ذُو الْفَضْلِ الْعَظِيمِ﴾ <span>[سورة الجمعة: 4]</span></blockquote>
+        <h3>ثانياً: كيف تُطفئ الغفلةُ بركة العلم، وكيف يُحييها الإيمان؟</h3>
+        <p>تنطفئ بركة العلم حين يُطلب لغير وجه الله، أو حين يُفصل الظاهر عن الباطن؛ وتعود إليه بركته ويشتعل نوره حين:</p>
+        <ol>
+            <li><strong>يُردّ الفضل كله إلى الله:</strong> فيعلم الإنسان أن نقطة النور التي أضاءت له الطريق لم تكن بذكائه المجرد، بل بفضل الله ورحمته.</li>
+            <li><strong>يتصل العلم بالعمل الصالح:</strong> فكل علمٍ يُعمل به يُبارك الله فيه ويزيد صاحبه نوراً على نور.</li>
+            <li><strong>يورث العلم سكينةً وراحةً فكرية:</strong> لأن الوعي الصادق بالحقائق يُريح العقل والقلب، بينما الجهل والهوى يُولّدان الاضطراب.</li>
+        </ol>
+        </section>
+<section id="ch3" class="chapter-card"><h2>الباب الثالث: أدب طالب العلم وتواضعه أمام باب الله</h2>
+        <h3>أولاً: علم الخلق كله نقطة نورٍ ومِدادٌ للأقلام كلهم</h3>
+        <p>من أعظم أسباب نزول البركة في العلم أن يقف صاحبه في مقام التواضع والافتقار التام أمام باب ربه؛ مستيقناً أن <strong>العلم علم الله، والقلم قلمه، والنور نوره سبحانه</strong>، وأن علم الخلق جميعاً—مهما اتسع—ليس إلا <strong>نقطة نورٍ واحدةٍ ومِداداً تستمد منه الأقلام كلُّها</strong>.</p>
+        <blockquote class="quran">﴿وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا﴾ <span>[سورة الإسراء: 85]</span></blockquote>
+        <blockquote class="quran">﴿وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ﴾ <span>[سورة البقرة: 255]</span></blockquote>
+        <h3>ثانياً: ثمار التواضع في طلب العلم وبيانه</h3>
+        <p>حين يتأدب الإنسان بهذا الأدب الرباني أمام باب العلم:</p>
+        <ul>
+            <li><strong>ينجو من داء العُجب والغرور:</strong> فلا يرى لنفسه فضلاً على عباد الله، بل يرى نفسه فقيراً واقفاً على باب العليم الحكيم.</li>
+            <li><strong>يُفتح له باب الفهم الصافي:</strong> لأن التواضع يفتح القلب لاستقبال أنوار الوحي، بينما الكِبْر يغلق منافذ البصيرة.</li>
+            <li><strong>يصون لسانه وقلمه عن التكلف:</strong> فلا يكتب ولا ينطق إلا بالحق الواضح الذي ينفع الناس ويقربهم إلى الله.</li>
+        </ul>
+        </section>
+<section id="ch4" class="chapter-card"><h2>الباب الرابع: تسخير ما في الأرض ومعرفة الله بعلمه</h2>
+        <h3>أولاً: هو الذي سخّر لكم ما في الأرض، وبعلمه تعرفه سبحانه</h3>
+        <p>لم يترك الله الإنسان في هذه الأرض ضائعاً بلا عون، بل <strong>سخّر له ما في الأرض جميعاً</strong> من قوى الطبيعة، ومعادنها، ونباتها، ومياهها، وما يكتشفه العقل البشري عبر العصور من علومٍ وصناعاتٍ وتقنياتٍ حديثة. والسرّ الأعظم في هذا التسخير هو أن <strong>كل علمٍ يُكشف لك في هذا الكون إنما هو مرآةٌ تُعرّفك بالله سبحانه</strong>:</p>
+        <blockquote class="quran">﴿هُوَ الَّذِي خَلَقَ لَكُم مَّا فِي الْأَرْضِ جَمِيعًا﴾ <span>[سورة البقرة: 29]</span></blockquote>
+        <blockquote class="quran">﴿وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ﴾ <span>[سورة الجاثية: 13]</span></blockquote>
+        <ul>
+            <li><strong>التسخير نعمةٌ تقتضي الشكر:</strong> فلا مشكلة في ما أنتجه العصر من أدواتٍ وتقنيات؛ فهي نعمٌ مسخّرةٌ من الله إذا عُرفت واستُعملت في الخير، وتصبح نِقَماً إذا جُهلت الحكمة التي خُلقت لأجلها.</li>
+            <li><strong>وبعلمه تعرفه سبحانه:</strong> كلما غاص الإنسان في أسرار الذرة أو الفضاء أو الطب أو علوم العصر، ازدادت بصيرته يقيناً بعظمة الخالق الذي أبدع هذه القوانين وسخّرها؛ فيتحول الاكتشاف العلمي من مجرد معلومةٍ ماديةٍ إلى <strong>معرفةٍ حيةٍ بالله العليم الحكيم</strong>.</li>
+        </ul>
+        <h3>ثانياً: كيف يُحوّل العلم المبارك علوم الدنيا إلى عبادة؟</h3>
+        <p>حين يقرأ المؤمن علوم الحياة بـ <strong>نقطة النور المبارك</strong>:</p>
+        <ol>
+            <li><strong>يرى يد الله في كل قانون:</strong> فلا يقف عند السبب المادي وينسى مسبّبه، بل يشهد أن التسخير كله من الله.</li>
+            <li><strong>يُسخّر العلم في عمارة الأرض بالعدل والرحمة:</strong> فلا يستخدم المعرفة في الإفساد أو الطغيان، بل في نفع العباد وتيسير حياتهم.</li>
+            <li><strong>يجمع بين البصر والبصيرة في نقطة البيان:</strong> فيتحد ظاهر العلم المادي مع باطن الإيمان واليقين بلا تناقضٍ ولا حيرة.</li>
+        </ol>
+        </section>
+<section id="ch5" class="chapter-card"><h2>الباب الخامس: نشر العلم المبارك صدقةً جاريةً للإنسانية</h2>
+        <h3>أولاً: أمانة البيان الصادق وتبسيط العلم للناس</h3>
+        <p>إن من تمام شكر نعمة <strong>العلم المبارك</strong> ألا يحتكره صاحبه لنفسه ولا يُعقّده بالألفاظ الغامضة؛ بل يُخرجه صافياً ميسّراً للناس جميعاً، ليكون <strong>نقطة نورٍ مباركٍ تُضيء ظلمة الليل كله</strong> لكل باحثٍ عن الحق والسكينة.</p>
+        <ul>
+            <li><strong>الإخلاص لله وحده:</strong> أن يبتغي الكاتب والمعلم ببيانه وجه الله ونفع الإنسانية، لا ثناء المخلوقين ولا حظّ النفس.</li>
+            <li><strong>الوضوح والصدق:</strong> لأن الحق أبلجٌ واضح، والكلمة الصادقة التي تخرج من قلبٍ متصلٍ بالله تصل إلى قلوب الناس بلا حواجز.</li>
+        </ul>
+        <blockquote class="quran">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا﴾ <span>[سورة الأحزاب: 70]</span></blockquote>
+        <h3>ثانياً: أثر العلم المبارك الممتد في الدنيا والآخرة</h3>
+        <p>إذا بارك الله في علم عبدٍ وقلمه، كتب له القبول والبقاء؛ فينتفع به القارئ في حياته، ويُورثه لمن بعده، ويبقى أجره جارياً لا ينقطع حتى بعد انقضاء الأجل، مصداقاً لهدي النبي ﷺ في أن <strong>العلم الذي يُنتفع به</strong> هو من أعظم ما يبقى للإنسان بعد موته.</p>
+        </section>
+<section id="conclusion" class="chapter-card"><h2>الخاتمة: تمام البركة في العلم والعمل</h2>
+        <blockquote class="quran">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ <span>[سورة طه: 114]</span></blockquote>
+        <blockquote class="quran">﴿سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنتَ الْعَلِيمُ الْحَكِيمُ﴾ <span>[سورة البقرة: 32]</span></blockquote>
+        <p>في ختام هذا الكتاب تتجلى حقيقة <strong>العلم المبارك</strong> في أصفى معانيها:</p>
+        <ul>
+            <li><strong>العلم علم الله، والقلم قلمه، والنور نوره سبحانه.</strong></li>
+            <li><strong>ونقطة نورٍ مباركٍ تُضيء ظلمة الليل كله، بفضل الله على من يشاء من خلقه.</strong></li>
+            <li><strong>وهو الذي سخّر لنا ما في الأرض جميعاً، وبعلمه نعرفه سبحانه</strong>؛ فنزداد به إيماناً ويقيناً وتواضعاً وشكراً، ونعمل به في خدمة الإنسانية وعمارة الأرض بالحق والرحمة.</li>
+        </ul>
+        <p>نسأل الله العليم الحكيم، الذي له العلم كله والقلم كله والنور كله، أن يُبارك في علمنا وأعمالنا، وأن يجعل هذا الكتاب نوراً نافعاً لعباده، وخالصاً لوجهه الكريم.</p>
+        <p class="salawat">وصلى الله وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين.</p>
+        </section>
+  </div>
+</div>
+</body>
+</html>
